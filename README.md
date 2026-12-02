@@ -6,7 +6,7 @@ Prototipo indipendente e non commerciale realizzato per il Long Life Hack (Codem
 
 Il codice è distribuito con licenza PolyForm Noncommercial 1.0.0, che esclude l'uso commerciale: **non è una licenza open source** nel senso OSI. Dettagli in [Licenze](#licenze).
 
-**Demo online:** URL Vercel da inserire dopo il deploy · **Repository:** https://github.com/PepeCobain/salutecomune
+**Demo online:** https://salutecomune.vercel.app · **Repository:** https://github.com/PepeCobain/salutecomune
 
 ## Team
 

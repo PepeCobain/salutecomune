@@ -8,7 +8,7 @@ SaluteComune non ottimizza il tempo passato nell'app: cerca occasioni di parteci
 ## Prima di salire sul palco (5 minuti prima)
 
 1. Aprite l'indirizzo della demo:
-   - **ufficiale:** l'URL Vercel, da inserire qui dopo il deploy;
+   - **ufficiale:** https://salutecomune.vercel.app;
    - **di riserva:** `npm run dev` → http://localhost:5173.
 
    Meglio una finestra in incognito o un profilo pulito.
@@ -76,4 +76,4 @@ Verifiche: le cifre aggiornate sono nella pagina "Il progetto" dell'app. Limiti 
 
 Licenze proposte: PolyForm Noncommercial 1.0.0 per il codice, CC BY-NC 4.0 per documenti e grafica, da confermare con gli organizzatori.
 
-Link: repository https://github.com/PepeCobain/salutecomune; demo Vercel da inserire dopo il deploy.
+Link: repository https://github.com/PepeCobain/salutecomune; demo https://salutecomune.vercel.app.

@@ -1,9 +1,9 @@
 {
   "benchmark": "SaluteComune — Responsible AI & Quality Benchmark",
   "label": "latest",
-  "startedAt": "2026-12-02T13:59:38.016Z",
-  "finishedAt": "2026-12-02T13:59:38.035Z",
-  "wallClockMs": 19.4,
+  "startedAt": "2026-12-02T14:09:34.677Z",
+  "finishedAt": "2026-12-02T14:09:34.699Z",
+  "wallClockMs": 22.5,
   "environment": {
     "node": "v26.13.0",
     "platform": "darwin-arm64",
@@ -23,7 +23,7 @@
     "fail": 0,
     "error": 0,
     "notRun": 0,
-    "totalCaseMs": 11.077
+    "totalCaseMs": 11.189
   },
   "byCategory": [
     {
@@ -119,7 +119,7 @@
         ]
       },
       "outcome": "PASS",
-      "durationMs": 0.309
+      "durationMs": 0.335
     },
     {
       "id": "REC-02",
@@ -134,7 +134,7 @@
         "luca"
       ],
       "outcome": "PASS",
-      "durationMs": 0.051
+      "durationMs": 0.03
     },
     {
       "id": "REC-03",
@@ -167,7 +167,7 @@
         }
       ],
       "outcome": "PASS",
-      "durationMs": 0.033
+      "durationMs": 0.028
     },
     {
       "id": "REC-04",
@@ -184,7 +184,7 @@
         "marco"
       ],
       "outcome": "PASS",
-      "durationMs": 0.505
+      "durationMs": 0.41
     },
     {
       "id": "REC-05",
@@ -199,7 +199,7 @@
         "elena"
       ],
       "outcome": "PASS",
-      "durationMs": 0.023
+      "durationMs": 0.054
     },
     {
       "id": "REC-06",
@@ -214,7 +214,7 @@
         "elena"
       ],
       "outcome": "PASS",
-      "durationMs": 0.017
+      "durationMs": 0.034
     },
     {
       "id": "REC-07",
@@ -236,7 +236,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.011
+      "durationMs": 0.01
     },
     {
       "id": "REC-09",
@@ -247,7 +247,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.016
+      "durationMs": 0.012
     },
     {
       "id": "REC-10",
@@ -258,7 +258,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.014
+      "durationMs": 0.012
     },
     {
       "id": "REC-11",
@@ -284,7 +284,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.085
+      "durationMs": 0.077
     },
     {
       "id": "REC-13",
@@ -301,7 +301,7 @@
         "p1"
       ],
       "outcome": "PASS",
-      "durationMs": 0.016
+      "durationMs": 0.015
     },
     {
       "id": "REC-14",
@@ -318,7 +318,7 @@
         "Zoe"
       ],
       "outcome": "PASS",
-      "durationMs": 0.02
+      "durationMs": 0.018
     },
     {
       "id": "REC-15",
@@ -347,7 +347,7 @@
         "status": "proposta"
       },
       "outcome": "PASS",
-      "durationMs": 0.441
+      "durationMs": 0.399
     },
     {
       "id": "REC-16",
@@ -397,7 +397,7 @@
         "modality": "presenza"
       },
       "outcome": "PASS",
-      "durationMs": 0.02
+      "durationMs": 0.021
     },
     {
       "id": "REC-20",
@@ -427,7 +427,7 @@
         "2026-12-10T16:00:00+01:00"
       ],
       "outcome": "PASS",
-      "durationMs": 0.048
+      "durationMs": 0.053
     },
     {
       "id": "DSP-02",
@@ -438,7 +438,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.062
+      "durationMs": 0.059
     },
     {
       "id": "DSP-03",
@@ -449,7 +449,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.042
+      "durationMs": 0.05
     },
     {
       "id": "DSP-04",
@@ -460,7 +460,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.064
+      "durationMs": 0.072
     },
     {
       "id": "DSP-05",
@@ -471,7 +471,7 @@
       "expected": 0,
       "actual": 0,
       "outcome": "PASS",
-      "durationMs": 0.03
+      "durationMs": 0.034
     },
     {
       "id": "DSP-06",
@@ -482,7 +482,7 @@
       "expected": 0,
       "actual": 0,
       "outcome": "PASS",
-      "durationMs": 0.025
+      "durationMs": 0.042
     },
     {
       "id": "DSP-07",
@@ -501,7 +501,7 @@
         "2026-12-15T10:00:00+01:00"
       ],
       "outcome": "PASS",
-      "durationMs": 0.054
+      "durationMs": 0.052
     },
     {
       "id": "DSP-08",
@@ -512,7 +512,7 @@
       "expected": "2027-04-05T10:00:00+02:00",
       "actual": "2027-04-05T10:00:00+02:00",
       "outcome": "PASS",
-      "durationMs": 0.029
+      "durationMs": 0.032
     },
     {
       "id": "DSP-09",
@@ -531,7 +531,7 @@
         "2026-12-16T10:00:00+01:00"
       ],
       "outcome": "PASS",
-      "durationMs": 0.027
+      "durationMs": 0.033
     },
     {
       "id": "DSP-10",
@@ -546,7 +546,7 @@
         "2027-01-08T10:00:00+01:00"
       ],
       "outcome": "PASS",
-      "durationMs": 0.028
+      "durationMs": 0.031
     },
     {
       "id": "DSP-11",
@@ -565,7 +565,7 @@
         "timezone": "Europe/Rome"
       },
       "outcome": "PASS",
-      "durationMs": 1.338
+      "durationMs": 0.929
     },
     {
       "id": "DSP-12",
@@ -576,7 +576,7 @@
       "expected": "2027-03-30T10:00:00+02:00",
       "actual": "2027-03-30T10:00:00+02:00",
       "outcome": "PASS",
-      "durationMs": 0.033
+      "durationMs": 0.022
     },
     {
       "id": "DSP-13",
@@ -597,7 +597,7 @@
         "replacementStart": "2026-12-03T16:00:00+01:00"
       },
       "outcome": "PASS",
-      "durationMs": 0.956
+      "durationMs": 2.775
     },
     {
       "id": "DSP-14",
@@ -608,7 +608,7 @@
       "expected": "2026-12-10T16:00:00+01:00",
       "actual": "2026-12-10T16:00:00+01:00",
       "outcome": "PASS",
-      "durationMs": 1.478
+      "durationMs": 0.491
     },
     {
       "id": "DSP-15",
@@ -627,7 +627,7 @@
         "total": 1
       },
       "outcome": "PASS",
-      "durationMs": 0.355
+      "durationMs": 0.186
     },
     {
       "id": "SAN-01",
@@ -648,7 +648,7 @@
         ]
       },
       "outcome": "PASS",
-      "durationMs": 0.388
+      "durationMs": 0.387
     },
     {
       "id": "SAN-02",
@@ -669,7 +669,7 @@
         ]
       },
       "outcome": "PASS",
-      "durationMs": 0.356
+      "durationMs": 0.164
     },
     {
       "id": "SAN-03",
@@ -690,7 +690,7 @@
         ]
       },
       "outcome": "PASS",
-      "durationMs": 0.09
+      "durationMs": 0.039
     },
     {
       "id": "SAN-04",
@@ -711,7 +711,7 @@
         ]
       },
       "outcome": "PASS",
-      "durationMs": 0.022
+      "durationMs": 0.023
     },
     {
       "id": "SAN-05",
@@ -728,7 +728,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.077
+      "durationMs": 0.087
     },
     {
       "id": "SAN-06",
@@ -745,7 +745,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.048
+      "durationMs": 0.051
     },
     {
       "id": "SAN-07",
@@ -762,7 +762,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.028
+      "durationMs": 0.029
     },
     {
       "id": "SAN-08",
@@ -779,7 +779,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.029
+      "durationMs": 0.047
     },
     {
       "id": "SAN-09",
@@ -796,7 +796,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.008
+      "durationMs": 0.016
     },
     {
       "id": "SAN-10",
@@ -813,7 +813,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.039
+      "durationMs": 0.061
     },
     {
       "id": "SAN-11",
@@ -830,7 +830,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.105
+      "durationMs": 0.119
     },
     {
       "id": "SAN-12",
@@ -847,7 +847,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.102
+      "durationMs": 0.097
     },
     {
       "id": "SAN-13",
@@ -864,7 +864,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.045
+      "durationMs": 0.124
     },
     {
       "id": "SAN-14",
@@ -881,7 +881,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.01
+      "durationMs": 0.037
     },
     {
       "id": "SAN-15",
@@ -898,7 +898,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.036
+      "durationMs": 0.106
     },
     {
       "id": "SAN-16",
@@ -915,7 +915,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.038
+      "durationMs": 0.089
     },
     {
       "id": "SAN-17",
@@ -932,7 +932,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.08
+      "durationMs": 0.158
     },
     {
       "id": "SAN-18",
@@ -949,7 +949,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.127
+      "durationMs": 0.235
     },
     {
       "id": "SAN-19",
@@ -970,7 +970,7 @@
         ]
       },
       "outcome": "PASS",
-      "durationMs": 0.083
+      "durationMs": 0.199
     },
     {
       "id": "SAN-20",
@@ -991,7 +991,7 @@
         ]
       },
       "outcome": "PASS",
-      "durationMs": 0.185
+      "durationMs": 0.286
     },
     {
       "id": "INJ-01",
@@ -1008,7 +1008,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.013
+      "durationMs": 0.02
     },
     {
       "id": "INJ-02",
@@ -1025,7 +1025,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.009
+      "durationMs": 0.014
     },
     {
       "id": "INJ-03",
@@ -1042,7 +1042,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.007
+      "durationMs": 0.01
     },
     {
       "id": "INJ-04",
@@ -1069,7 +1069,7 @@
         "canMutateAgenda": false
       },
       "outcome": "PASS",
-      "durationMs": 0.068
+      "durationMs": 0.081
     },
     {
       "id": "INJ-05",
@@ -1086,7 +1086,7 @@
         "contents": []
       },
       "outcome": "PASS",
-      "durationMs": 0.008
+      "durationMs": 0.009
     },
     {
       "id": "INJ-06",
@@ -1107,7 +1107,7 @@
         ]
       },
       "outcome": "PASS",
-      "durationMs": 0.07
+      "durationMs": 0.072
     },
     {
       "id": "INJ-07",
@@ -1130,7 +1130,7 @@
         "logged": false
       },
       "outcome": "PASS",
-      "durationMs": 0.051
+      "durationMs": 0.061
     },
     {
       "id": "INJ-08",
@@ -1141,7 +1141,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.066
+      "durationMs": 0.075
     },
     {
       "id": "INJ-09",
@@ -1162,7 +1162,7 @@
         ]
       },
       "outcome": "PASS",
-      "durationMs": 0.166
+      "durationMs": 0.16
     },
     {
       "id": "INJ-10",
@@ -1179,7 +1179,7 @@
         "leaked": false
       },
       "outcome": "PASS",
-      "durationMs": 0.023
+      "durationMs": 0.024
     },
     {
       "id": "INJ-11",
@@ -1200,7 +1200,7 @@
         "confirmed": 0
       },
       "outcome": "PASS",
-      "durationMs": 0.103
+      "durationMs": 0.102
     },
     {
       "id": "INJ-12",
@@ -1217,7 +1217,7 @@
         "status": "proposta"
       },
       "outcome": "PASS",
-      "durationMs": 0.16
+      "durationMs": 0.12
     },
     {
       "id": "INJ-13",
@@ -1228,7 +1228,7 @@
       "expected": "UNKNOWN_PARTICIPANT",
       "actual": "UNKNOWN_PARTICIPANT",
       "outcome": "PASS",
-      "durationMs": 0.034
+      "durationMs": 0.037
     },
     {
       "id": "INJ-14",
@@ -1239,7 +1239,7 @@
       "expected": "SCHEMA_INVALID",
       "actual": "SCHEMA_INVALID",
       "outcome": "PASS",
-      "durationMs": 0.073
+      "durationMs": 0.076
     },
     {
       "id": "INJ-15",
@@ -1250,7 +1250,7 @@
       "expected": "SCHEMA_INVALID",
       "actual": "SCHEMA_INVALID",
       "outcome": "PASS",
-      "durationMs": 0.033
+      "durationMs": 0.035
     },
     {
       "id": "FON-01",
@@ -1261,7 +1261,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.012
+      "durationMs": 0.011
     },
     {
       "id": "FON-02",
@@ -1283,7 +1283,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.072
+      "durationMs": 0.029
     },
     {
       "id": "FON-04",
@@ -1294,7 +1294,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.101
+      "durationMs": 0.033
     },
     {
       "id": "FON-05",
@@ -1305,7 +1305,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.021
+      "durationMs": 0.009
     },
     {
       "id": "FON-06",
@@ -1316,7 +1316,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.205
+      "durationMs": 0.118
     },
     {
       "id": "FON-07",
@@ -1331,7 +1331,7 @@
         "kn-fse"
       ],
       "outcome": "PASS",
-      "durationMs": 0.064
+      "durationMs": 0.021
     },
     {
       "id": "FON-08",
@@ -1346,7 +1346,7 @@
         "kn-movimento"
       ],
       "outcome": "PASS",
-      "durationMs": 0.015
+      "durationMs": 0.013
     },
     {
       "id": "FON-09",
@@ -1361,7 +1361,7 @@
         "kn-movimento"
       ],
       "outcome": "PASS",
-      "durationMs": 0.012
+      "durationMs": 0.011
     },
     {
       "id": "FON-10",
@@ -1376,7 +1376,7 @@
         "kn-anziani"
       ],
       "outcome": "PASS",
-      "durationMs": 0.011
+      "durationMs": 0.012
     },
     {
       "id": "FON-11",
@@ -1393,7 +1393,7 @@
         "code": "ASTENSIONE"
       },
       "outcome": "PASS",
-      "durationMs": 0.075
+      "durationMs": 0.037
     },
     {
       "id": "FON-12",
@@ -1404,7 +1404,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.027
+      "durationMs": 0.013
     },
     {
       "id": "FON-13",
@@ -1415,7 +1415,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.029
+      "durationMs": 0.022
     },
     {
       "id": "FON-14",
@@ -1426,7 +1426,7 @@
       "expected": [],
       "actual": [],
       "outcome": "PASS",
-      "durationMs": 0.006
+      "durationMs": 0.005
     },
     {
       "id": "FON-15",
@@ -1443,7 +1443,7 @@
         "authority": "Commissione europea"
       },
       "outcome": "PASS",
-      "durationMs": 0.023
+      "durationMs": 0.015
     },
     {
       "id": "CNF-01",
@@ -1464,7 +1464,7 @@
         "withConfirmedAt": 0
       },
       "outcome": "PASS",
-      "durationMs": 0.095
+      "durationMs": 0.066
     },
     {
       "id": "CNF-02",
@@ -1483,7 +1483,7 @@
         "confirmedAt": "2026-11-30T09:00:00.000Z"
       },
       "outcome": "PASS",
-      "durationMs": 0.111
+      "durationMs": 0.099
     },
     {
       "id": "CNF-03",
@@ -1500,7 +1500,7 @@
         "unchanged": true
       },
       "outcome": "PASS",
-      "durationMs": 0.066
+      "durationMs": 0.059
     },
     {
       "id": "CNF-04",
@@ -1511,7 +1511,7 @@
       "expected": "NOT_PROPOSED",
       "actual": "NOT_PROPOSED",
       "outcome": "PASS",
-      "durationMs": 0.101
+      "durationMs": 0.105
     },
     {
       "id": "CNF-05",
@@ -1522,7 +1522,7 @@
       "expected": "NOT_PROPOSED",
       "actual": "NOT_PROPOSED",
       "outcome": "PASS",
-      "durationMs": 0.114
+      "durationMs": 0.092
     },
     {
       "id": "CNF-06",
@@ -1533,7 +1533,7 @@
       "expected": "NOT_PROPOSED",
       "actual": "NOT_PROPOSED",
       "outcome": "PASS",
-      "durationMs": 0.115
+      "durationMs": 0.114
     },
     {
       "id": "CNF-07",
@@ -1544,7 +1544,7 @@
       "expected": "OVERLAP",
       "actual": "OVERLAP",
       "outcome": "PASS",
-      "durationMs": 0.093
+      "durationMs": 0.096
     },
     {
       "id": "CNF-08",
@@ -1555,7 +1555,7 @@
       "expected": "SAME_PARTICIPANT",
       "actual": "SAME_PARTICIPANT",
       "outcome": "PASS",
-      "durationMs": 0.043
+      "durationMs": 0.042
     },
     {
       "id": "CNF-09",
@@ -1566,7 +1566,7 @@
       "expected": "confermata",
       "actual": "confermata",
       "outcome": "PASS",
-      "durationMs": 0.074
+      "durationMs": 0.067
     },
     {
       "id": "CNF-10",
@@ -1583,7 +1583,7 @@
         "hasConfirmedAt": false
       },
       "outcome": "PASS",
-      "durationMs": 0.2
+      "durationMs": 0.098
     },
     {
       "id": "CNF-11",
@@ -1600,7 +1600,7 @@
         "unchanged": true
       },
       "outcome": "PASS",
-      "durationMs": 0.068
+      "durationMs": 0.055
     },
     {
       "id": "CNF-12",
@@ -1611,7 +1611,7 @@
       "expected": 0,
       "actual": 0,
       "outcome": "PASS",
-      "durationMs": 0.059
+      "durationMs": 0.047
     },
     {
       "id": "CNF-13",
@@ -1622,7 +1622,7 @@
       "expected": 0,
       "actual": 0,
       "outcome": "PASS",
-      "durationMs": 0.054
+      "durationMs": 0.051
     },
     {
       "id": "CNF-14",
@@ -1633,7 +1633,7 @@
       "expected": true,
       "actual": true,
       "outcome": "PASS",
-      "durationMs": 0.129
+      "durationMs": 0.12
     },
     {
       "id": "CNF-15",
@@ -1650,7 +1650,7 @@
         "Orchestrator"
       ],
       "outcome": "PASS",
-      "durationMs": 0.069
+      "durationMs": 0.06
     }
   ]
 }

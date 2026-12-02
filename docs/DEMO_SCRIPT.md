@@ -1,6 +1,6 @@
 # SaluteComune — Script della demo dal vivo
 
-Durata: circa 2 minuti e mezzo. Versione da 3 minuti per la giuria: `docs/DEMO_GUIDE.md`. Browser Chrome, URL Vercel o http://localhost:5173, finestra larga o telefono. Dati sintetici.
+Durata: circa 2 minuti e mezzo. Versione da 3 minuti per la giuria: `docs/DEMO_GUIDE.md`. Browser Chrome, https://salutecomune.vercel.app o http://localhost:5173, finestra larga o telefono. Dati sintetici.
 
 ## 1. Prima di salire sul palco
 

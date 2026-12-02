@@ -82,7 +82,7 @@ Test: 2 casi nuovi in `tests/semantic.test.ts`. Restano limiti dichiarati: le in
 | Dati dal cloud | validati | `SnapshotSchema` (Zod) prima di sostituire i dati locali; limiti di lunghezza; vincolo di dimensione nella tabella |
 | Dati personali dell'account | non nel database | Email e nome restano a Clerk; `cloud.ts` non legge campi del profilo Clerk (verificato da un test) |
 | Telemetria di Clerk | disattivata | `telemetry={false}` su `ClerkProvider` |
-| CSP | aggiornata | `script-src` e `connect-src` aggiungono solo `*.clerk.accounts.dev`, `challenges.cloudflare.com` (verifica anti-bot di Clerk) e `*.supabase.co`; `img-src` aggiunge `img.clerk.com` |
+| CSP | aggiornata | `script-src` e `connect-src` aggiungono solo `*.clerk.accounts.dev`, `challenges.cloudflare.com` (verifica anti-bot di Clerk), `*.protect.clerk.com` (protezione antifrode di Clerk; in `connect-src` con `:*`, `frame-src` incluso, come da documentazione Clerk) e `*.supabase.co`; `img-src` aggiunge `img.clerk.com` |
 | Zod e CSP | compatibili | `z.config({ jitless: true })` in `src/main.tsx`: niente `new Function`, niente segnalazioni CSP |
 
 Limiti: istanza Clerk di sviluppo; i testi nella copia cloud non passano un controllo lato server (restano visibili solo all'account che li ha scritti); nessuna bacheca condivisa tra account. **NOT RUN:** prova end-to-end con progetto Supabase e applicazione Clerk reali, che dipende dalla configurazione del team.
@@ -115,7 +115,7 @@ Scelta consapevole: la demo usata senza accesso viene salvata al primo accesso, 
 | Collegamento Clerk → Supabase | attivo | Integrazione Supabase attivata in Clerk (ruolo `authenticated` nei token); in Supabase, Third-Party Auth Clerk con dominio `workable-bluejay-6206.clerk.accounts.dev`: ENABLED |
 | Impostazioni del progetto | prudenti | Accesso automatico dell'API alle tabelle nuove disattivato; RLS automatica sulle tabelle nuove attivata |
 
-**NOT RUN:** salvataggio con un account reale e verifica su Vercel (in corso).
+**NOT RUN:** salvataggio con un account reale.
 
 ## Aggiornamento 15:05 — OpenRouter come secondo fornitore AI
 
@@ -129,3 +129,13 @@ Scelta consapevole: la demo usata senza accesso viene salvata al primo accesso, 
 | Chiave | solo server | `OPENROUTER_API_KEY` come variabile Sensitive su Vercel; mai nel bundle, nei log o nel repository; il test sul bundle la cerca anche come `sk-or-v1` |
 
 **Nota operativa:** la chiave di prova è stata scritta in chat dal team; va considerata esposta, con limite di spesa basso e da revocare dopo l'evento.
+
+## Aggiornamento 15:10 — Deploy su Vercel
+
+| Controllo | Esito | Evidenza |
+|---|---|---|
+| Sito pubblico | online | https://salutecomune.vercel.app — `/`, `/accesso`, `/progetto`, `/trasparenza` e una pagina inesistente rispondono 200 (riscrittura SPA) |
+| Intestazioni | presenti | CSP, HSTS, `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` senza fotocamera, microfono, posizione |
+| CSP con Clerk | corretta dopo il primo deploy | Il primo deploy bloccava lo script antifrode di Clerk (`cdn.protect.clerk.com`); Clerk risultava comunque `ready`. Aggiunto `*.protect.clerk.com` |
+| Segreti nel bundle | nessuno | Bundle scaricato dal sito: nessun `sk-or-v1`, `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `sk_test_`, `service_role`; presenti solo le chiavi pubbliche di Clerk e Supabase. `sb_secret_` compare solo come testo dentro supabase-js |
+| AI senza chiave | spenta | `GET /api/semantic` → `{"available":false}`: nessuna simulazione |
