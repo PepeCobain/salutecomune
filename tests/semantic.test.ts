@@ -147,6 +147,10 @@ describe('POST /api/semantic', () => {
   it('origine diversa: rifiutata', async () => {
     expect((await POST(post(BIKE, { 'sec-fetch-site': 'cross-site' }))).status).toBe(403);
     expect((await POST(post(BIKE, { origin: 'https://altro.example' }))).status).toBe(403);
+    // Senza Origin (per esempio uno script con curl): rifiutata.
+    const noOrigin = post(BIKE);
+    noOrigin.headers.delete('origin');
+    expect((await POST(noOrigin)).status).toBe(403);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -221,6 +225,12 @@ describe('POST /api/semantic', () => {
     for (let i = 0; i < 10; i++) expect((await POST(post(BIKE))).status).toBe(200);
     expect((await POST(post(BIKE))).status).toBe(429);
     expect((await POST(post(BIKE, { 'x-forwarded-for': '198.51.100.1' }))).status).toBe(200);
+  });
+
+  it('tetto complessivo per istanza: oltre 30 richieste al minuto anche da IP diversi', async () => {
+    vi.stubEnv('AI_ENABLED', 'false');
+    for (let i = 0; i < 30; i++) expect((await POST(post(BIKE, { 'x-forwarded-for': `198.51.100.${i}` }))).status).toBe(200);
+    expect((await POST(post(BIKE, { 'x-forwarded-for': '192.0.2.250' }))).status).toBe(429);
   });
 });
 

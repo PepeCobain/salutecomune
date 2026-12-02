@@ -16,9 +16,9 @@ Prototipo indipendente. Stato al 2 dicembre 2026, 13:50. La fonte unica delle fr
 
 1. **Browser** (`src/services/semantic.ts`, l'unico punto del codice del browser che fa chiamate di rete). Invia `{ title, description }` a `POST /api/semantic` dello stesso sito, con un timeout di 9 secondi. Non invia nome, età, profilo, interessi salvati, disponibilità, quartiere o identificativi.
 2. **Funzione Vercel** (`api/semantic.ts`). Controlli prima della chiamata:
-   - stessa origine (`Sec-Fetch-Site`, `Origin`);
+   - stessa origine: `Origin` obbligatorio e uguale al sito, `Sec-Fetch-Site` se presente. È un filtro contro altri siti, non un'autenticazione: uno script può falsificare le intestazioni;
    - corpo JSON di al massimo 2 KB, titolo di al massimo 80 caratteri, descrizione di al massimo 500, validati con Zod;
-   - limite indicativo di 10 richieste al minuto per IP (in memoria, per singola istanza: non è un limite globale);
+   - limite indicativo di 10 richieste al minuto per IP e 30 al minuto in totale (in memoria, per singola istanza: non è un limite globale);
    - Guardian (`screenActivityText`): se il testo contiene soldi, temi di salute, dati personali, luoghi privati, finalità romantiche o minori, la richiesta si ferma con `rifiutato` e il fornitore non viene chiamato.
 3. **Fornitore AI** (OpenAI, modello indicato in `AI_MODEL`). Riceve il testo della proposta e il catalogo degli interessi (codici ed etichette). Istruzioni: scegliere solo codici del catalogo, citare la parola esatta del testo, non dedurre salute, età, emozioni o caratteristiche personali. Timeout di 8 secondi.
 4. **Funzione Vercel, controlli dopo la risposta:**
@@ -48,4 +48,4 @@ Prototipo indipendente. Stato al 2 dicembre 2026, 13:50. La fonte unica delle fr
 
 - Il Guardian è a regole: riduce i casi evidenti, non garantisce di fermare ogni formulazione.
 - Chi usa il sito pubblico può scrivere testi reali. L'app chiede dati sintetici, ma non può impedirlo del tutto. Il Guardian blocca email, telefoni e temi di salute prima dell'invio.
-- Il limite di frequenza è per istanza. In un pilota servirebbe un limite globale e un'autenticazione.
+- Il limite di frequenza è per istanza. Il vero tetto di spesa è il budget impostato nell'account del fornitore AI. In un pilota servirebbe un limite globale e un'autenticazione.

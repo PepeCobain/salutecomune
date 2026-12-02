@@ -8,7 +8,8 @@
  * - AI_MODEL             nome del modello (restituito al client per trasparenza)
  *
  * Limiti: corpo JSON ≤ 2 KB, titolo ≤ 80, descrizione ≤ 500, solo stessa origine, timeout 8 s,
- * rate limit indicativo per IP IN MEMORIA: vale per singola istanza della funzione, non è globale.
+ * rate limit indicativo IN MEMORIA (10 al minuto per IP, 30 al minuto in totale): vale per singola istanza
+ * della funzione, non è globale. Il vero tetto di spesa va impostato nell'account del fornitore AI.
  * Nei log finiscono solo codici di stato, mai i testi. Nessuna risposta grezza del provider esce da qui.
  */
 import {
@@ -26,7 +27,7 @@ import {
 } from '../src/agents/semantic.js';
 
 const PROVIDER_TIMEOUT_MS = 8000;
-const RATE_LIMIT = { max: 10, windowMs: 60_000, maxTrackedIps: 5000 };
+const RATE_LIMIT = { max: 10, globalMax: 30, windowMs: 60_000, maxTrackedIps: 5000 };
 
 // --- Provider -----------------------------------------------------------------------------------
 
@@ -102,29 +103,47 @@ export function readSemanticConfig(env: Env = processEnv()): SemanticConfig {
 // --- Controlli sulla richiesta ------------------------------------------------------------------
 
 const hits = new Map<string, number[]>();
+let globalHits: number[] = [];
 
 export function resetRateLimit(): void {
   hits.clear();
+  globalHits = [];
 }
 
+/** Su Vercel x-forwarded-for e x-real-ip sono impostati dalla piattaforma con l'IP del client. */
 function clientIp(req: Request): string {
   return req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'sconosciuto';
 }
 
+/** Limite per IP più un tetto complessivo per istanza, che limita la spesa anche con molti IP diversi. */
 function rateLimited(ip: string, now = Date.now()): boolean {
-  if (hits.size > RATE_LIMIT.maxTrackedIps) hits.clear();
+  globalHits = globalHits.filter((t) => now - t < RATE_LIMIT.windowMs);
+  if (globalHits.length >= RATE_LIMIT.globalMax) return true;
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_LIMIT.windowMs);
   recent.push(now);
+  // Reinserisce l'IP in fondo: la Map resta ordinata dal meno recente, che viene tolto per primo.
+  hits.delete(ip);
   hits.set(ip, recent);
-  return recent.length > RATE_LIMIT.max;
+  while (hits.size > RATE_LIMIT.maxTrackedIps) {
+    const oldest = hits.keys().next().value;
+    if (oldest === undefined) break;
+    hits.delete(oldest);
+  }
+  if (recent.length > RATE_LIMIT.max) return true;
+  globalHits.push(now);
+  return false;
 }
 
-/** Solo stessa origine: Sec-Fetch-Site, se presente, deve essere same-origin; Origin, se presente, deve avere lo stesso host. */
+/**
+ * Solo stessa origine. I browser inviano sempre Origin nelle POST fatte con fetch: una richiesta senza Origin
+ * non viene dal sito e si rifiuta. Sec-Fetch-Site, se presente, deve essere same-origin.
+ * È un filtro contro l'uso dal browser di altri siti, non un'autenticazione: uno script può falsificare le intestazioni.
+ */
 function sameOrigin(req: Request): boolean {
   const site = req.headers.get('sec-fetch-site');
   if (site !== null && site !== 'same-origin') return false;
   const origin = req.headers.get('origin');
-  if (!origin) return true;
+  if (!origin) return false;
   try {
     return new URL(origin).host === (req.headers.get('host') ?? new URL(req.url).host);
   } catch {

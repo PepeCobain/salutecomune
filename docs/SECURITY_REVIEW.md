@@ -63,3 +63,12 @@ Ci sono 8 test nuovi, compresi 3 controlli che devono restare ammessi ("contribu
 Un test verifica che nel codice del browser non compaiano chiavi né variabili `VITE_` con segreti. Il limite di frequenza in memoria non è globale: per un pilota servono un limite condiviso e l'autenticazione.
 
 **Ancora NOT RUN:** `npm audit`, una chiamata reale al fornitore AI, la verifica degli header di sicurezza sul dominio Vercel (definiti in `vercel.json`, da controllare dopo il deploy).
+
+## Aggiornamento 14:15 — revisione automatica della funzione AI
+
+Segnalazione (media): limite di frequenza aggirabile e possibile abuso dei costi del fornitore AI. Corretto:
+- `POST /api/semantic` rifiuta le richieste senza `Origin`: i browser lo inviano sempre nelle POST;
+- oltre al limite per IP (10 al minuto), un tetto complessivo di 30 richieste al minuto per istanza;
+- quando gli IP tracciati sono troppi, si tolgono i meno recenti invece di azzerare tutto.
+
+Test: 2 casi nuovi in `tests/semantic.test.ts`. Restano limiti dichiarati: le intestazioni si possono falsificare e i limiti sono per istanza. Il tetto di spesa vero va impostato dal team nell'account del fornitore AI (budget mensile basso e chiave dedicata al progetto). Un limite globale con archivio esterno (per esempio Vercel KV) richiederebbe una nuova dipendenza: rimandato.
