@@ -14,3 +14,4 @@ playwright-report/
 
 # Risultato grezzo di Vitest: contiene percorsi locali, si rigenera con npm run evidence
 docs/evidence/vitest-results.json
+*.tsbuildinfo
