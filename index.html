@@ -15,7 +15,17 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Schermata di attesa statica: visibile subito, React la sostituisce al primo render. -->
+    <div id="root">
+      <div
+        role="status"
+        style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; font-family: system-ui, -apple-system, sans-serif; color: #103b42; text-align: center; padding: 2rem"
+      >
+        <img src="/favicon.svg" alt="" width="72" height="72" />
+        <p style="margin: 0; font-size: 1.5rem; font-weight: 700">SaluteComune</p>
+        <p style="margin: 0; font-size: 1.125rem">Caricamento della demo…</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

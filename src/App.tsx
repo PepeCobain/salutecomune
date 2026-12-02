@@ -43,9 +43,12 @@ export default function App() {
 
   if (!ready) {
     return (
-      <p role="status" className="p-8 text-muted">
-        Caricamento della demo…
-      </p>
+      // Stesso aspetto della schermata statica di index.html: nessun salto visivo durante il caricamento.
+      <div role="status" className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center text-[#103b42]">
+        <img src="/favicon.svg" alt="" width={72} height={72} />
+        <p className="text-2xl font-bold">SaluteComune</p>
+        <p className="text-lg">Caricamento della demo…</p>
+      </div>
     );
   }
 

@@ -87,8 +87,14 @@ export function CloudSync() {
     }
 
     if (!cloudEnabled) return;
-    const c = createCloudClient(() => token.current());
-    if (!c) return;
+    // La libreria di Supabase si scarica solo ora, dopo l'accesso.
+    const clientReady = createCloudClient(() => token.current());
+    clientReady.catch(() => undefined); // l'errore viene gestito da chi usa il client
+    const client = async () => {
+      const c = await clientReady;
+      if (!c) throw new Error('CLOUD_CLIENT');
+      return c;
+    };
 
     const account = userId;
     let active = true;
@@ -99,7 +105,7 @@ export function CloudSync() {
       if (!active) return;
       status({ state: 'salvataggio' });
       try {
-        await saveSnapshot(c, account, toSnapshot(useDemo.getState()));
+        await saveSnapshot(await client(), account, toSnapshot(useDemo.getState()));
         if (active) status({ state: 'salvato', savedAt: time() });
       } catch {
         if (active) status({ state: 'errore', notice: 'Salvataggio nel cloud non riuscito. I dati restano in questo browser.' });
@@ -112,7 +118,7 @@ export function CloudSync() {
         const wasLoaded = loaded;
         loaded = false; // nessun salvataggio automatico deve ricreare la riga appena cancellata
         try {
-          await deleteSnapshot(c, account);
+          await deleteSnapshot(await client(), account);
           deleted.current = true;
           status({ state: 'disconnesso', savedAt: null, notice: 'I tuoi dati sono stati cancellati dal cloud.' });
           return true;
@@ -130,6 +136,8 @@ export function CloudSync() {
         if (belongsToAnotherAccount(readLocalOwner(), account)) await useDemo.getState().resetData();
         if (!active) return;
         writeLocalOwner(account);
+        const c = await client();
+        if (!active) return;
         const found = await loadSnapshot(c);
         if (!active) return;
         if (found.kind === 'ok') {

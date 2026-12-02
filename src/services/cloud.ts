@@ -11,7 +11,7 @@
  * Le tre variabili sono chiavi pubbliche per design (publishable key di Clerk e di Supabase):
  * la protezione dei dati è la RLS, non la segretezza della chiave.
  */
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { AgentEventSchema, CommunityActivitySchema, PersonaSchema, ReportSchema } from '../types/contracts';
 
@@ -41,9 +41,13 @@ export type Snapshot = z.infer<typeof SnapshotSchema>;
 export type TokenGetter = () => Promise<string | null>;
 export type CloudClient = SupabaseClient;
 
-/** Client Supabase che usa il token di sessione di Clerk (integrazione "third-party auth"). */
-export function createCloudClient(getToken: TokenGetter): SupabaseClient | null {
+/**
+ * Client Supabase che usa il token di sessione di Clerk (integrazione "third-party auth").
+ * La libreria si scarica solo qui, cioè dopo l'accesso: chi usa la demo senza account non la carica.
+ */
+export async function createCloudClient(getToken: TokenGetter): Promise<SupabaseClient | null> {
   if (!cloudEnabled || !SUPABASE_URL || !SUPABASE_KEY) return null;
+  const { createClient } = await import('@supabase/supabase-js');
   return createClient(SUPABASE_URL, SUPABASE_KEY, { accessToken: getToken });
 }
 
