@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.vite/
+.vercel/
+.env
+.env.*
+!.env.example
+.DS_Store
+.claude/settings.local.json
+*.log
+
+# Risultato grezzo di Vitest: contiene percorsi locali, si rigenera con npm run evidence
+docs/evidence/vitest-results.json

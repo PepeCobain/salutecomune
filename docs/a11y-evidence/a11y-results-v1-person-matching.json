@@ -1,0 +1,1142 @@
+{
+ "axe": [
+  {
+   "mode": "standard",
+   "page": "landing",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Prevenzione e salute di comunità — SaluteComune",
+   "h1": [
+    "Generazioni diverse. Una salute comune."
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "landing",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Prevenzione e salute di comunità — SaluteComune",
+   "h1": [
+    "Generazioni diverse. Una salute comune."
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "landing",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Prevenzione e salute di comunità — SaluteComune",
+   "h1": [
+    "Generazioni diverse. Una salute comune."
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "landing",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Prevenzione e salute di comunità — SaluteComune",
+   "h1": [
+    "Generazioni diverse. Una salute comune."
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "accesso",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Entra nella demo — SaluteComune",
+   "h1": [
+    "Accedi a SaluteComune"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "accesso",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Entra nella demo — SaluteComune",
+   "h1": [
+    "Accedi a SaluteComune"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "accesso",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Entra nella demo — SaluteComune",
+   "h1": [
+    "Accedi a SaluteComune"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "accesso",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Entra nella demo — SaluteComune",
+   "h1": [
+    "Accedi a SaluteComune"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "accessibilita-pubblica",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Accessibilità — SaluteComune",
+   "h1": [
+    "Accessibilità"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "accessibilita-pubblica",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Accessibilità — SaluteComune",
+   "h1": [
+    "Accessibilità"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "accessibilita-pubblica",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Accessibilità — SaluteComune",
+   "h1": [
+    "Accessibilità"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "accessibilita-pubblica",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Accessibilità — SaluteComune",
+   "h1": [
+    "Accessibilità"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "inizio",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Inizio — SaluteComune",
+   "h1": [
+    "Buongiorno, Anna"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "inizio",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Inizio — SaluteComune",
+   "h1": [
+    "Buongiorno, Anna"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "inizio",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Inizio — SaluteComune",
+   "h1": [
+    "Buongiorno, Anna"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "inizio",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Inizio — SaluteComune",
+   "h1": [
+    "Buongiorno, Anna"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "incontra",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Incontra persone — SaluteComune",
+   "h1": [
+    "Incontra persone"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "incontra",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Incontra persone — SaluteComune",
+   "h1": [
+    "Incontra persone"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "incontra",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Incontra persone — SaluteComune",
+   "h1": [
+    "Incontra persone"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "incontra",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Incontra persone — SaluteComune",
+   "h1": [
+    "Incontra persone"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "appuntamenti",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "I miei appuntamenti — SaluteComune",
+   "h1": [
+    "I miei appuntamenti"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "appuntamenti",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "I miei appuntamenti — SaluteComune",
+   "h1": [
+    "I miei appuntamenti"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "appuntamenti",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "I miei appuntamenti — SaluteComune",
+   "h1": [
+    "I miei appuntamenti"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "appuntamenti",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "I miei appuntamenti — SaluteComune",
+   "h1": [
+    "I miei appuntamenti"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "informazioni",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Informazioni sulla salute — SaluteComune",
+   "h1": [
+    "Informazioni sulla salute"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "informazioni",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Informazioni sulla salute — SaluteComune",
+   "h1": [
+    "Informazioni sulla salute"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "informazioni",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Informazioni sulla salute — SaluteComune",
+   "h1": [
+    "Informazioni sulla salute"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "informazioni",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Informazioni sulla salute — SaluteComune",
+   "h1": [
+    "Informazioni sulla salute"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "condividi",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Condividi ciò che sai — SaluteComune",
+   "h1": [
+    "Condividi ciò che sai"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "condividi",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Condividi ciò che sai — SaluteComune",
+   "h1": [
+    "Condividi ciò che sai"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "condividi",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Condividi ciò che sai — SaluteComune",
+   "h1": [
+    "Condividi ciò che sai"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "condividi",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Condividi ciò che sai — SaluteComune",
+   "h1": [
+    "Condividi ciò che sai"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "come-funziona",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Come funziona — SaluteComune",
+   "h1": [
+    "Come funziona"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "come-funziona",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Come funziona — SaluteComune",
+   "h1": [
+    "Come funziona"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "standard",
+   "page": "come-funziona",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Come funziona — SaluteComune",
+   "h1": [
+    "Come funziona"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "standard",
+   "page": "come-funziona",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "18px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Come funziona — SaluteComune",
+   "h1": [
+    "Come funziona"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "landing",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Prevenzione e salute di comunità — SaluteComune",
+   "h1": [
+    "Generazioni diverse. Una salute comune."
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "landing",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Prevenzione e salute di comunità — SaluteComune",
+   "h1": [
+    "Generazioni diverse. Una salute comune."
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "landing",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Prevenzione e salute di comunità — SaluteComune",
+   "h1": [
+    "Generazioni diverse. Una salute comune."
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "landing",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Prevenzione e salute di comunità — SaluteComune",
+   "h1": [
+    "Generazioni diverse. Una salute comune."
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "accesso",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Entra nella demo — SaluteComune",
+   "h1": [
+    "Accedi a SaluteComune"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "accesso",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Entra nella demo — SaluteComune",
+   "h1": [
+    "Accedi a SaluteComune"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "accesso",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Entra nella demo — SaluteComune",
+   "h1": [
+    "Accedi a SaluteComune"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "accesso",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Entra nella demo — SaluteComune",
+   "h1": [
+    "Accedi a SaluteComune"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "accessibilita-pubblica",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Accessibilità — SaluteComune",
+   "h1": [
+    "Accessibilità"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "accessibilita-pubblica",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Accessibilità — SaluteComune",
+   "h1": [
+    "Accessibilità"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "accessibilita-pubblica",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Accessibilità — SaluteComune",
+   "h1": [
+    "Accessibilità"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "accessibilita-pubblica",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Accessibilità — SaluteComune",
+   "h1": [
+    "Accessibilità"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "inizio",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Inizio — SaluteComune",
+   "h1": [
+    "Buongiorno, Anna"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "inizio",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Inizio — SaluteComune",
+   "h1": [
+    "Buongiorno, Anna"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "inizio",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Inizio — SaluteComune",
+   "h1": [
+    "Buongiorno, Anna"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "inizio",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Inizio — SaluteComune",
+   "h1": [
+    "Buongiorno, Anna"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "incontra",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Incontra persone — SaluteComune",
+   "h1": [
+    "Incontra persone"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "incontra",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Incontra persone — SaluteComune",
+   "h1": [
+    "Incontra persone"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "incontra",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Incontra persone — SaluteComune",
+   "h1": [
+    "Incontra persone"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "incontra",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Incontra persone — SaluteComune",
+   "h1": [
+    "Incontra persone"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "appuntamenti",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "I miei appuntamenti — SaluteComune",
+   "h1": [
+    "I miei appuntamenti"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "appuntamenti",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "I miei appuntamenti — SaluteComune",
+   "h1": [
+    "I miei appuntamenti"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "appuntamenti",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "I miei appuntamenti — SaluteComune",
+   "h1": [
+    "I miei appuntamenti"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "appuntamenti",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "I miei appuntamenti — SaluteComune",
+   "h1": [
+    "I miei appuntamenti"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "informazioni",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Informazioni sulla salute — SaluteComune",
+   "h1": [
+    "Informazioni sulla salute"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "informazioni",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Informazioni sulla salute — SaluteComune",
+   "h1": [
+    "Informazioni sulla salute"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "informazioni",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Informazioni sulla salute — SaluteComune",
+   "h1": [
+    "Informazioni sulla salute"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "informazioni",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Informazioni sulla salute — SaluteComune",
+   "h1": [
+    "Informazioni sulla salute"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "condividi",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Condividi ciò che sai — SaluteComune",
+   "h1": [
+    "Condividi ciò che sai"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "condividi",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Condividi ciò che sai — SaluteComune",
+   "h1": [
+    "Condividi ciò che sai"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "condividi",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Condividi ciò che sai — SaluteComune",
+   "h1": [
+    "Condividi ciò che sai"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "condividi",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Condividi ciò che sai — SaluteComune",
+   "h1": [
+    "Condividi ciò che sai"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "come-funziona",
+   "width": 320,
+   "overflowX": false,
+   "scrollWidth": 320,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Come funziona — SaluteComune",
+   "h1": [
+    "Come funziona"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "come-funziona",
+   "width": 390,
+   "overflowX": false,
+   "scrollWidth": 390,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Come funziona — SaluteComune",
+   "h1": [
+    "Come funziona"
+   ],
+   "violations": []
+  },
+  {
+   "mode": "semplice",
+   "page": "come-funziona",
+   "width": 768,
+   "overflowX": false,
+   "scrollWidth": 768,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Come funziona — SaluteComune",
+   "h1": [
+    "Come funziona"
+   ],
+   "violations": null
+  },
+  {
+   "mode": "semplice",
+   "page": "come-funziona",
+   "width": 1440,
+   "overflowX": false,
+   "scrollWidth": 1440,
+   "rootFont": "22px",
+   "smallTargets": [],
+   "smallCount": 0,
+   "title": "Come funziona — SaluteComune",
+   "h1": [
+    "Come funziona"
+   ],
+   "violations": []
+  }
+ ],
+ "keyboard": [
+  "Tab x4 -> profilo Anna",
+  "focus visibile: solid 3px",
+  "Enter -> /portale",
+  "Tab x7 -> link Incontra persone",
+  "proposta mostrata senza clic aggiuntivi (ricerca automatica)",
+  "focus dopo cambio pagina: #contenuto",
+  "Tab x2 -> Accetto",
+  "appuntamento presente in 'I miei appuntamenti' dopo conferma da tastiera"
+ ],
+ "zoom200": [
+  {
+   "page": "landing",
+   "overflowX": false,
+   "scrollWidth": 640
+  },
+  {
+   "page": "accesso",
+   "overflowX": false,
+   "scrollWidth": 640
+  },
+  {
+   "page": "accessibilita-pubblica",
+   "overflowX": false,
+   "scrollWidth": 640
+  },
+  {
+   "page": "inizio",
+   "overflowX": false,
+   "scrollWidth": 640
+  },
+  {
+   "page": "incontra",
+   "overflowX": false,
+   "scrollWidth": 640
+  },
+  {
+   "page": "appuntamenti",
+   "overflowX": false,
+   "scrollWidth": 640
+  },
+  {
+   "page": "informazioni",
+   "overflowX": false,
+   "scrollWidth": 640
+  },
+  {
+   "page": "condividi",
+   "overflowX": false,
+   "scrollWidth": 640
+  },
+  {
+   "page": "come-funziona",
+   "overflowX": false,
+   "scrollWidth": 640
+  }
+ ],
+ "console_errors": []
+}

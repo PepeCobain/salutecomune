@@ -1,0 +1,38 @@
+KEYBOARD:
+  Tab x3 -> Giovanni
+  focus visibile: solid 3px
+  Tab x11 -> Proponi
+  focus dopo cambio pagina: #contenuto
+  Tab x1 -> Compila con l
+  Tab x5 -> Prepara la proposta
+  focus dopo anteprima: Controlla prima di pubblicare
+  Tab x13 -> Pubblica la proposta
+  proposta pubblicata solo dopo 'Pubblica la proposta'
+  Tab x4 -> Sara
+  Tab x5 -> Esplora
+  primo suggerimento per Sara: Ripariamo le biciclette insieme
+  Tab x9 -> Partecipo
+  'Partecipo' su: Ripariamo le biciclette insieme; focus dopo Enter: MAIN
+  FAIL percorso tastiera su http://localhost:5173/portale/esplora: tastiera: 'Sì, partecipo' non raggiunto, ultimo: 'Vai al contenuto' su http://localhost:5173/portale/esplora
+  adesione di Sara completata con un clic (fallback), larghezza 390
+AXE ANALYSES: 66 AXE WIDTHS: [320, 390, 768, 1440] MODES: ['testo-grande', 'unica']
+TEXT SIZE: {'rootFontPrima': '18px', 'altezzaPulsanteNormale': 56, 'rootFontDopo': '22px', 'salvato': 'grande', 'rootFontAlPrimoRender': '18px', 'rootFontDopoRicarica': '22px', 'checkboxDopoRicarica': True, 'altezzaPulsanteTestoGrande': 60, 'rootFontDopoDisattivazione': '18px'}
+AXE VIOLATIONS: 0
+OVERFLOW-X: ['testo-grande/settimana/320']
+ZOOM200 OVERFLOW: []
+SMALL TARGETS (<48px): 16
+   ('unica/esplora-segnalazione/390', 5, ['input "" 27x27', 'input "" 27x27', 'input "" 27x27', 'input "" 27x27'])
+   ('unica/proponi-anteprima/390', 5, ['input "" 27x27', 'input "" 27x27', 'input "" 27x27', 'input "" 27x27'])
+   ('unica/esplora-segnalazione/1440', 5, ['input "" 27x27', 'input "" 27x27', 'input "" 27x27', 'input "" 27x27'])
+   ('unica/proponi-anteprima/1440', 5, ['input "" 27x27', 'input "" 27x27', 'input "" 27x27', 'input "" 27x27'])
+   ('unica/accessibilita-pubblica/320', 1, ['input "" 27x27'])
+   ('unica/accessibilita-pubblica/390', 1, ['input "" 27x27'])
+   ('unica/accessibilita-pubblica/768', 1, ['input "" 27x27'])
+   ('unica/accessibilita-pubblica/1440', 1, ['input "" 27x27'])
+   ('unica/proponi/320', 1, ['input "" 27x27'])
+   ('unica/proponi/390', 1, ['input "" 27x27'])
+   ('unica/proponi/768', 1, ['input "" 27x27'])
+   ('unica/proponi/1440', 1, ['input "" 27x27'])
+TITLES: ['Accessibilità — SaluteComune', 'Come funziona — SaluteComune', 'Entra nella demo — SaluteComune', 'Esplora — SaluteComune', 'I miei interessi — SaluteComune', 'Il progetto — SaluteComune', 'Informazioni sulla salute — SaluteComune', 'Inizio — SaluteComune', 'La mia settimana — SaluteComune', 'Luoghi di fiducia — SaluteComune', 'Prevenzione e salute di comunità — SaluteComune', 'Proponi — SaluteComune']
+H1 missing: []
+CONSOLE ERRORS: []

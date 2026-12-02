@@ -1,0 +1,35 @@
+KEYBOARD:
+  Tab x4 -> Giovanni
+  focus visibile: solid 3px
+  Tab x8 -> Proponi
+  focus dopo cambio pagina: #contenuto
+  Tab x1 -> Compila con l
+  Tab x5 -> Prepara la proposta
+  focus dopo anteprima: Controlla prima di pubblicare
+  Tab x13 -> Pubblica la proposta
+  proposta pubblicata solo dopo 'Pubblica la proposta'
+  Tab x5 -> Sara
+  Tab x7 -> Esplora
+  primo suggerimento per Sara: Ripariamo le biciclette insieme
+  Tab x1 -> Partecipo
+  Tab x1 -> Sì, partecipo
+  attività presente in 'La mia settimana' dopo conferma da tastiera
+AXE VIOLATIONS: 0
+OVERFLOW-X: []
+ZOOM200 OVERFLOW: []
+SMALL TARGETS (<48px): 16
+   ('standard/esplora-segnalazione/390', 5, ['input "" 27x27', 'input "" 27x27', 'input "" 27x27', 'input "" 27x27'])
+   ('standard/proponi-anteprima/390', 5, ['input "" 27x27', 'input "" 27x27', 'input "" 27x27', 'input "" 27x27'])
+   ('standard/esplora-segnalazione/1440', 5, ['input "" 27x27', 'input "" 27x27', 'input "" 27x27', 'input "" 27x27'])
+   ('standard/proponi-anteprima/1440', 5, ['input "" 27x27', 'input "" 27x27', 'input "" 27x27', 'input "" 27x27'])
+   ('semplice/esplora-segnalazione/390', 5, ['input "" 33x33', 'input "" 33x33', 'input "" 33x33', 'input "" 33x33'])
+   ('semplice/proponi-anteprima/390', 5, ['input "" 33x33', 'input "" 33x33', 'input "" 33x33', 'input "" 33x33'])
+   ('semplice/esplora-segnalazione/1440', 5, ['input "" 33x33', 'input "" 33x33', 'input "" 33x33', 'input "" 33x33'])
+   ('semplice/proponi-anteprima/1440', 5, ['input "" 33x33', 'input "" 33x33', 'input "" 33x33', 'input "" 33x33'])
+   ('standard/proponi/320', 1, ['input "" 27x27'])
+   ('standard/proponi/390', 1, ['input "" 27x27'])
+   ('standard/proponi/768', 1, ['input "" 27x27'])
+   ('standard/proponi/1440', 1, ['input "" 27x27'])
+TITLES: ['Accessibilità — SaluteComune', 'Come funziona — SaluteComune', 'Entra nella demo — SaluteComune', 'Esplora — SaluteComune', 'I miei interessi — SaluteComune', 'Informazioni sulla salute — SaluteComune', 'Inizio — SaluteComune', 'La mia settimana — SaluteComune', 'Prevenzione e salute di comunità — SaluteComune', 'Proponi — SaluteComune']
+H1 missing: []
+CONSOLE ERRORS: []

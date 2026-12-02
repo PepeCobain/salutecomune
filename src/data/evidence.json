@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-12-02T12:44:00.636Z",
+  "tests": {
+    "status": "PASS",
+    "passed": 191,
+    "total": 191,
+    "files": 5,
+    "ranAt": "2026-12-02T12:20:07.218Z"
+  },
+  "benchmark": {
+    "status": "PASS",
+    "passed": 100,
+    "cases": 100,
+    "label": "latest",
+    "ranAt": "2026-12-02T12:41:35.350Z"
+  },
+  "accessibility": {
+    "status": "PASS",
+    "axeAnalyses": 28,
+    "axeViolations": 0,
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "axeWidths": [
+      390,
+      1440
+    ],
+    "overflowAt320": false,
+    "zoom200Overflow": false,
+    "keyboardSteps": 15,
+    "consoleErrors": 0,
+    "ranAt": "2026-12-02T12:14:21.966Z"
+  },
+  "notRun": [
+    "VoiceOver o altri lettori di schermo",
+    "smartphone reali",
+    "test con persone anziane",
+    "revisione medica dei contenuti",
+    "red team indipendente"
+  ]
+}

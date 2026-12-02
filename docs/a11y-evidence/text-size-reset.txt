@@ -1,0 +1,5 @@
+dopo attivazione (pagina pubblica): 22px grande
+landing: 22px
+dopo reset: 18px None
+dopo reset + ricarica: 18px
+checkbox dopo reset: False

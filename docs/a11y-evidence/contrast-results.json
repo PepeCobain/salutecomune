@@ -1,0 +1,940 @@
+{
+ "tokens": {
+  "petrolio": "#103B42",
+  "primario": "#176B58",
+  "primario-scuro": "#0F5444",
+  "secondario": "#168577",
+  "sfondo": "#FAF6EF",
+  "superficie": "#FFFFFF",
+  "testo": "#172B2B",
+  "muted": "#49635E",
+  "bordo": "#D3E2DD",
+  "bordo-forte": "#6B817B",
+  "focus": "#0B5CA6",
+  "success-bg": "#E3F3EB",
+  "warning": "#805300",
+  "warning-bg": "#FFF3D6",
+  "danger": "#A12832",
+  "danger-bg": "#FDEBEC",
+  "info": "#15588A",
+  "info-bg": "#E8F3FA",
+  "civico": "#1D5C9E",
+  "civico-bg": "#E8F0F9",
+  "ambra": "#7A4B00",
+  "ambra-bg": "#FFEBC2",
+  "terracotta": "#8F3E1E"
+ },
+ "static": [
+  {
+   "fg": "testo",
+   "fgHex": "#172B2B",
+   "bg": "sfondo",
+   "bgHex": "#FAF6EF",
+   "kind": "text",
+   "where": "corpo pagina, chip non selezionati in hover",
+   "ratio": 13.76,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "testo",
+   "fgHex": "#172B2B",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "text",
+   "where": "card, chip, input",
+   "ratio": 14.82,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "fgHex": "#49635E",
+   "bg": "sfondo",
+   "bgHex": "#FAF6EF",
+   "kind": "text",
+   "where": "DemoBadge, note su fondo pagina",
+   "ratio": 6.04,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "fgHex": "#49635E",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "text",
+   "where": "testi secondari nelle card",
+   "ratio": 6.5,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "petrolio",
+   "fgHex": "#103B42",
+   "bg": "sfondo",
+   "bgHex": "#FAF6EF",
+   "kind": "text",
+   "where": "titoli h1",
+   "ratio": 11.29,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "petrolio",
+   "fgHex": "#103B42",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "text",
+   "where": "titoli nelle card",
+   "ratio": 12.16,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "primario",
+   "fgHex": "#176B58",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "text",
+   "where": "pulsante secondario, link",
+   "ratio": 6.4,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "primario",
+   "fgHex": "#176B58",
+   "bg": "sfondo",
+   "bgHex": "#FAF6EF",
+   "kind": "text",
+   "where": "link su fondo pagina",
+   "ratio": 5.94,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "primario",
+   "fgHex": "#176B58",
+   "bg": "success-bg",
+   "bgHex": "#E3F3EB",
+   "kind": "text",
+   "where": "pulsante secondario e ghost in hover",
+   "ratio": 5.57,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "testo",
+   "fgHex": "#172B2B",
+   "bg": "success-bg",
+   "bgHex": "#E3F3EB",
+   "kind": "text",
+   "where": "navigazione in hover, Alert success",
+   "ratio": 12.91,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "testo",
+   "fgHex": "#172B2B",
+   "bg": "info-bg",
+   "bgHex": "#E8F3FA",
+   "kind": "text",
+   "where": "SafetyNotice, Alert info",
+   "ratio": 13.15,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "testo",
+   "fgHex": "#172B2B",
+   "bg": "warning-bg",
+   "bgHex": "#FFF3D6",
+   "kind": "text",
+   "where": "Alert warning",
+   "ratio": 13.44,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "testo",
+   "fgHex": "#172B2B",
+   "bg": "danger-bg",
+   "bgHex": "#FDEBEC",
+   "kind": "text",
+   "where": "Alert danger",
+   "ratio": 12.9,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "danger",
+   "fgHex": "#A12832",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "text",
+   "where": "pulsante danger, errori",
+   "ratio": 7.33,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "danger",
+   "fgHex": "#A12832",
+   "bg": "danger-bg",
+   "bgHex": "#FDEBEC",
+   "kind": "text",
+   "where": "pulsante danger in hover",
+   "ratio": 6.38,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "superficie",
+   "fgHex": "#FFFFFF",
+   "bg": "primario",
+   "bgHex": "#176B58",
+   "kind": "text",
+   "where": "pulsante primario, chip selezionati, voce di menu attiva",
+   "ratio": 6.4,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "superficie",
+   "fgHex": "#FFFFFF",
+   "bg": "primario-scuro",
+   "bgHex": "#0F5444",
+   "kind": "text",
+   "where": "pulsante primario in hover",
+   "ratio": 8.85,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "superficie",
+   "fgHex": "#FFFFFF",
+   "bg": "petrolio",
+   "bgHex": "#103B42",
+   "kind": "text",
+   "where": "barra 'Prototipo dimostrativo', sezioni scure",
+   "ratio": 12.16,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "civico",
+   "fgHex": "#1D5C9E",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "text",
+   "where": "servizi istituzionali",
+   "ratio": 6.83,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "civico",
+   "fgHex": "#1D5C9E",
+   "bg": "sfondo",
+   "bgHex": "#FAF6EF",
+   "kind": "text",
+   "where": "servizi istituzionali su fondo pagina",
+   "ratio": 6.34,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "civico",
+   "fgHex": "#1D5C9E",
+   "bg": "civico-bg",
+   "bgHex": "#E8F0F9",
+   "kind": "text",
+   "where": "riquadri servizi istituzionali",
+   "ratio": 5.94,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "testo",
+   "fgHex": "#172B2B",
+   "bg": "civico-bg",
+   "bgHex": "#E8F0F9",
+   "kind": "text",
+   "where": "riquadri servizi istituzionali",
+   "ratio": 12.89,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "superficie",
+   "fgHex": "#FFFFFF",
+   "bg": "civico",
+   "bgHex": "#1D5C9E",
+   "kind": "text",
+   "where": "eventuale pulsante civico",
+   "ratio": 6.83,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ambra",
+   "fgHex": "#7A4B00",
+   "bg": "ambra-bg",
+   "bgHex": "#FFEBC2",
+   "kind": "text",
+   "where": "card 'Oggi per te'",
+   "ratio": 6.32,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "testo",
+   "fgHex": "#172B2B",
+   "bg": "ambra-bg",
+   "bgHex": "#FFEBC2",
+   "kind": "text",
+   "where": "card 'Oggi per te'",
+   "ratio": 12.64,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ambra",
+   "fgHex": "#7A4B00",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "text",
+   "where": "richiami su card",
+   "ratio": 7.41,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "ambra",
+   "fgHex": "#7A4B00",
+   "bg": "sfondo",
+   "bgHex": "#FAF6EF",
+   "kind": "text",
+   "where": "richiami su fondo pagina",
+   "ratio": 6.88,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "terracotta",
+   "fgHex": "#8F3E1E",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "text",
+   "where": "accento caldo",
+   "ratio": 7.3,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "terracotta",
+   "fgHex": "#8F3E1E",
+   "bg": "sfondo",
+   "bgHex": "#FAF6EF",
+   "kind": "text",
+   "where": "accento caldo su fondo pagina",
+   "ratio": 6.78,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "fgHex": "#49635E",
+   "bg": "ambra-bg",
+   "bgHex": "#FFEBC2",
+   "kind": "text",
+   "where": "note secondarie in 'Oggi per te'",
+   "ratio": 5.55,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "muted",
+   "fgHex": "#49635E",
+   "bg": "civico-bg",
+   "bgHex": "#E8F0F9",
+   "kind": "text",
+   "where": "note secondarie nei servizi",
+   "ratio": 5.65,
+   "min": 4.5,
+   "pass": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#0B5CA6",
+   "bg": "sfondo",
+   "bgHex": "#FAF6EF",
+   "kind": "ui",
+   "where": "anello di focus su fondo pagina",
+   "ratio": 6.3,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#0B5CA6",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "ui",
+   "where": "anello di focus su card",
+   "ratio": 6.78,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#0B5CA6",
+   "bg": "ambra-bg",
+   "bgHex": "#FFEBC2",
+   "kind": "ui",
+   "where": "anello di focus in 'Oggi per te'",
+   "ratio": 5.79,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "focus",
+   "fgHex": "#0B5CA6",
+   "bg": "civico-bg",
+   "bgHex": "#E8F0F9",
+   "kind": "ui",
+   "where": "anello di focus nei servizi",
+   "ratio": 5.9,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "superficie",
+   "fgHex": "#FFFFFF",
+   "bg": "petrolio",
+   "bgHex": "#103B42",
+   "kind": "ui",
+   "where": "anello di focus bianco su fondi scuri",
+   "ratio": 12.16,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "bordo-forte",
+   "fgHex": "#6B817B",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "ui",
+   "where": "bordo di chip, input, opzione testo grande",
+   "ratio": 4.16,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "bordo-forte",
+   "fgHex": "#6B817B",
+   "bg": "sfondo",
+   "bgHex": "#FAF6EF",
+   "kind": "ui",
+   "where": "bordo di chip su fondo pagina",
+   "ratio": 3.86,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "primario",
+   "fgHex": "#176B58",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "ui",
+   "where": "bordo pulsante secondario, chip selezionati",
+   "ratio": 6.4,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "primario",
+   "fgHex": "#176B58",
+   "bg": "sfondo",
+   "bgHex": "#FAF6EF",
+   "kind": "ui",
+   "where": "pulsante primario su fondo pagina",
+   "ratio": 5.94,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "danger",
+   "fgHex": "#A12832",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "ui",
+   "where": "bordo pulsante danger",
+   "ratio": 7.33,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "info",
+   "fgHex": "#15588A",
+   "bg": "info-bg",
+   "bgHex": "#E8F3FA",
+   "kind": "ui",
+   "where": "icona e bordo SafetyNotice",
+   "ratio": 6.67,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "ambra",
+   "fgHex": "#7A4B00",
+   "bg": "ambra-bg",
+   "bgHex": "#FFEBC2",
+   "kind": "ui",
+   "where": "bordo 'Oggi per te'",
+   "ratio": 6.32,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "civico",
+   "fgHex": "#1D5C9E",
+   "bg": "civico-bg",
+   "bgHex": "#E8F0F9",
+   "kind": "ui",
+   "where": "bordo servizi istituzionali",
+   "ratio": 5.94,
+   "min": 3.0,
+   "pass": true
+  },
+  {
+   "fg": "terracotta",
+   "fgHex": "#8F3E1E",
+   "bg": "superficie",
+   "bgHex": "#FFFFFF",
+   "kind": "ui",
+   "where": "bordo o icona terracotta",
+   "ratio": 7.3,
+   "min": 3.0,
+   "pass": true
+  }
+ ],
+ "dom": {
+  "textPairs": [
+   {
+    "fg": "#176B58",
+    "bg": "#FFEBC2",
+    "ratio": 5.46,
+    "count": 1,
+    "pages": [
+     "inizio"
+    ],
+    "example": "a \"Vedi tutte in Esplora\""
+   },
+   {
+    "fg": "#49635E",
+    "bg": "#FFEBC2",
+    "ratio": 5.55,
+    "count": 2,
+    "pages": [
+     "inizio"
+    ],
+    "example": "span \"Ascensore, bagno accessibile, cucina com\""
+   },
+   {
+    "fg": "#176B58",
+    "bg": "#FAF6EF",
+    "ratio": 5.94,
+    "count": 22,
+    "pages": [
+     "esplora",
+     "inizio",
+     "interessi",
+     "landing",
+     "progetto"
+    ],
+    "example": "p \"Prevenzione · Comunità · Inclusione\""
+   },
+   {
+    "fg": "#49635E",
+    "bg": "#FAF6EF",
+    "ratio": 6.04,
+    "count": 28,
+    "pages": [
+     "accessibilita-pubblica",
+     "accesso",
+     "come-funziona",
+     "esplora",
+     "informazioni",
+     "inizio",
+     "interessi",
+     "landing",
+     "luoghi",
+     "progetto",
+     "proponi",
+     "settimana"
+    ],
+    "example": "p \"Senza registrazione. Tutti i profili del\""
+   },
+   {
+    "fg": "#7A4B00",
+    "bg": "#FFEBC2",
+    "ratio": 6.32,
+    "count": 1,
+    "pages": [
+     "inizio"
+    ],
+    "example": "h2#oggi \"Oggi per te\""
+   },
+   {
+    "fg": "#1D5C9E",
+    "bg": "#FAF6EF",
+    "ratio": 6.34,
+    "count": 3,
+    "pages": [
+     "luoghi"
+    ],
+    "example": "a \"Case della Comunità (CdC)(si apre in una\""
+   },
+   {
+    "fg": "#FFFFFF",
+    "bg": "#176B58",
+    "ratio": 6.4,
+    "count": 26,
+    "pages": [
+     "accessibilita-pubblica",
+     "come-funziona",
+     "esplora",
+     "informazioni",
+     "inizio",
+     "interessi",
+     "landing",
+     "luoghi",
+     "progetto",
+     "proponi"
+    ],
+    "example": "a \"Entra nella demo\""
+   },
+   {
+    "fg": "#176B58",
+    "bg": "#FFFFFF",
+    "ratio": 6.4,
+    "count": 67,
+    "pages": [
+     "accessibilita-pubblica",
+     "accesso",
+     "come-funziona",
+     "esplora",
+     "informazioni",
+     "inizio",
+     "interessi",
+     "landing",
+     "luoghi",
+     "progetto",
+     "proponi",
+     "settimana"
+    ],
+    "example": "a \"Come funziona\""
+   },
+   {
+    "fg": "#49635E",
+    "bg": "#FFFFFF",
+    "ratio": 6.5,
+    "count": 85,
+    "pages": [
+     "accessibilita-pubblica",
+     "accesso",
+     "come-funziona",
+     "esplora",
+     "informazioni",
+     "inizio",
+     "interessi",
+     "landing",
+     "luoghi",
+     "progetto",
+     "proponi",
+     "settimana"
+    ],
+    "example": "p \"Prototipo indipendente realizzato per il\""
+   },
+   {
+    "fg": "#1D5C9E",
+    "bg": "#FFFFFF",
+    "ratio": 6.83,
+    "count": 3,
+    "pages": [
+     "luoghi"
+    ],
+    "example": "h3 \"Casa della Comunità\""
+   },
+   {
+    "fg": "#8F3E1E",
+    "bg": "#FFFFFF",
+    "ratio": 7.3,
+    "count": 4,
+    "pages": [
+     "luoghi"
+    ],
+    "example": "p \"Luogo dimostrativo\""
+   },
+   {
+    "fg": "#A12832",
+    "bg": "#FFFFFF",
+    "ratio": 7.33,
+    "count": 1,
+    "pages": [
+     "accessibilita-pubblica"
+    ],
+    "example": "button \"Ricomincia da capo\""
+   },
+   {
+    "fg": "#FFFFFF",
+    "bg": "#284F55",
+    "ratio": 8.97,
+    "count": 1,
+    "pages": [
+     "accesso"
+    ],
+    "example": "p \"L’accesso con account personale non è at\""
+   },
+   {
+    "fg": "#103B42",
+    "bg": "#FFEBC2",
+    "ratio": 10.38,
+    "count": 1,
+    "pages": [
+     "inizio"
+    ],
+    "example": "h3 \"La storia del quartiere, passo dopo pass\""
+   },
+   {
+    "fg": "#103B42",
+    "bg": "#FAF6EF",
+    "ratio": 11.29,
+    "count": 44,
+    "pages": [
+     "accessibilita-pubblica",
+     "come-funziona",
+     "esplora",
+     "informazioni",
+     "inizio",
+     "interessi",
+     "landing",
+     "luoghi",
+     "progetto",
+     "proponi",
+     "settimana"
+    ],
+    "example": "h1 \"La tecnologia ci connette. Le relazioni \""
+   },
+   {
+    "fg": "#FFFFFF",
+    "bg": "#103B42",
+    "ratio": 12.16,
+    "count": 31,
+    "pages": [
+     "accessibilita-pubblica",
+     "accesso",
+     "come-funziona",
+     "esplora",
+     "informazioni",
+     "inizio",
+     "interessi",
+     "landing",
+     "luoghi",
+     "progetto",
+     "proponi",
+     "settimana"
+    ],
+    "example": "a \"Vai al contenuto\""
+   },
+   {
+    "fg": "#103B42",
+    "bg": "#FFFFFF",
+    "ratio": 12.16,
+    "count": 83,
+    "pages": [
+     "accessibilita-pubblica",
+     "accesso",
+     "come-funziona",
+     "esplora",
+     "informazioni",
+     "inizio",
+     "interessi",
+     "landing",
+     "luoghi",
+     "progetto",
+     "proponi"
+    ],
+    "example": "figcaption \"Rete digitale per la salute di comunità\""
+   },
+   {
+    "fg": "#172B2B",
+    "bg": "#FFEBC2",
+    "ratio": 12.64,
+    "count": 3,
+    "pages": [
+     "inizio"
+    ],
+    "example": "p \"venerdì 4 dicembre, dalle 17:00 alle 18:\""
+   },
+   {
+    "fg": "#172B2B",
+    "bg": "#E8F3FA",
+    "ratio": 13.15,
+    "count": 2,
+    "pages": [
+     "informazioni"
+    ],
+    "example": "span \"SaluteComune offre informazioni generali\""
+   },
+   {
+    "fg": "#172B2B",
+    "bg": "#FAF6EF",
+    "ratio": 13.76,
+    "count": 90,
+    "pages": [
+     "come-funziona",
+     "esplora",
+     "informazioni",
+     "inizio",
+     "interessi",
+     "landing",
+     "luoghi",
+     "progetto",
+     "proponi",
+     "settimana"
+    ],
+    "example": "p \"Scopri attività, condividi le tue passio\""
+   },
+   {
+    "fg": "#172B2B",
+    "bg": "#FFFFFF",
+    "ratio": 14.82,
+    "count": 232,
+    "pages": [
+     "accessibilita-pubblica",
+     "accesso",
+     "come-funziona",
+     "esplora",
+     "informazioni",
+     "inizio",
+     "interessi",
+     "landing",
+     "luoghi",
+     "progetto",
+     "proponi",
+     "settimana"
+    ],
+    "example": "a \"Come funziona\""
+   }
+  ],
+  "uiPairs": [
+   {
+    "border": "#D3E2DD",
+    "bg": "#FAF6EF",
+    "ratio": 1.24,
+    "count": 4,
+    "pages": [
+     "inizio"
+    ],
+    "example": "a \"EsploraScopri le attività proposte da pe\""
+   },
+   {
+    "border": "#D3E2DD",
+    "bg": "#FFFFFF",
+    "ratio": 1.34,
+    "count": 6,
+    "pages": [
+     "accesso"
+    ],
+    "example": "button \"Giovanni, 85 anniProfilo dimostrativoEx \""
+   },
+   {
+    "border": "#6B817B",
+    "bg": "#FFFFFF",
+    "ratio": 4.16,
+    "count": 40,
+    "pages": [
+     "accessibilita-pubblica",
+     "come-funziona",
+     "esplora",
+     "informazioni",
+     "inizio",
+     "interessi",
+     "luoghi",
+     "proponi",
+     "settimana"
+    ],
+    "example": "label \"Testo più grande\""
+   },
+   {
+    "border": "#176B58",
+    "bg": "#FFEBC2",
+    "ratio": 5.46,
+    "count": 1,
+    "pages": [
+     "inizio"
+    ],
+    "example": "button \"Non ora\""
+   },
+   {
+    "border": "#176B58",
+    "bg": "#FAF6EF",
+    "ratio": 5.94,
+    "count": 1,
+    "pages": [
+     "landing"
+    ],
+    "example": "a \"Come funziona\""
+   },
+   {
+    "border": "#176B58",
+    "bg": "#FFFFFF",
+    "ratio": 6.4,
+    "count": 15,
+    "pages": [
+     "esplora",
+     "informazioni",
+     "interessi",
+     "proponi"
+    ],
+    "example": "button \"Ascolta\""
+   },
+   {
+    "border": "#A12832",
+    "bg": "#FFFFFF",
+    "ratio": 7.33,
+    "count": 1,
+    "pages": [
+     "accessibilita-pubblica"
+    ],
+    "example": "button \"Ricomincia da capo\""
+   }
+  ],
+  "textFails": [],
+  "controlBorderFails": [],
+  "focusSample": [
+   {
+    "el": "a \"\"",
+    "outline": "rgb(11, 92, 166)",
+    "style": "solid",
+    "width": "3px"
+   },
+   {
+    "el": "button \"Esci\"",
+    "outline": "rgb(11, 92, 166)",
+    "style": "solid",
+    "width": "3px"
+   },
+   {
+    "el": "input \"\"",
+    "outline": "rgb(11, 92, 166)",
+    "style": "solid",
+    "width": "3px"
+   }
+  ]
+ }
+}

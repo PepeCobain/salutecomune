@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Token SaluteComune (design-tokens.json del kit): unica fonte di verità per colori e tipografia.
+   Palette v2 (2/12/2026): sfondo crema e tinte semantiche civico, ambra e terracotta.
+   Contrasti verificati con docs/a11y-evidence/contrast_check.py: testo >= 4,5:1, bordi, focus e controlli >= 3:1. */
+@theme {
+  --color-petrolio: #103B42;
+  --color-primario: #176B58;
+  --color-primario-scuro: #0F5444;
+  --color-secondario: #168577;
+  --color-sfondo: #FAF6EF;
+  --color-superficie: #FFFFFF;
+  --color-testo: #172B2B;
+  --color-muted: #49635E;
+  --color-bordo: #D3E2DD;
+  --color-bordo-forte: #6B817B;
+  --color-focus: #0B5CA6;
+  --color-success-bg: #E3F3EB;
+  --color-warning: #805300;
+  --color-warning-bg: #FFF3D6;
+  --color-danger: #A12832;
+  --color-danger-bg: #FDEBEC;
+  --color-info: #15588A;
+  --color-info-bg: #E8F3FA;
+  /* Servizi istituzionali e informazioni pubbliche */
+  --color-civico: #1D5C9E;
+  --color-civico-bg: #E8F0F9;
+  /* Richiami e promemoria: ambra solo per testo e bordi, ambra-bg come fondo */
+  --color-ambra: #7A4B00;
+  --color-ambra-bg: #FFEBC2;
+  /* Accento caldo per testo, icone e bordi */
+  --color-terracotta: #8F3E1E;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  /* Universal Design: una sola interfaccia per tutte le età. Testo di base 18 px. */
+  font-size: 112.5%;
+  background: var(--color-sfondo);
+  color: var(--color-testo);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Su fondi scuri il blu del focus scende sotto 3:1 (1,8:1 su petrolio): l'anello diventa bianco. */
+:is(.bg-petrolio, .bg-primario, .bg-primario-scuro, .bg-civico, .bg-terracotta, .bg-ambra) :focus-visible {
+  outline-color: #fff;
+}
+
+/* Opzione "Testo più grande" (pagina Accessibilità): 22 px di base (circa +25% rispetto a 18 px), come il token
+   "facilitata" del kit. Vale per tutte le pagine; la classe è applicata su <html> prima del primo render
+   (src/services/textSize.ts). */
+html.testo-grande {
+  font-size: 137.5%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 50;
+  background: var(--color-petrolio);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Contenitori che ricevono il focus solo via script (cambio pagina): niente anello. */
+[tabindex="-1"]:focus {
+  outline: none;
+}

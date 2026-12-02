@@ -1,0 +1,62 @@
+STATIC (token):
+  PASS text        testo su sfondo       13.76:1 (min 4.5) - corpo pagina, chip non selezionati in hover
+  PASS text        testo su superficie   14.82:1 (min 4.5) - card, chip, input
+  PASS text        muted su sfondo       6.04:1 (min 4.5) - DemoBadge, note su fondo pagina
+  PASS text        muted su superficie   6.5:1 (min 4.5) - testi secondari nelle card
+  PASS text     petrolio su sfondo       11.29:1 (min 4.5) - titoli h1
+  PASS text     petrolio su superficie   12.16:1 (min 4.5) - titoli nelle card
+  PASS text     primario su superficie   6.4:1 (min 4.5) - pulsante secondario, link
+  PASS text     primario su sfondo       5.94:1 (min 4.5) - link su fondo pagina
+  PASS text     primario su success-bg   5.57:1 (min 4.5) - pulsante secondario e ghost in hover
+  PASS text        testo su success-bg   12.91:1 (min 4.5) - navigazione in hover, Alert success
+  PASS text        testo su info-bg      13.15:1 (min 4.5) - SafetyNotice, Alert info
+  PASS text        testo su warning-bg   13.44:1 (min 4.5) - Alert warning
+  PASS text        testo su danger-bg    12.9:1 (min 4.5) - Alert danger
+  PASS text       danger su superficie   7.33:1 (min 4.5) - pulsante danger, errori
+  PASS text       danger su danger-bg    6.38:1 (min 4.5) - pulsante danger in hover
+  PASS text   superficie su primario     6.4:1 (min 4.5) - pulsante primario, chip selezionati, voce di menu attiva
+  PASS text   superficie su primario-scuro 8.85:1 (min 4.5) - pulsante primario in hover
+  PASS text   superficie su petrolio     12.16:1 (min 4.5) - barra 'Prototipo dimostrativo', sezioni scure
+  PASS text       civico su superficie   6.83:1 (min 4.5) - servizi istituzionali
+  PASS text       civico su sfondo       6.34:1 (min 4.5) - servizi istituzionali su fondo pagina
+  PASS text       civico su civico-bg    5.94:1 (min 4.5) - riquadri servizi istituzionali
+  PASS text        testo su civico-bg    12.89:1 (min 4.5) - riquadri servizi istituzionali
+  PASS text   superficie su civico       6.83:1 (min 4.5) - eventuale pulsante civico
+  PASS text        ambra su ambra-bg     6.32:1 (min 4.5) - card 'Oggi per te'
+  PASS text        testo su ambra-bg     12.64:1 (min 4.5) - card 'Oggi per te'
+  PASS text        ambra su superficie   7.41:1 (min 4.5) - richiami su card
+  PASS text        ambra su sfondo       6.88:1 (min 4.5) - richiami su fondo pagina
+  PASS text   terracotta su superficie   7.3:1 (min 4.5) - accento caldo
+  PASS text   terracotta su sfondo       6.78:1 (min 4.5) - accento caldo su fondo pagina
+  PASS text        muted su ambra-bg     5.55:1 (min 4.5) - note secondarie in 'Oggi per te'
+  PASS text        muted su civico-bg    5.65:1 (min 4.5) - note secondarie nei servizi
+  PASS ui          focus su sfondo       6.3:1 (min 3.0) - anello di focus su fondo pagina
+  PASS ui          focus su superficie   6.78:1 (min 3.0) - anello di focus su card
+  PASS ui          focus su ambra-bg     5.79:1 (min 3.0) - anello di focus in 'Oggi per te'
+  PASS ui          focus su civico-bg    5.9:1 (min 3.0) - anello di focus nei servizi
+  PASS ui     superficie su petrolio     12.16:1 (min 3.0) - anello di focus bianco su fondi scuri
+  PASS ui    bordo-forte su superficie   4.16:1 (min 3.0) - bordo di chip, input, opzione testo grande
+  PASS ui    bordo-forte su sfondo       3.86:1 (min 3.0) - bordo di chip su fondo pagina
+  PASS ui       primario su superficie   6.4:1 (min 3.0) - bordo pulsante secondario, chip selezionati
+  PASS ui       primario su sfondo       5.94:1 (min 3.0) - pulsante primario su fondo pagina
+  PASS ui         danger su superficie   7.33:1 (min 3.0) - bordo pulsante danger
+  PASS ui           info su info-bg      6.67:1 (min 3.0) - icona e bordo SafetyNotice
+  PASS ui          ambra su ambra-bg     6.32:1 (min 3.0) - bordo 'Oggi per te'
+  PASS ui         civico su civico-bg    5.94:1 (min 3.0) - bordo servizi istituzionali
+  PASS ui     terracotta su superficie   7.3:1 (min 3.0) - bordo o icona terracotta
+DOM: 21 coppie testo/fondo distinte, 7 coppie bordo/fondo
+  testo #176B58 su #FFEBC2: 5.46:1 x1 es. a "Vedi tutte in Esplora"
+  testo #49635E su #FFEBC2: 5.55:1 x2 es. span "Ascensore, bagno accessibile, cucina com"
+  testo #176B58 su #FAF6EF: 5.94:1 x22 es. p "Prevenzione · Comunità · Inclusione"
+  testo #49635E su #FAF6EF: 6.04:1 x28 es. p "Senza registrazione. Tutti i profili del"
+  testo #7A4B00 su #FFEBC2: 6.32:1 x1 es. h2#oggi "Oggi per te"
+  testo #1D5C9E su #FAF6EF: 6.34:1 x3 es. a "Case della Comunità (CdC)(si apre in una"
+  testo #FFFFFF su #176B58: 6.4:1 x26 es. a "Entra nella demo"
+  testo #176B58 su #FFFFFF: 6.4:1 x67 es. a "Come funziona"
+  testo #49635E su #FFFFFF: 6.5:1 x85 es. p "Prototipo indipendente realizzato per il"
+  testo #1D5C9E su #FFFFFF: 6.83:1 x3 es. h3 "Casa della Comunità"
+  testo #8F3E1E su #FFFFFF: 7.3:1 x4 es. p "Luogo dimostrativo"
+  testo #A12832 su #FFFFFF: 7.33:1 x1 es. button "Ricomincia da capo"
+TEXT FAILS: 0
+CONTROL BORDER FAILS: 0
+FOCUS: [{'el': 'a ""', 'outline': 'rgb(11, 92, 166)', 'style': 'solid', 'width': '3px'}, {'el': 'button "Esci"', 'outline': 'rgb(11, 92, 166)', 'style': 'solid', 'width': '3px'}, {'el': 'input ""', 'outline': 'rgb(11, 92, 166)', 'style': 'solid', 'width': '3px'}]

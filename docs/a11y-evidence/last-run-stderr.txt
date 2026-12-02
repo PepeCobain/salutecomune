@@ -1,0 +1,16 @@
+KEYBOARD (subito):
+  Tab x3 -> Giovanni
+  focus visibile: solid 3px
+  Tab x11 -> Proponi
+  focus dopo cambio pagina: #contenuto
+  Tab x1 -> Compila con l
+  Tab x5 -> Prepara la proposta
+  focus dopo anteprima: Controlla prima di pubblicare
+  Tab x13 -> Pubblica la proposta
+  proposta pubblicata solo dopo 'Pubblica la proposta'
+  Tab x4 -> Sara
+  Tab x5 -> Esplora
+  primo suggerimento per Sara: Ripariamo le biciclette insieme
+  Tab x9 -> Partecipo
+  'Partecipo' su: Ripariamo le biciclette insieme; focus dopo Enter: MAIN
+  FAIL percorso tastiera su http://localhost:5173/portale/esplora: tastiera: 'Sì, partecipo' non raggiunto, ultimo: 'Vai al contenuto' su http://localhost:5173/portale/esplora
