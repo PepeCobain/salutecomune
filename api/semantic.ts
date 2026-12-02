@@ -4,8 +4,10 @@
  *
  * Variabili d'ambiente (solo server, mai con prefisso VITE_):
  * - AI_ENABLED=true      interruttore esplicito; qualsiasi altro valore disattiva l'AI
- * - OPENAI_API_KEY       chiave del provider (mai restituita né registrata)
- * - AI_MODEL             nome del modello (restituito al client per trasparenza)
+ * - AI_PROVIDER          'openai' (predefinito) oppure 'openrouter'; qualsiasi altro valore disattiva l'AI
+ * - OPENAI_API_KEY       chiave di OpenAI (se AI_PROVIDER è openai)
+ * - OPENROUTER_API_KEY   chiave di OpenRouter (se AI_PROVIDER è openrouter). Le chiavi non vengono mai restituite né registrate
+ * - AI_MODEL             nome del modello (restituito al client per trasparenza); con OpenRouter nella forma fornitore/modello
  *
  * Limiti: corpo JSON ≤ 2 KB, titolo ≤ 80, descrizione ≤ 500, solo stessa origine, timeout 8 s,
  * rate limit indicativo IN MEMORIA: 10 richieste al minuto per IP e 30 chiamate al fornitore al minuto in totale
@@ -81,6 +83,48 @@ export function createOpenAIProvider(apiKey: string, model: string): SemanticPro
   };
 }
 
+/**
+ * OpenRouter (API compatibile con le chat completions) con output strutturato (response_format json_schema, strict).
+ * `require_parameters` esclude i fornitori che ignorerebbero lo schema; `data_collection: 'deny'` esclude quelli che
+ * conservano o usano le richieste per l'addestramento. Solo fetch, nessun SDK.
+ */
+export function createOpenRouterProvider(apiKey: string, model: string): SemanticProvider {
+  return {
+    name: 'openrouter',
+    model,
+    async suggest(prompt, signal) {
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: 'system', content: prompt.instructions },
+            { role: 'user', content: prompt.input },
+          ],
+          response_format: { type: 'json_schema', json_schema: { name: 'interessi_proposta', strict: true, schema: semanticJsonSchema() } },
+          max_tokens: 2000,
+          provider: { require_parameters: true, data_collection: 'deny' },
+        }),
+        signal,
+      });
+      if (!res.ok) throw new ProviderError(`HTTP_${res.status}`);
+      const data = (await res.json()) as {
+        error?: unknown;
+        choices?: { finish_reason?: string | null; message?: { content?: unknown; refusal?: unknown } }[];
+      };
+      if (data.error) throw new ProviderError('PROVIDER_ERROR');
+      const choice = data.choices?.[0];
+      if (!choice) throw new ProviderError('NO_OUTPUT');
+      if (choice.message?.refusal) throw new ProviderError('REFUSAL');
+      if (choice.finish_reason && choice.finish_reason !== 'stop') throw new ProviderError(`STATUS_${String(choice.finish_reason).toUpperCase()}`);
+      const text = choice.message?.content;
+      if (typeof text !== 'string') throw new ProviderError('NO_OUTPUT');
+      return JSON.parse(text) as unknown;
+    },
+  };
+}
+
 // --- Configurazione -----------------------------------------------------------------------------
 
 type Env = Record<string, string | undefined>;
@@ -95,10 +139,18 @@ export interface SemanticConfig {
 }
 
 export function readSemanticConfig(env: Env = processEnv()): SemanticConfig {
-  const apiKey = env.OPENAI_API_KEY?.trim();
+  const name = env.AI_PROVIDER?.trim() || 'openai';
   const model = env.AI_MODEL?.trim();
-  if (env.AI_ENABLED !== 'true' || !apiKey || !model) return { available: false };
-  return { available: true, provider: createOpenAIProvider(apiKey, model) };
+  if (env.AI_ENABLED !== 'true' || !model) return { available: false };
+  if (name === 'openai') {
+    const apiKey = env.OPENAI_API_KEY?.trim();
+    return apiKey ? { available: true, provider: createOpenAIProvider(apiKey, model) } : { available: false };
+  }
+  if (name === 'openrouter') {
+    const apiKey = env.OPENROUTER_API_KEY?.trim();
+    return apiKey ? { available: true, provider: createOpenRouterProvider(apiKey, model) } : { available: false };
+  }
+  return { available: false };
 }
 
 // --- Controlli sulla richiesta ------------------------------------------------------------------

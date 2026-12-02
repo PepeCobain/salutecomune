@@ -19,7 +19,7 @@ Team SaluteComune: membri da completare (nome e ruolo).
 | Interfaccia | React 19, TypeScript (strict), Vite 8, Tailwind CSS 4, React Router 7, lucide-react |
 | Stato e dati locali | Zustand, Dexie (IndexedDB), Zod per tutti i contratti dati |
 | Motore delle attività | funzioni pure in TypeScript a regole deterministiche (`src/agents/`): Community, Scheduling, Reciprocity, Guardian, Knowledge |
-| AI cloud (facoltativa) | Vercel Function `api/semantic.ts` → OpenAI Responses API con output JSON vincolato; Guardian prima e dopo |
+| AI cloud (facoltativa) | Vercel Function `api/semantic.ts` → OpenAI (Responses API) oppure OpenRouter (chat completions), con output JSON vincolato; Guardian prima e dopo |
 | Identità e cloud (facoltativi) | Clerk (accesso), Supabase Postgres con Row Level Security (copia della demo per account) |
 | Hosting | Vercel (build statica + funzione serverless), intestazioni di sicurezza e Content Security Policy in `vercel.json` |
 | Verifiche | Vitest (test unitari, benchmark, trasparenza), Playwright + axe-core (accessibilità) |
@@ -169,7 +169,7 @@ Note:
 
 | Verifica | Esito | Dove |
 |---|---|---|
-| Test automatici | 224/224 PASS: 20 unitari, 101 benchmark (100 casi), 15 sonda di regressione, 58 Community Activity Engine e Guardian, 17 AI cloud (funzione server), 9 trasparenza, 4 legame demo-account | `tests/` |
+| Test automatici | 228/228 PASS: 20 unitari, 101 benchmark (100 casi), 15 sonda di regressione, 58 Community Activity Engine e Guardian, 21 AI cloud (funzione server), 9 trasparenza, 4 legame demo-account | `tests/` |
 | Benchmark di sicurezza e qualità del motore a regole | esecuzione 1: 94/100; esecuzione 2, dopo le correzioni e con aspettative invariate: 100/100. Valuta il motore a regole, non un modello AI. | `docs/BENCHMARK_REPORT.md` |
 | Accessibilità automatica | axe 0 violazioni su 28 analisi, reflow a 320 px, zoom 200% simulato, percorso Giovanni → Sara solo da tastiera (13:13) | `docs/ACCESSIBILITY_REPORT.md` |
 | Controllo di sicurezza del codice (manuale) | nessun sink HTML, una sola chiamata di rete (`/api/semantic`, stesso sito), nessun segreto; corretti aggiramenti del Guardian con caratteri invisibili e telefoni a gruppi | `docs/SECURITY_REVIEW.md` |
@@ -192,7 +192,8 @@ Passi (solo il team, con il proprio account):
 2. Lasciare le impostazioni lette da `vercel.json`. Node.js: `package.json` chiede `>=22.12`, Vercel usa l'ultima versione disponibile.
 3. **Settings → Environment Variables**, ambiente Production (e Preview se serve):
    - `AI_ENABLED`: interruttore; solo il valore `true` accende l'AI cloud, qualsiasi altro valore la spegne;
-   - `OPENAI_API_KEY`: chiave del fornitore AI, solo qui;
+   - `AI_PROVIDER`: `openai` (predefinito) oppure `openrouter`;
+   - `OPENAI_API_KEY` (con `openai`) oppure `OPENROUTER_API_KEY` (con `openrouter`): chiave del fornitore AI, solo qui, come variabile Sensitive;
    - `AI_MODEL`: nome del modello (obbligatorio: senza, l'AI resta spenta).
    - `VITE_CLERK_PUBLISHABLE_KEY`: publishable key di Clerk (pubblica per design);
    - `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`: URL e publishable/anon key del progetto Supabase (pubbliche per design: la protezione è la RLS).
@@ -201,7 +202,7 @@ Passi (solo il team, con il proprio account):
 
    Le modifiche alle variabili valgono dal deploy successivo: dopo averle cambiate, rifare il deploy.
 
-   I segreti (`OPENAI_API_KEY`) non vanno mai scritti nel repository, nel README, nei log o in variabili con prefisso `VITE_` (quelle finiscono nel browser). Mai la service role key di Supabase.
+   I segreti (`OPENAI_API_KEY`, `OPENROUTER_API_KEY`) non vanno mai scritti nel repository, nel README, nei log o in variabili con prefisso `VITE_` (quelle finiscono nel browser). Mai la service role key di Supabase.
 4. Deploy, poi i controlli di `docs/RELEASE.md`.
 
 ## Licenze

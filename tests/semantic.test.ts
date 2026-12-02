@@ -276,3 +276,83 @@ describe('Client src/services/semantic.ts', () => {
     expect(JSON.parse(String(init.body))).toEqual({ title: BIKE.title, description: BIKE.description });
   });
 });
+
+describe('Provider OpenRouter (AI_PROVIDER=openrouter)', () => {
+  const OR = { AI_ENABLED: 'true', AI_PROVIDER: 'openrouter', OPENROUTER_API_KEY: 'sk-or-test-non-reale', AI_MODEL: 'fornitore/modello-di-prova' };
+
+  function orReply(interests: { id: string; evidence: string }[], extra: Record<string, unknown> = {}): Response {
+    return new Response(
+      JSON.stringify({ choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: JSON.stringify({ interests }), ...extra } }] }),
+      { status: 200, headers: { 'content-type': 'application/json' } },
+    );
+  }
+
+  beforeEach(() => {
+    for (const [k, v] of Object.entries(OR)) vi.stubEnv(k, v);
+    vi.stubEnv('OPENAI_API_KEY', '');
+  });
+
+  it('configurazione: serve la chiave di OpenRouter; la chiave di OpenAI non basta; provider sconosciuto = spento', async () => {
+    expect(await GET().json()).toEqual({ available: true, provider: 'openrouter', model: OR.AI_MODEL });
+    vi.stubEnv('OPENROUTER_API_KEY', '');
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test-non-reale');
+    expect(await GET().json()).toEqual({ available: false });
+    vi.stubEnv('OPENROUTER_API_KEY', OR.OPENROUTER_API_KEY);
+    vi.stubEnv('AI_PROVIDER', 'altro');
+    expect(await GET().json()).toEqual({ available: false });
+    vi.stubEnv('AI_PROVIDER', 'openrouter');
+    vi.stubEnv('AI_MODEL', '');
+    expect(await GET().json()).toEqual({ available: false });
+  });
+
+  it('GET non espone la chiave', async () => {
+    expect(await GET().text()).not.toContain(OR.OPENROUTER_API_KEY);
+  });
+
+  it('richiesta: schema rigido, nessuna conservazione dei dati, nessun dato personale; risposta validata', async () => {
+    fetchMock.mockResolvedValue(
+      orReply([
+        { id: 'riparazione', evidence: 'Ripariamo' },
+        { id: 'id-inventato', evidence: 'laboratorio' },
+        { id: 'ciclismo', evidence: 'parola che nel testo non c’è' },
+      ]),
+    );
+    const res = await POST(post(BIKE));
+    expect(await res.json()).toEqual({
+      status: 'ok',
+      interests: [{ id: 'riparazione', evidence: 'Ripariamo' }],
+      provider: 'openrouter',
+      model: OR.AI_MODEL,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe('https://openrouter.ai/api/v1/chat/completions');
+    expect((init.headers as Record<string, string>).Authorization).toBe(`Bearer ${OR.OPENROUTER_API_KEY}`);
+    const sent = JSON.parse(String(init.body)) as Record<string, unknown>;
+    expect(sent).toMatchObject({
+      model: OR.AI_MODEL,
+      response_format: { type: 'json_schema', json_schema: { strict: true } },
+      provider: { require_parameters: true, data_collection: 'deny' },
+    });
+    expect(Object.keys(sent).sort()).toEqual(['max_tokens', 'messages', 'model', 'provider', 'response_format']);
+    expect((sent.messages as { role: string }[]).map((m) => m.role)).toEqual(['system', 'user']);
+    expect(String(init.body)).not.toMatch(/anna|giovanni|età:|"age"|sk-or-test/i);
+  });
+
+  it('errori del provider: "non-disponibile", nessun dettaglio esposto', async () => {
+    const bad: Response[] = [
+      new Response('{}', { status: 402 }),
+      new Response(JSON.stringify({ error: { message: 'dettaglio interno' } }), { status: 200 }),
+      new Response(JSON.stringify({ choices: [] }), { status: 200 }),
+      orReply([{ id: 'ciclismo', evidence: 'biciclette' }], { refusal: 'no' }),
+      new Response(JSON.stringify({ choices: [{ finish_reason: 'length', message: { content: '{"interests":[' } }] }), { status: 200 }),
+      new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: 'non è json' } }] }), { status: 200 }),
+    ];
+    for (const reply of bad) {
+      resetRateLimit();
+      fetchMock.mockResolvedValueOnce(reply);
+      const res = await POST(post(BIKE));
+      expect(await res.text()).toBe(JSON.stringify({ status: 'non-disponibile', interests: [] }));
+    }
+  });
+});

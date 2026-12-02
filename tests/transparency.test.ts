@@ -79,7 +79,7 @@ describe('Trasparenza: dichiarazioni coerenti con il codice', () => {
     const ai = /anthropic|openai|generative-ai|genai|mistral|cohere|ollama|langchain|transformers|onnx/i;
     expect(Object.keys(pkg.dependencies).filter((d) => ai.test(d))).toEqual([]);
     // Le uniche chiavi nel browser sono le publishable key di Clerk e Supabase, pubbliche per design.
-    const secrets = /OPENAI_API_KEY|SERVICE_ROLE|SECRET_KEY|sk_live|sk_test|VITE_(?![A-Z_]*PUBLISHABLE_KEY\b)[A-Z_]*(KEY|TOKEN|SECRET)/;
+    const secrets = /OPENAI_API_KEY|OPENROUTER_API_KEY|sk-or-v1|SERVICE_ROLE|SECRET_KEY|sk_live|sk_test|VITE_(?![A-Z_]*PUBLISHABLE_KEY\b)[A-Z_]*(KEY|TOKEN|SECRET)/;
     expect(SOURCES.filter((f) => secrets.test(f.text)).map((f) => f.path)).toEqual([]);
     const viteVars = new Set(SOURCES.flatMap((f) => f.text.match(/VITE_[A-Z_]+/g) ?? []));
     expect([...viteVars].sort()).toEqual(['VITE_CLERK_PUBLISHABLE_KEY', 'VITE_SUPABASE_PUBLISHABLE_KEY', 'VITE_SUPABASE_URL']);

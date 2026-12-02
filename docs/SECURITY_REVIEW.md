@@ -116,3 +116,16 @@ Scelta consapevole: la demo usata senza accesso viene salvata al primo accesso, 
 | Impostazioni del progetto | prudenti | Accesso automatico dell'API alle tabelle nuove disattivato; RLS automatica sulle tabelle nuove attivata |
 
 **NOT RUN:** salvataggio con un account reale e verifica su Vercel (in corso).
+
+## Aggiornamento 15:05 — OpenRouter come secondo fornitore AI
+
+| Controllo | Esito | Evidenza |
+|---|---|---|
+| Scelta del fornitore | esplicita | `AI_PROVIDER` = `openai` (predefinito) o `openrouter`; altro valore = AI spenta. Serve la chiave del fornitore scelto: quella dell'altro non basta |
+| Dati inviati | invariati | Solo titolo e descrizione dopo il Guardian; nessun dato del profilo. Test: la richiesta non contiene nomi, età né la chiave |
+| Schema | rigido | `response_format` json_schema `strict` + `require_parameters: true`; la risposta passa comunque da Zod, catalogo, citazione e Guardian |
+| Conservazione | richiesta di non conservare | `data_collection: deny`: OpenRouter instrada solo a fornitori che non conservano né addestrano. **Non verificato da noi**; l'effetto resta quello di una richiesta |
+| Errori | nessun dettaglio | HTTP non riuscito, `error`, nessuna scelta, rifiuto, risposta troncata, non JSON: tutti "non disponibile" (6 casi testati) |
+| Chiave | solo server | `OPENROUTER_API_KEY` come variabile Sensitive su Vercel; mai nel bundle, nei log o nel repository; il test sul bundle la cerca anche come `sk-or-v1` |
+
+**Nota operativa:** la chiave di prova è stata scritta in chat dal team; va considerata esposta, con limite di spesa basso e da revocare dopo l'evento.

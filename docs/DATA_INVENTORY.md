@@ -10,7 +10,7 @@ Prototipo indipendente, solo dati sintetici. Stato al 2 dicembre 2026, 14:30. La
 | Clerk (servizio di accesso), solo se si accede | Email, sessione e dati tecnici dell'accesso. Non entrano nel database della demo né nel motore | Clerk, secondo le sue condizioni (non verificate) |
 | Supabase (database, regione UE Central EU Frankfurt `eu-central-1`), solo dopo l'accesso | Tabella `demo_states`: una riga per account con `user_id` (ID pseudonimo di Clerk, `sub`), `state` (copia della demo validata con Zod: profili sintetici, attività, adesioni, segnalazioni, registro senza testi) e `updated_at`. Nessuna email, nessun nome dell'account | Solo l'account proprietario (Row Level Security su select, insert, update e delete; nessun accesso anonimo) |
 | Cloud: funzione `/api/semantic` su Vercel | Niente di salvato. Elabora titolo e descrizione della proposta solo se l'AI è attiva; nei log scrive solo codici di stato | — |
-| Fornitore AI (OpenAI) | Titolo e descrizione della proposta, solo se l'AI è attiva | Il fornitore, secondo le sue condizioni (non verificate) |
+| Fornitore AI (OpenAI, oppure OpenRouter che inoltra al fornitore del modello) | Titolo e descrizione della proposta, solo se l'AI è attiva | Il fornitore, secondo le sue condizioni (non verificate) |
 | Hosting (Vercel), solo versione online | Dati tecnici delle richieste delle pagine, come per ogni sito | Vercel, secondo le sue condizioni |
 
 ## Campi del profilo

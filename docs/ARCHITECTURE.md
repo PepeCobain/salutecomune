@@ -19,7 +19,7 @@ flowchart LR
   end
   CL["src/services/semantic.ts<br/>unico punto di rete del browser"]
   FN["Vercel Function<br/>api/semantic.ts"]
-  AI["Fornitore AI<br/>(OpenAI, se attivo)"]
+  AI["Fornitore AI<br/>(OpenAI o OpenRouter, se attivo)"]
   UI --> ST --> OR
   OR --> GU & CO & RE & SC
   ST --> KN

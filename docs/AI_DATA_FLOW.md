@@ -20,7 +20,7 @@ Prototipo indipendente. Stato al 2 dicembre 2026, 13:50. La fonte unica delle fr
    - corpo JSON di al massimo 2 KB, titolo di al massimo 80 caratteri, descrizione di al massimo 500, validati con Zod;
    - limite indicativo di 10 richieste al minuto per IP e 30 chiamate al fornitore al minuto in totale, contate solo quando la chiamata parte davvero (in memoria, per singola istanza: non è un limite globale);
    - Guardian (`screenActivityText`): se il testo contiene soldi, temi di salute, dati personali, luoghi privati, finalità romantiche o minori, la richiesta si ferma con `rifiutato` e il fornitore non viene chiamato.
-3. **Fornitore AI** (OpenAI, modello indicato in `AI_MODEL`). Riceve il testo della proposta e il catalogo degli interessi (codici ed etichette). Istruzioni: scegliere solo codici del catalogo, citare la parola esatta del testo, non dedurre salute, età, emozioni o caratteristiche personali. Timeout di 8 secondi.
+3. **Fornitore AI** (OpenAI oppure OpenRouter, scelto con `AI_PROVIDER`; modello indicato in `AI_MODEL`). Con OpenRouter la richiesta passa da OpenRouter al fornitore del modello scelto, quindi i servizi coinvolti sono due; la funzione chiede `data_collection: deny` (esclude i fornitori che conservano le richieste o le usano per addestrare i modelli) e `require_parameters: true` (esclude quelli che ignorerebbero lo schema). Riceve il testo della proposta e il catalogo degli interessi (codici ed etichette). Istruzioni: scegliere solo codici del catalogo, citare la parola esatta del testo, non dedurre salute, età, emozioni o caratteristiche personali. Timeout di 8 secondi.
 4. **Funzione Vercel, controlli dopo la risposta:**
    - schema Zod;
    - solo codici presenti nel catalogo;
@@ -34,8 +34,8 @@ Prototipo indipendente. Stato al 2 dicembre 2026, 13:50. La fonte unica delle fr
 ## Conservazione
 
 - L'app non salva né il testo inviato né la risposta. La funzione scrive nei log solo codici di stato.
-- Il fornitore AI tratta le richieste secondo le proprie condizioni. **Non le abbiamo verificate:** non dichiariamo residenza dei dati in Europa né assenza di conservazione.
-- Le chiavi stanno solo nelle variabili d'ambiente di Vercel (`AI_ENABLED`, `OPENAI_API_KEY`, `AI_MODEL`), mai nel browser né nel repository. Un test fallisce se una chiave compare nel codice del browser.
+- Il fornitore AI tratta le richieste secondo le proprie condizioni. **Non le abbiamo verificate** (con OpenRouter, `data_collection: deny` è una richiesta che il servizio applica nel instradamento, non una garanzia verificata da noi): non dichiariamo residenza dei dati in Europa né assenza di conservazione.
+- Le chiavi stanno solo nelle variabili d'ambiente di Vercel (`AI_ENABLED`, `AI_PROVIDER`, `OPENAI_API_KEY` oppure `OPENROUTER_API_KEY`, `AI_MODEL`), mai nel browser né nel repository. Un test fallisce se una chiave compare nel codice del browser.
 
 ## Stato reale
 

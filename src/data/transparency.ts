@@ -34,7 +34,7 @@ export const AI = {
   notSent: 'Mai nome, età, profilo, interessi salvati, disponibilità, quartiere o identificativi.',
   returns: 'Solo codici di interessi del catalogo, con la parola del testo che li motiva. Il resto viene scartato.',
   retention:
-    'L’app non salva il testo inviato né la risposta, e la funzione non li scrive nei log. Il fornitore AI tratta le richieste secondo le sue condizioni, che non abbiamo verificato.',
+    'L’app non salva il testo inviato né la risposta, e la funzione non li scrive nei log. Il fornitore AI tratta le richieste secondo le sue condizioni, che non abbiamo verificato. Con OpenRouter chiediamo di usare solo fornitori che non conservano le richieste né le usano per addestrare i modelli: è una richiesta che il servizio applica, non una garanzia che abbiamo verificato.',
   never: 'L’AI non sceglie persone, spazi o orari, non pubblica e non iscrive nessuno.',
   fallback: 'Se l’AI non è configurata o non risponde, restano le regole: la proposta funziona lo stesso.',
   where: 'Funzione server su Vercel (POST /api/semantic). La chiave del fornitore resta sul server, mai nel browser.',
@@ -47,7 +47,7 @@ export const STORAGE = {
   detail: `Database del browser (IndexedDB “${DB_NAME}”). Se accedi, una copia della demo va nel database Supabase, legata a un codice anonimo dell’account; il browser ricorda quel codice (localStorage) per far ripartire la demo da capo quando esci, così un altro account non la vede.`,
   /** Invii verso l'esterno previsti dal codice, ciascuno solo a una condizione. */
   externalServices: [
-    'Fornitore AI cloud, tramite la funzione /api/semantic, solo se l’AI è attiva',
+    'Fornitore AI cloud (OpenAI oppure OpenRouter, che inoltra la richiesta al fornitore del modello), tramite la funzione /api/semantic, solo se l’AI è attiva',
     'Clerk, servizio di accesso: email e accesso, solo se scegli di accedere',
     'Supabase, database: copia della demo con un codice anonimo dell’account, solo dopo l’accesso',
   ] as string[],
