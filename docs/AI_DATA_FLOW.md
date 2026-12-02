@@ -18,7 +18,7 @@ Prototipo indipendente. Stato al 2 dicembre 2026, 13:50. La fonte unica delle fr
 2. **Funzione Vercel** (`api/semantic.ts`). Controlli prima della chiamata:
    - stessa origine: `Origin` obbligatorio e uguale al sito, `Sec-Fetch-Site` se presente. È un filtro contro altri siti, non un'autenticazione: uno script può falsificare le intestazioni;
    - corpo JSON di al massimo 2 KB, titolo di al massimo 80 caratteri, descrizione di al massimo 500, validati con Zod;
-   - limite indicativo di 10 richieste al minuto per IP e 30 al minuto in totale (in memoria, per singola istanza: non è un limite globale);
+   - limite indicativo di 10 richieste al minuto per IP e 30 chiamate al fornitore al minuto in totale, contate solo quando la chiamata parte davvero (in memoria, per singola istanza: non è un limite globale);
    - Guardian (`screenActivityText`): se il testo contiene soldi, temi di salute, dati personali, luoghi privati, finalità romantiche o minori, la richiesta si ferma con `rifiutato` e il fornitore non viene chiamato.
 3. **Fornitore AI** (OpenAI, modello indicato in `AI_MODEL`). Riceve il testo della proposta e il catalogo degli interessi (codici ed etichette). Istruzioni: scegliere solo codici del catalogo, citare la parola esatta del testo, non dedurre salute, età, emozioni o caratteristiche personali. Timeout di 8 secondi.
 4. **Funzione Vercel, controlli dopo la risposta:**

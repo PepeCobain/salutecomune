@@ -8,8 +8,9 @@
  * - AI_MODEL             nome del modello (restituito al client per trasparenza)
  *
  * Limiti: corpo JSON ≤ 2 KB, titolo ≤ 80, descrizione ≤ 500, solo stessa origine, timeout 8 s,
- * rate limit indicativo IN MEMORIA (10 al minuto per IP, 30 al minuto in totale): vale per singola istanza
- * della funzione, non è globale. Il vero tetto di spesa va impostato nell'account del fornitore AI.
+ * rate limit indicativo IN MEMORIA: 10 richieste al minuto per IP e 30 chiamate al fornitore al minuto in totale
+ * (contate solo le richieste valide che lo raggiungerebbero davvero). Vale per singola istanza della funzione,
+ * non è globale. Il vero tetto di spesa va impostato nell'account del fornitore AI.
  * Nei log finiscono solo codici di stato, mai i testi. Nessuna risposta grezza del provider esce da qui.
  */
 import {
@@ -115,10 +116,8 @@ function clientIp(req: Request): string {
   return req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'sconosciuto';
 }
 
-/** Limite per IP più un tetto complessivo per istanza, che limita la spesa anche con molti IP diversi. */
+/** Limite per IP, controllato per primo su ogni richiesta. */
 function rateLimited(ip: string, now = Date.now()): boolean {
-  globalHits = globalHits.filter((t) => now - t < RATE_LIMIT.windowMs);
-  if (globalHits.length >= RATE_LIMIT.globalMax) return true;
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_LIMIT.windowMs);
   recent.push(now);
   // Reinserisce l'IP in fondo: la Map resta ordinata dal meno recente, che viene tolto per primo.
@@ -129,7 +128,17 @@ function rateLimited(ip: string, now = Date.now()): boolean {
     if (oldest === undefined) break;
     hits.delete(oldest);
   }
-  if (recent.length > RATE_LIMIT.max) return true;
+  return recent.length > RATE_LIMIT.max;
+}
+
+/**
+ * Tetto complessivo per istanza sulle chiamate al fornitore: si consuma solo subito prima di una chiamata vera,
+ * dopo schema, Guardian e configurazione. Se si esaurisce, l'AI risponde "non disponibile" e restano le regole:
+ * l'app continua a funzionare. Il controllo vero della spesa è il budget nell'account del fornitore.
+ */
+function globalBudgetExhausted(now = Date.now()): boolean {
+  globalHits = globalHits.filter((t) => now - t < RATE_LIMIT.windowMs);
+  if (globalHits.length >= RATE_LIMIT.globalMax) return true;
   globalHits.push(now);
   return false;
 }
@@ -237,6 +246,10 @@ export async function POST(req: Request): Promise<Response> {
     return json(NOT_AVAILABLE);
   }
   const provider = config.provider;
+  if (globalBudgetExhausted()) {
+    logStatus('429_GLOBAL_BUDGET');
+    return json(NOT_AVAILABLE, 429);
+  }
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), PROVIDER_TIMEOUT_MS);

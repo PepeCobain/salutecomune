@@ -68,7 +68,7 @@ Un test verifica che nel codice del browser non compaiano chiavi né variabili `
 
 Segnalazione (media): limite di frequenza aggirabile e possibile abuso dei costi del fornitore AI. Corretto:
 - `POST /api/semantic` rifiuta le richieste senza `Origin`: i browser lo inviano sempre nelle POST;
-- oltre al limite per IP (10 al minuto), un tetto complessivo di 30 richieste al minuto per istanza;
+- oltre al limite per IP (10 al minuto), un tetto complessivo di 30 chiamate al fornitore al minuto per istanza. Si consuma solo subito prima di una chiamata vera, dopo schema, Guardian e configurazione: richieste non valide non lo esauriscono. Se viene esaurito, l'AI risulta non disponibile e restano le regole;
 - quando gli IP tracciati sono troppi, si tolgono i meno recenti invece di azzerare tutto.
 
 Test: 2 casi nuovi in `tests/semantic.test.ts`. Restano limiti dichiarati: le intestazioni si possono falsificare e i limiti sono per istanza. Il tetto di spesa vero va impostato dal team nell'account del fornitore AI (budget mensile basso e chiave dedicata al progetto). Un limite globale con archivio esterno (per esempio Vercel KV) richiederebbe una nuova dipendenza: rimandato.

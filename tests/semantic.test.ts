@@ -227,10 +227,16 @@ describe('POST /api/semantic', () => {
     expect((await POST(post(BIKE, { 'x-forwarded-for': '198.51.100.1' }))).status).toBe(200);
   });
 
-  it('tetto complessivo per istanza: oltre 30 richieste al minuto anche da IP diversi', async () => {
-    vi.stubEnv('AI_ENABLED', 'false');
+  it('tetto complessivo per istanza: al massimo 30 chiamate al fornitore al minuto, contate solo quelle vere', async () => {
+    fetchMock.mockImplementation(async () => openAiReply([{ id: 'ciclismo', evidence: 'biciclette' }]));
+    // Richieste rifiutate prima del fornitore (Guardian) non consumano il tetto.
+    for (let i = 0; i < 40; i++) {
+      const r = await POST(post({ title: 'Gruppo farmaci', description: 'Parliamo di dosaggi' }, { 'x-forwarded-for': `192.0.2.${i}` }));
+      expect(r.status).toBe(200);
+    }
     for (let i = 0; i < 30; i++) expect((await POST(post(BIKE, { 'x-forwarded-for': `198.51.100.${i}` }))).status).toBe(200);
-    expect((await POST(post(BIKE, { 'x-forwarded-for': '192.0.2.250' }))).status).toBe(429);
+    expect((await POST(post(BIKE, { 'x-forwarded-for': '203.0.113.250' }))).status).toBe(429);
+    expect(fetchMock).toHaveBeenCalledTimes(30);
   });
 });
 
