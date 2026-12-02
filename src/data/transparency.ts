@@ -8,6 +8,7 @@
  */
 import type { Persona } from '../types/contracts';
 import { DB_NAME } from '../services/db';
+import { authEnabled, cloudEnabled } from '../services/cloud';
 
 /** Motore delle attività: regole deterministiche. Spazi, orari, suggerimenti e controlli non usano modelli AI. */
 export const ENGINE = {
@@ -42,16 +43,22 @@ export const AI = {
 /** Dove risiedono i dati e chi li riceve. */
 export const STORAGE = {
   dbName: DB_NAME,
-  where: 'Solo in questo browser, sul tuo dispositivo',
-  detail: `Database del browser (IndexedDB “${DB_NAME}”). Non c’è un server applicativo né un archivio in cloud.`,
-  /** Unico invio verso l'esterno previsto dal codice: il testo della proposta alla funzione AI, solo se attiva. */
-  externalServices: ['Fornitore AI cloud, tramite la funzione /api/semantic, solo se l’AI è attiva'] as string[],
+  where: 'In questo browser, sul tuo dispositivo. Nel cloud solo se scegli di accedere con un account',
+  detail: `Database del browser (IndexedDB “${DB_NAME}”). Se accedi, una copia della demo va nel database Supabase, legata a un codice anonimo dell’account.`,
+  /** Invii verso l'esterno previsti dal codice, ciascuno solo a una condizione. */
+  externalServices: [
+    'Fornitore AI cloud, tramite la funzione /api/semantic, solo se l’AI è attiva',
+    'Clerk, servizio di accesso: email e accesso, solo se scegli di accedere',
+    'Supabase, database: copia della demo con un codice anonimo dell’account, solo dopo l’accesso',
+  ] as string[],
   externalServicesText:
-    'Solo se l’AI cloud è attiva: il titolo e la descrizione della proposta passano dalla funzione del sito al fornitore AI. Nient’altro esce dal browser. I link alle fonti istituzionali si aprono solo se li scegli.',
-  cloud:
-    'Nessun database nel cloud: profili, attività e adesioni restano nel browser di chi usa la demo. Le demo su dispositivi diversi non si sincronizzano. Nella versione online le pagine sono servite da Vercel, che come ogni hosting registra dati tecnici delle richieste secondo le sue condizioni.',
-  access: 'Solo chi usa questo browser. Nella demo non ci sono operatori né un moderatore reale.',
-  deletion: 'Accessibilità → “Ricomincia da capo” cancella tutto. Puoi anche cancellare i dati del sito dalle impostazioni del browser.',
+    'Solo se l’AI cloud è attiva: titolo e descrizione della proposta passano dalla funzione del sito al fornitore AI. Solo se accedi: Clerk gestisce email e accesso; Supabase conserva la copia della demo con un codice anonimo dell’account, mai email o nome. I link alle fonti istituzionali si aprono solo se li scegli.',
+  cloud: cloudEnabled
+    ? 'Accesso facoltativo. Se accedi, la demo viene salvata nel database Supabase e la ritrovi su altri dispositivi. Ogni account legge e scrive solo la propria copia (Row Level Security). Senza accesso tutto resta nel browser. Le pagine sono servite da Vercel, che registra dati tecnici delle richieste secondo le sue condizioni.'
+    : 'In questa versione l’accesso e il salvataggio nel cloud non sono attivi: profili, attività e adesioni restano nel browser e non si sincronizzano tra dispositivi. Nella versione online le pagine sono servite da Vercel, che registra dati tecnici delle richieste secondo le sue condizioni.',
+  access: 'Senza accesso: solo chi usa questo browser. Con l’accesso: solo il tuo account. Nella demo non ci sono operatori né un moderatore reale.',
+  deletion:
+    'Accessibilità → “Ricomincia da capo” cancella i dati in questo browser (da connesso, anche la copia nel cloud riparte da capo). “Cancella i miei dati dal cloud”, in alto accanto al profilo, elimina la copia nel cloud. Puoi anche cancellare i dati del sito dalle impostazioni del browser.',
 };
 
 /**
@@ -111,7 +118,9 @@ export const DATA_NOT_STORED = [
 
 /** Identità: stato reale e proposta per un pilota. */
 export const IDENTITY = {
-  today: 'Nessun account: non chiediamo nome, email o documenti. Scegli un profilo dimostrativo.',
+  today: authEnabled
+    ? 'Accesso facoltativo con email tramite Clerk, solo per salvare la demo nel cloud. Il motore delle attività non vede email né nome: usa i profili dimostrativi. Non chiediamo documenti né dati sanitari.'
+    : 'Nessun account: non chiediamo nome, email o documenti. Scegli un profilo dimostrativo.',
   pilot:
     'In un pilota, l’accesso con SPID o CIE resterebbe in un’area separata: il motore delle attività vedrebbe solo uno pseudonimo, mai dati sanitari. Oggi non è attivo.',
 };

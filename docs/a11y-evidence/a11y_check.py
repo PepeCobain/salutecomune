@@ -96,6 +96,8 @@ def main():
             tab_to("Proponi", exact=True)
             page.keyboard.press("Enter")
             page.wait_for_function("() => location.pathname === '/portale/proponi'", timeout=8000)
+            # Il nuovo contenuto arriva dopo il cambio di indirizzo: si aspetta il suo h1 prima di premere Tab.
+            page.wait_for_function("() => (document.querySelector('main h1')?.textContent || '').trim() === 'Proponi'", timeout=8000)
             page.wait_for_timeout(300)
             kb.append(f"focus dopo cambio pagina: #{page.evaluate('() => document.activeElement && document.activeElement.id')}")
             tab_to("Compila con l")
@@ -117,6 +119,7 @@ def main():
             tab_to("Esplora", exact=True)
             page.keyboard.press("Enter")
             page.wait_for_function("() => location.pathname === '/portale/esplora'", timeout=8000)
+            page.wait_for_function("() => (document.querySelector('main h1')?.textContent || '').trim() === 'Esplora'", timeout=8000)
             first = page.locator("main h3").first.text_content()
             kb.append(f"primo suggerimento per Sara: {first}")
             tab_to("Partecipo", exact=True)
@@ -209,7 +212,9 @@ def main():
         # Dimensione della radice nel momento in cui React inserisce il primo nodo (prima del primo paint): niente salto.
         ctx.add_init_script("""window.__firstRenderFont = null; new MutationObserver((m, o) => {
           const r = document.getElementById('root'); if (r && r.childElementCount) {
-          window.__firstRenderFont = getComputedStyle(document.documentElement).fontSize; o.disconnect(); } })
+          window.__firstRenderFont = getComputedStyle(document.documentElement).fontSize
+            + (document.documentElement.classList.contains('testo-grande') ? ' classe testo-grande presente' : ' classe assente');
+          o.disconnect(); } })
           .observe(document, {childList: true, subtree: true});""")
         page.reload()
         page.wait_for_selector("text=Testo più grande")

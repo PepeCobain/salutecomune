@@ -1,7 +1,7 @@
 KEYBOARD:
   Tab x3 -> Giovanni
   focus visibile: solid 3px
-  Tab x11 -> Proponi
+  Tab x12 -> Proponi
   focus dopo cambio pagina: #contenuto
   Tab x1 -> Compila con l
   Tab x5 -> Prepara la proposta
@@ -11,14 +11,14 @@ KEYBOARD:
   Tab x4 -> Sara
   Tab x5 -> Esplora
   primo suggerimento per Sara: Ripariamo le biciclette insieme
-  Tab x9 -> Partecipo
-  'Partecipo' su: Ripariamo le biciclette insieme; focus dopo Enter: MAIN
-  FAIL percorso tastiera su http://localhost:5173/portale/esplora: tastiera: 'Sì, partecipo' non raggiunto, ultimo: 'Vai al contenuto' su http://localhost:5173/portale/esplora
-  adesione di Sara completata con un clic (fallback), larghezza 390
+  Tab x2 -> Partecipo
+  'Partecipo' su: Ripariamo le biciclette insieme; focus dopo Enter: DIV
+  Tab x1 -> Sì, partecipo
+  attività 'Ripariamo le biciclette insieme' presente in 'La mia settimana' dopo conferma da tastiera
 AXE ANALYSES: 66 AXE WIDTHS: [320, 390, 768, 1440] MODES: ['testo-grande', 'unica']
-TEXT SIZE: {'rootFontPrima': '18px', 'altezzaPulsanteNormale': 56, 'rootFontDopo': '22px', 'salvato': 'grande', 'rootFontAlPrimoRender': '18px', 'rootFontDopoRicarica': '22px', 'checkboxDopoRicarica': True, 'altezzaPulsanteTestoGrande': 60, 'rootFontDopoDisattivazione': '18px'}
+TEXT SIZE: {'rootFontPrima': '18px', 'altezzaPulsanteNormale': 56, 'rootFontDopo': '22px', 'salvato': 'grande', 'rootFontAlPrimoRender': '18px classe testo-grande presente', 'rootFontDopoRicarica': '22px', 'checkboxDopoRicarica': True, 'altezzaPulsanteTestoGrande': 60, 'rootFontDopoDisattivazione': '18px'}
 AXE VIOLATIONS: 0
-OVERFLOW-X: ['testo-grande/settimana/320']
+OVERFLOW-X: ['unica/progetto/320', 'testo-grande/progetto/320', 'testo-grande/progetto/390', 'testo-grande/settimana/320']
 ZOOM200 OVERFLOW: []
 SMALL TARGETS (<48px): 16
    ('unica/esplora-segnalazione/390', 5, ['input "" 27x27', 'input "" 27x27', 'input "" 27x27', 'input "" 27x27'])

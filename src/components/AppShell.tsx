@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useDemo } from '../stores/demo';
 import { BrandLogo, SiteFooter } from './Brand';
+import { CloudAccount } from './CloudAccount';
 
 const NAV = [
   { to: '/portale', label: 'Inizio', icon: House, end: true },
@@ -78,6 +79,7 @@ export function AppShell() {
             <BrandLogo className="h-11 w-auto sm:h-12" />
           </Link>
           <div className="flex flex-wrap items-center gap-3">
+            <CloudAccount />
             {me && (
               <>
                 <p className="text-right leading-tight">

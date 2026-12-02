@@ -47,6 +47,8 @@ interface DemoState {
   /** Registra che il provider AI ha davvero risposto (solo il numero di suggerimenti validi, mai i testi). */
   logAiSuggestion: (validCount: number) => Promise<void>;
   resetDemo: () => Promise<void>;
+  /** Sostituisce i dati della demo con una copia già validata (dal cloud). Il profilo scelto resta. */
+  restoreSnapshot: (snapshot: { personas: Persona[]; activities: CommunityActivity[]; reports: Report[]; events: AgentEvent[] }) => Promise<void>;
 }
 
 /** Attività già presenti nel quartiere DEMO, create con lo stesso motore a partire da oggi. */
@@ -178,6 +180,26 @@ export const useDemo = create<DemoState>((set, get) => {
         await db.prefs.put({ key: 'seeded', value: new Date().toISOString() });
       });
       set({ personas: PERSONAS, activities: seed.activities, reports: [], events: [], currentPersonaId: null });
+    },
+
+    restoreSnapshot: async ({ personas, activities, reports, events }) => {
+      await db.transaction('rw', [db.personas, db.activities, db.reports, db.events, db.prefs], async () => {
+        await Promise.all([db.personas.clear(), db.activities.clear(), db.reports.clear(), db.events.clear()]);
+        await db.personas.bulkPut(personas);
+        await db.activities.bulkPut(activities);
+        await db.reports.bulkPut(reports);
+        await db.events.bulkPut(events);
+        await db.prefs.put({ key: 'seeded', value: new Date().toISOString() });
+      });
+      const current = get().currentPersonaId;
+      set({
+        ready: true,
+        personas,
+        activities,
+        reports,
+        events,
+        currentPersonaId: current && personas.some((p) => p.id === current) ? current : null,
+      });
     },
   };
 });

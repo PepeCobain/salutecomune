@@ -219,7 +219,7 @@ export function ProjectPage() {
               href="https://github.com/PepeCobain/salutecomune"
               target="_blank"
               rel="noreferrer noopener"
-              className="font-semibold text-civico underline underline-offset-4"
+              className="font-semibold text-civico underline underline-offset-4 [overflow-wrap:anywhere]"
             >
               github.com/PepeCobain/salutecomune
               <span className="sr-only"> (si apre in una nuova scheda)</span>

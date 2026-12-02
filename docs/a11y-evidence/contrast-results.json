@@ -592,11 +592,12 @@
     "fg": "#1D5C9E",
     "bg": "#FAF6EF",
     "ratio": 6.34,
-    "count": 3,
+    "count": 4,
     "pages": [
-     "luoghi"
+     "luoghi",
+     "progetto"
     ],
-    "example": "a \"Case della Comunità (CdC)(si apre in una\""
+    "example": "a \"github.com/PepeCobain/salutecomune (si a\""
    },
    {
     "fg": "#FFFFFF",

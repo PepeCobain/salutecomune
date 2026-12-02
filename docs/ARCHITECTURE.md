@@ -83,6 +83,14 @@ Nota tecnica: Vercel carica i file di `api/` come moduli ES uno per uno, quindi 
 
 Verificato con risposte del fornitore simulate (`tests/semantic.test.ts`). **NOT RUN:** una chiamata reale al fornitore, che richiede la chiave configurata dal team su Vercel.
 
+## 5b. Accesso e copia nel cloud (facoltativi)
+
+- `src/main.tsx` monta `ClerkProvider` (localizzazione italiana, telemetria spenta) solo se c'è `VITE_CLERK_PUBLISHABLE_KEY`; senza, l'app è identica alla versione solo browser.
+- `src/services/cloud.ts`: client Supabase con il token di sessione di Clerk (Supabase "Third-Party Auth"), `loadSnapshot`, `saveSnapshot`, `deleteSnapshot`, `SnapshotSchema` (Zod).
+- `src/components/CloudAccount.tsx`: `CloudSync` (all'accesso carica la copia dell'account o salva quella del browser; poi salva dopo ogni modifica) e il pannello nell'intestazione (stato, "Cancella i miei dati dal cloud", "Esci dall'account").
+- `supabase/migrations/001_demo_states.sql`: tabella `demo_states` con Row Level Security.
+- Il motore in `src/agents/` non importa né Clerk né Supabase (verificato da un test).
+
 ## 6. Trasparenza: una sola fonte
 
 - `src/data/transparency.ts` contiene tutte le dichiarazioni su dati, tecnologia e privacy: i sei principi della homepage, i campi del profilo e il loro uso, i dati esclusi, cosa resta salvato, dove, chi lo riceve, come cancellarlo, lo stato dell'identità.

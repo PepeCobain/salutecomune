@@ -6,6 +6,26 @@ Prototipo indipendente e non commerciale realizzato per il Long Life Hack (Codem
 
 Il codice è distribuito con licenza PolyForm Noncommercial 1.0.0, che esclude l'uso commerciale: **non è una licenza open source** nel senso OSI. Dettagli in [Licenze](#licenze).
 
+**Demo online:** URL Vercel da inserire dopo il deploy · **Repository:** https://github.com/PepeCobain/salutecomune
+
+## Team
+
+Team SaluteComune: membri da completare (nome e ruolo).
+
+## Tecnologia
+
+| Livello | Strumenti |
+|---|---|
+| Interfaccia | React 19, TypeScript (strict), Vite 8, Tailwind CSS 4, React Router 7, lucide-react |
+| Stato e dati locali | Zustand, Dexie (IndexedDB), Zod per tutti i contratti dati |
+| Motore delle attività | funzioni pure in TypeScript a regole deterministiche (`src/agents/`): Community, Scheduling, Reciprocity, Guardian, Knowledge |
+| AI cloud (facoltativa) | Vercel Function `api/semantic.ts` → OpenAI Responses API con output JSON vincolato; Guardian prima e dopo |
+| Identità e cloud (facoltativi) | Clerk (accesso), Supabase Postgres con Row Level Security (copia della demo per account) |
+| Hosting | Vercel (build statica + funzione serverless), intestazioni di sicurezza e Content Security Policy in `vercel.json` |
+| Verifiche | Vitest (test unitari, benchmark, trasparenza), Playwright + axe-core (accessibilità) |
+| Dati | solo sintetici; dati aggregati aperti ISTAT per il contesto; fonti istituzionali (ISS, AGENAS, FSE, Commissione europea) |
+| Sviluppo | codice scritto durante l'hackathon con l'assistenza di Claude Code (Anthropic) |
+
 ## Che cos'è
 
 Una rete di comunità **Activity First, Citizen Driven**: le persone propongono attività, altre persone scelgono di partecipare, la tecnologia facilita.
@@ -69,12 +89,40 @@ Per ricominciare: Accessibilità → "Ricomincia da capo" → "Sì, cancella".
 
 Spazi, orari, suggerimenti e controlli di sicurezza seguono **regole deterministiche** e sono registrati con `mode: 'regole'` in "Come funziona". L'AI cloud non sceglie persone, spazi o orari.
 
-## Dati: restano nel browser
+## Dati: cosa raccogliamo, dove vanno, come li proteggiamo
 
-- Profili, attività e adesioni sono salvati solo nel browser di chi usa la demo (IndexedDB). Ogni visita è una demo individuale: dispositivi e browser diversi **non si sincronizzano**.
-- Non ci sono database in cloud, account o servizi di autenticazione: Supabase e Clerk **non sono usati**.
+Architettura completa: `docs/DATA_INVENTORY.md` (inventario) e `docs/AI_DATA_FLOW.md` (AI).
+
+```
+Browser ── IndexedDB (sempre): profili sintetici, attività, adesioni, registro senza testi
+   │
+   ├─ solo se accedi ──► Clerk (identità): email e sessione. Restano a Clerk.
+   │                       │ token con ID pseudonimo dell'account (sub)
+   ├─ solo se accedi ──► Supabase (database): 1 riga per account
+   │                       user_id = sub · state = demo validata con Zod · RLS: solo la propria riga
+   │
+   └─ solo in Proponi, se l'AI è attiva ──► /api/semantic (Vercel) ──► fornitore AI
+                           solo titolo e descrizione, Guardian prima e dopo, nessun salvataggio
+```
+
+| Dato | Dove | Perché | Chi lo vede |
+|---|---|---|---|
+| Profili dimostrativi, attività, adesioni, messaggi già pronti, segnalazioni | Browser (IndexedDB); copia in Supabase solo dopo l'accesso | far funzionare la demo; ritrovarla su altri dispositivi | chi usa quel browser; con l'accesso, solo il proprio account (RLS) |
+| Email e sessione di accesso | Clerk | accesso facoltativo | Clerk; **non** entra nel database né nel motore |
+| ID pseudonimo dell'account (`sub` di Clerk) | Supabase, colonna `user_id` | collegare la copia della demo all'account | la policy RLS di quell'account |
+| Titolo e descrizione di una proposta | funzione `/api/semantic` → fornitore AI, solo se l'AI è attiva | suggerire interessi da confermare | il fornitore AI, secondo le sue condizioni (non verificate) |
+| Registro delle operazioni | browser (e copia cloud) | trasparenza: modulo, azione, esito, modalità | come sopra; **mai i testi** |
+
+Principi:
+- **Minimizzazione:** nessun dato sanitario, nessuna posizione GPS, nessuna foto. L'età serve solo a verificare la maggiore età e non ordina mai i suggerimenti.
+- **Separazione dell'identità:** il motore delle attività lavora solo con i profili dimostrativi. Email e nome dell'account restano a Clerk; in un pilota l'identità passerebbe da SPID/CIE con lo stesso schema.
+- **Accesso ai dati:** Row Level Security su `demo_states` (`supabase/migrations/001_demo_states.sql`): ogni account legge, crea, modifica e cancella solo la propria riga; nessun accesso anonimo. Nel browser ci sono solo chiavi pubbliche per design (publishable key di Clerk e Supabase); nessuna service role key.
+- **Validazione:** ciò che torna dal cloud viene validato con gli schemi Zod della demo prima di essere usato.
+- **Cancellazione:** "Ricomincia da capo" (browser); "Cancella i miei dati dal cloud" (riga Supabase), poi uscita dall'account.
+- **Senza accesso** tutto resta nel browser e la demo funziona allo stesso modo. Se le variabili di Clerk e Supabase non sono configurate, il cloud è spento.
 - Nella versione online le pagine sono servite da Vercel, che come ogni hosting registra dati tecnici delle richieste secondo le sue condizioni.
-- Per cancellare tutto: Accessibilità → "Ricomincia da capo", oppure cancellare i dati del sito dalle impostazioni del browser.
+
+Limiti dichiarati: istanza Clerk di sviluppo (le istanze di produzione richiedono un dominio proprio); residenza dei dati di Clerk e del fornitore AI non verificata; nessuna bacheca condivisa tra account (richiederebbe moderazione e Guardian lato server).
 
 ## AI cloud (facoltativa)
 
@@ -144,10 +192,14 @@ Passi (solo il team, con il proprio account):
    - `AI_ENABLED`: interruttore; solo il valore `true` accende l'AI cloud, qualsiasi altro valore la spegne;
    - `OPENAI_API_KEY`: chiave del fornitore AI, solo qui;
    - `AI_MODEL`: nome del modello (obbligatorio: senza, l'AI resta spenta).
+   - `VITE_CLERK_PUBLISHABLE_KEY`: publishable key di Clerk (pubblica per design);
+   - `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`: URL e publishable/anon key del progetto Supabase (pubbliche per design: la protezione è la RLS).
+
+   Prima del primo accesso: eseguire `supabase/migrations/001_demo_states.sql` nel SQL Editor di Supabase; in Clerk attivare **Integrations → Supabase**; in Supabase aggiungere Clerk in **Authentication → Third-Party Auth** con il dominio indicato da Clerk.
 
    Le modifiche alle variabili valgono dal deploy successivo: dopo averle cambiate, rifare il deploy.
 
-   I valori non vanno mai scritti nel repository, nel README, nei log o nelle variabili con prefisso `VITE_` (quelle finiscono nel browser).
+   I segreti (`OPENAI_API_KEY`) non vanno mai scritti nel repository, nel README, nei log o in variabili con prefisso `VITE_` (quelle finiscono nel browser). Mai la service role key di Supabase.
 4. Deploy, poi i controlli di `docs/RELEASE.md`.
 
 ## Licenze

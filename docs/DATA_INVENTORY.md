@@ -1,13 +1,14 @@
 # SaluteComune — Inventario dei dati
 
-Prototipo indipendente, solo dati sintetici. Stato al 2 dicembre 2026, 13:50. La fonte unica delle frasi mostrate nell'app è `src/data/transparency.ts`; `tests/transparency.test.ts` verifica che i campi del profilo dichiarati coincidano con lo schema `PersonaSchema` e che l'unica chiamata di rete del browser sia quella verso `/api/semantic`.
+Prototipo indipendente, solo dati sintetici. Stato al 2 dicembre 2026, 14:25. La fonte unica delle frasi mostrate nell'app è `src/data/transparency.ts`; `tests/transparency.test.ts` verifica che i campi del profilo dichiarati coincidano con lo schema `PersonaSchema` che l'unica chiamata di rete diretta del codice del browser sia quella verso `/api/semantic`, che Clerk e Supabase siano usati solo nei punti dichiarati e che la tabella Supabase abbia la Row Level Security.
 
 ## Dove stanno i dati
 
 | Luogo | Cosa contiene | Chi lo vede |
 |---|---|---|
 | Browser di chi usa la demo (IndexedDB `salutecomune-demo-v2`) | Profili dimostrativi, attività, adesioni, messaggi già pronti, segnalazioni, registro delle operazioni, preferenze (`seeded`, `textSize`) | Solo chi usa quel browser |
-| Cloud: database | **Nessuno.** Non usiamo Supabase né altri database. Ogni browser ha la sua demo e le demo non si sincronizzano tra dispositivi | — |
+| Clerk (servizio di accesso), solo se si accede | Email, sessione e dati tecnici dell'accesso. Non entrano nel database della demo né nel motore | Clerk, secondo le sue condizioni (non verificate) |
+| Supabase (database), solo dopo l'accesso | Tabella `demo_states`: una riga per account con `user_id` (ID pseudonimo di Clerk, `sub`), `state` (copia della demo validata con Zod: profili sintetici, attività, adesioni, segnalazioni, registro senza testi) e `updated_at`. Nessuna email, nessun nome dell'account | Solo l'account proprietario (Row Level Security su select, insert, update e delete; nessun accesso anonimo) |
 | Cloud: funzione `/api/semantic` su Vercel | Niente di salvato. Elabora titolo e descrizione della proposta solo se l'AI è attiva; nei log scrive solo codici di stato | — |
 | Fornitore AI (OpenAI) | Titolo e descrizione della proposta, solo se l'AI è attiva | Il fornitore, secondo le sue condizioni (non verificate) |
 | Hosting (Vercel), solo versione online | Dati tecnici delle richieste delle pagine, come per ogni sito | Vercel, secondo le sue condizioni |
@@ -43,8 +44,9 @@ Diagnosi, referti, esami, farmaci e terapie, stime di rischio, posizione GPS, fo
 
 - Accessibilità → "Ricomincia da capo" cancella i dati della demo in quel browser.
 - In alternativa si possono cancellare i dati del sito dalle impostazioni del browser.
-- Non esistono copie nel cloud da cancellare: l'app non le crea.
+- Se si è effettuato l'accesso: "Cancella i miei dati dal cloud" (in alto, accanto al profilo) elimina la riga in Supabase e poi esce dall'account. "Ricomincia da capo", da connessi, riporta anche la copia nel cloud allo stato iniziale.
+- Senza accesso non esistono copie nel cloud.
 
 ## Identità
 
-Oggi non ci sono account: si sceglie un profilo dimostrativo. In un pilota, l'accesso con SPID o CIE resterebbe in un'area separata e il motore vedrebbe solo uno pseudonimo, mai dati sanitari (`docs/IDENTITY_AND_PRIVACY.md`). Oggi non è attivo.
+L'accesso con Clerk è facoltativo e serve solo a salvare la demo nel cloud. Anche da connessi si sceglie un profilo dimostrativo: il motore non vede email né nome dell'account. In un pilota, l'accesso con SPID o CIE resterebbe in un'area separata e il motore vedrebbe solo uno pseudonimo, mai dati sanitari (`docs/IDENTITY_AND_PRIVACY.md`). Oggi non è attivo.

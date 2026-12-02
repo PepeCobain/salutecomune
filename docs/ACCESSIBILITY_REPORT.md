@@ -1,38 +1,66 @@
 # SaluteComune — Report accessibilità e semplicità
 
-Versione attuale: **percorso Activity First** (Esplora, Proponi, La mia settimana), verificato il 2 dicembre 2026 alle 13:13 (Europe/Rome), dopo la rimozione della vista Semplice e l'aggiunta della trasparenza nell'interfaccia. Demo locale (`npm run dev`, http://localhost:5173), dati sintetici.
+Versione attuale: **percorso Activity First** con palette v2 (sfondo crema) e Universal Design, verificata il 2 dicembre 2026 alle **14:14–14:16** (Europe/Rome). Demo locale (`npm run dev`, http://localhost:5173), dati sintetici, Chrome headless via Playwright.
 Obiettivo progettuale: WCAG 2.2 AA **da verificare**. Questo report **non** dichiara conformità WCAG: i controlli automatici coprono solo una parte dei criteri e mancano le prove con tecnologie assistive e con persone anziane.
 
-## 0. Aggiornamento — percorso Activity First (ultima esecuzione, 13:13)
+## 0. Aggiornamento — palette v2, Universal Design, "Testo più grande" (ultima esecuzione, 14:14)
 
-**Vista unica.** Alle 13:00 il team ha tolto il selettore Standard/Semplice: resta una sola vista, a 18 px. Per un testo più grande la pagina Accessibilità indica lo zoom del browser (Ctrl e +, Cmd e + su Mac). Lo zoom al 200% è verificato solo in simulazione; lo zoom reale del browser resta NOT RUN. Le evidenze dell'esecuzione delle 12:35, con le due viste, sono in `docs/a11y-evidence/screenshots-con-vista-semplice/`.
+**Una sola interfaccia per tutte le età.** Il selettore Standard/Semplice è stato tolto alle 13:00 e non torna. Testo di base 18 px (`html { font-size: 112.5% }`, misurato 18 px). `Button` e `LinkButton` hanno `min-h-[56px]` (`src/components/ui.tsx`): misurati 56 px con testo normale e 60 px con testo grande. Nella pagina Accessibilità c'è l'opzione **"Testo più grande"**: una checkbox reale che porta il testo di base a 22 px in tutte le pagine (classe `testo-grande` su `<html>`, 137,5%, come il token "facilitata" del kit).
+- La scelta resta nel browser: Dexie `db.prefs`, chiave `textSize`, valori `normale` o `grande`. `src/main.tsx` la legge prima del primo render (`src/services/textSize.ts`).
+- "Ricomincia da capo" (`resetDemo`) svuota tutte le prefs, quindi il testo torna normale. La pagina lo dice e la classe viene tolta subito.
 
-Stesso script, aggiornato alla vista unica e alla pagina "Il progetto": `docs/a11y-evidence/a11y_check.py`.
-- Risultati grezzi: `docs/a11y-evidence/a11y-results.json`; output testuale: `docs/a11y-evidence/last-run.txt`; screenshot: `docs/a11y-evidence/screenshots/`.
-- Le evidenze della versione precedente (incontro tra due persone) sono conservate in `a11y-results-v1-person-matching.json`, `screenshots-v1-person-matching/` e `a11y_check_v1.py`. Le sezioni 1–8 qui sotto descrivono quella versione.
+Comandi eseguiti (output in `docs/a11y-evidence/`):
+- `python3 -I docs/a11y-evidence/a11y_check.py http://localhost:5173 node_modules/axe-core/axe.min.js docs/a11y-evidence > docs/a11y-evidence/last-run.txt` → `a11y-results.json`, `screenshots/`
+- `python3 -I docs/a11y-evidence/contrast_check.py src/styles.css docs/a11y-evidence http://localhost:5173` → `contrast-run.txt`, `contrast-results.json`
+- `python3 -I docs/a11y-evidence/text_size_reset_check.py` → `text-size-reset.txt`
 
 | Test | Copertura | Risultato |
 |---|---|---|
-| axe-core 4.14.1 (wcag2a/aa, 21a/aa, 22aa) | 11 pagine × 2 larghezze (390, 1440 px) = 22 analisi, più 3 stati dinamici × 2 larghezze = 6: anteprima della proposta, settimana di chi partecipa, pannello di segnalazione. Totale 28 | **0 violazioni** |
-| Reflow | 11 pagine × 4 larghezze (320, 390, 768, 1440) = 44 misure | **PASS**, nessuno scorrimento orizzontale |
-| Zoom 200% (viewport 640 px) | 11 pagine | **PASS** sulla simulazione; zoom reale NOT RUN |
-| Tastiera, percorso Giovanni → Sara | solo Tab ed Enter, stato pulito | **PASS**: Giovanni (3 Tab) → Proponi (6 Tab) → "Compila con l'esempio" (1 Tab dopo il cambio pagina) → "Prepara la proposta" → il focus va al titolo "Controlla prima di pubblicare" → "Pubblica la proposta" (13 Tab). Poi Sara (4 Tab) → Esplora (5 Tab): primo suggerimento "Ripariamo le biciclette insieme" → "Partecipo" (2 Tab: prima c'è "Perché ti suggeriamo questa attività?") → "Sì, partecipo" (1 Tab) → attività presente in La mia settimana |
-| Focus dopo cambio pagina | Proponi, Esplora | `#contenuto` (verificato anche nel browser integrato) |
-| Target | elementi interattivi < 48 px | Restano solo radio e checkbox a 27 px, sopra il minimo AA di 24 px (2.5.8). Ognuno è dentro un'etichetta cliccabile alta almeno 48 px. Corretti durante la verifica: input che si restringevano fino a 16 px su schermi stretti (`shrink-0`) e link "Vai a La mia settimana" alto 28 px; alle 13:13 il link "Dati" della tabella in "Il progetto", largo 34 px (`min-w-12`) |
-| Titoli e h1 | 11 pagine | titolo diverso per ogni pagina, un solo h1 |
+| axe-core 4.14.1 (wcag2a/aa, 21a/aa, 22aa) | 12 pagine (aggiunta "luoghi", `/portale/luoghi`) × 4 larghezze (320, 390, 768, 1440) = 48 analisi. Più 3 stati dinamici × 2 larghezze (390, 1440) = 6, e 12 pagine con testo grande a 390 = 12. **Totale 66**. Campo `axeWidths` in `a11y-results.json`: `[320, 390, 768, 1440]` (calcolato dai dati) | **PASS: 0 violazioni** |
+| Reflow, testo normale | 12 pagine × 4 larghezze = 48 misure, più 6 stati dinamici | **FAIL su 1**: "Il progetto" a 320 px (larghezza documento 349 px). Causa: la tabella "Criteri di valutazione e dove si vedono" larga 480 px, modificata alle 14:11 in `src/pages/ProjectPage.tsx`. Tutte le altre: PASS |
+| Reflow, testo grande | 12 pagine × 320 e 390 px = 24 misure | **FAIL su 3**: "Il progetto" a 320 e 390 (417 px, stessa tabella); "La mia settimana" a 320 (331 px): l'etichetta di stato "Organizzi" (153 px) nel biglietto di `src/components/ticket.tsx` non sta accanto al blocco data |
+| Zoom 200% (viewport 640 px) | 12 pagine | **PASS sulla simulazione**; zoom reale del browser NOT RUN |
+| Tastiera, percorso Giovanni → Sara | solo Tab ed Enter, stato pulito | **PASS**: Giovanni (3 Tab) → Proponi (12 Tab) → focus su `#contenuto` → "Compila con l'esempio" (1) → "Prepara la proposta" (5) → focus su "Controlla prima di pubblicare" → "Pubblica la proposta" (13). Sara (4) → Esplora (5) → "Partecipo" su "Ripariamo le biciclette insieme" (2) → **focus sulla conferma** → "Sì, partecipo" (1 Tab) → attività presente in La mia settimana. Nessun fallback con clic |
+| Testo più grande | attivazione, ricarica, disattivazione, reset | **PASS**: 18 → 22 px; salvato `grande`; dopo la ricarica 22 px e checkbox selezionata; disattivato 18 px. Al primo inserimento di React nel DOM la classe è già su `<html>`. Dopo "Ricomincia da capo": 18 px, preferenza cancellata, checkbox non selezionata, anche dopo la ricarica |
+| Target | elementi interattivi < 48 px | Solo checkbox e radio da 27 px (33 px con testo grande), sopra il minimo AA di 24 px (2.5.8). Ognuno è dentro un'etichetta cliccabile alta 54–56 px (misurato su Accessibilità, Proponi e pannello di segnalazione) |
+| Contrasto, token | 45 coppie testo/fondo e bordo/fondo usate nel codice | **PASS 45/45** (tabella sotto) |
+| Contrasto, DOM | 12 pagine a 390 px: 21 coppie testo/fondo e 7 bordo/fondo realmente rese | **PASS**: 0 testi sotto soglia, 0 bordi di input sotto 3:1. Minimo: #176B58 su #FFEBC2, 5,46:1 |
+| Focus visibile | Tab nella pagina Accessibilità | 3 px solido #0B5CA6 su link, pulsanti e checkbox |
+| Titoli e h1 | 12 pagine | titolo diverso per ogni pagina, un solo h1 |
 | Errori console | esecuzione completa | nessuno |
-| Lettura vocale "Ascolta" | browser integrato (Chromium, macOS) | **PASS funzionale**: il pulsante diventa "Ferma la lettura" con `aria-pressed="true"`, `speechSynthesis.speaking` = true; "Ferma" interrompe. Voci italiane disponibili tutte locali. L'audio non è stato ascoltato da una persona |
-| Percorso completo nel browser (13:00) | clic nel pannello del browser integrato | Giovanni: Guardian blocca 8 testi (soldi, casa privata, minori, salute, telefono a gruppi, caratteri invisibili, incontri, emergenza con 112), interessi corretti e "Scegli almeno un interesse", pubblicazione. Sara: partecipa, rinuncia, ripartecipa, segnala un'attività con "non mostrarmi più". Paolo: partecipa e invia "Posso portare del materiale". Giovanni: 2 partecipanti, "Cambia orario" (5 → 12 dicembre), Sara riconferma, poi annullamento: Sara vede "Annullata da chi organizza". Informazioni sulla salute: guida, farmaco, emergenza, sintomo. Registro senza testi. Vecchi indirizzi reindirizzati. Nessuna richiesta di rete esterna |
 
-**Lettura vocale: limiti dei browser.**
-- Usa le Web Speech API (`speechSynthesis`) con lingua `it-IT`. Preferisce una voce italiana locale (`localService`).
-- Se il browser non supporta la sintesi, il pulsante non compare: il resto della pagina resta uguale.
-- Disponibilità e qualità delle voci dipendono da sistema operativo e browser. Alcune voci, su alcuni browser, possono essere elaborate da servizi remoti: va verificato prima di un pilota (vedi `IDENTITY_AND_PRIVACY.md`).
-- Non registra e non trasmette la voce di nessuno: non c'è input vocale.
-- Con uno screen reader attivo le due voci possono sovrapporsi. Chi usa lo screen reader non ha bisogno di "Ascolta".
-- Safari, Firefox e dispositivi mobili: NOT RUN.
+**Correzioni fatte durante la verifica (14:10–14:14).**
+- `src/components/suggestion.tsx` (`JoinConfirm`), su richiesta del team lead: prima, dopo Enter su "Partecipo", il focus andava perso (BODY o MAIN) e "Sì, partecipo" non era raggiungibile in modo affidabile. Ora il riquadro di conferma riceve il focus (`tabIndex=-1`, `role="group"`, `aria-labelledby` sulla domanda). Vale anche per "Oggi per te".
+- `docs/a11y-evidence/a11y_check.py`: dopo un cambio pagina lo script aspetta l'h1 della nuova pagina prima di premere Tab. Senza questa attesa i Tab finivano sul contenuto della pagina precedente.
 
-**Ancora NOT RUN** per il nuovo percorso: VoiceOver, smartphone reale, test con persone anziane, Safari e Firefox, zoom reale del browser.
+**Palette v2 — contrasto calcolato con la formula WCAG della luminanza relativa.** Soglie: testo 4,5:1; bordi, focus e controlli 3:1.
+
+| Primo piano | Fondo | Rapporto | Uso |
+|---|---|---|---|
+| testo #172B2B | sfondo crema #FAF6EF | 13,76:1 | corpo pagina |
+| muted #49635E | sfondo #FAF6EF / superficie #FFFFFF | 6,04 / 6,50:1 | testi secondari |
+| petrolio #103B42 | sfondo / superficie | 11,29 / 12,16:1 | titoli |
+| primario #176B58 | sfondo / superficie / success-bg | 5,94 / 6,40 / 5,57:1 | link, pulsante secondario |
+| bianco | primario / primario-scuro / petrolio | 6,40 / 8,85 / 12,16:1 | pulsante primario, barra demo |
+| civico #1D5C9E | superficie / sfondo / civico-bg #E8F0F9 | 6,83 / 6,34 / 5,94:1 | servizi istituzionali |
+| ambra #7A4B00 | ambra-bg #FFEBC2 / superficie / sfondo | 6,32 / 7,41 / 6,88:1 | "Oggi per te" |
+| testo / muted | ambra-bg | 12,64 / 5,55:1 | "Oggi per te" |
+| terracotta #8F3E1E | superficie / sfondo | 7,30 / 6,78:1 | accento caldo |
+| danger #A12832 | superficie / danger-bg | 7,33 / 6,38:1 | pulsante danger |
+| focus #0B5CA6 | sfondo / superficie / ambra-bg / civico-bg | 6,30 / 6,78 / 5,79 / 5,90:1 | anello di focus |
+| bordo-forte #6B817B | superficie / sfondo | 4,16 / 3,86:1 | bordo di chip e controlli |
+
+Su fondi scuri (petrolio, primario, civico, terracotta, ambra) il blu del focus scende a 1,0–1,8:1: dentro questi fondi l'anello diventa bianco (12,16:1 su petrolio). #168577 resta escluso dal testo normale sul crema (4,19:1). Gradienti, immagini di sfondo e stati hover non sono misurati sul DOM.
+
+**Problemi aperti (file di altri agenti, non corretti da ui-ux-designer).**
+- `src/pages/ProjectPage.tsx`: la tabella "Criteri di valutazione e dove si vedono" (`table.w-full`, 480 px) provoca scorrimento orizzontale a 320 px, e a 320 e 390 px con testo grande. Proposta: un contenitore `overflow-x-auto` con `tabIndex=0` ed etichetta, oppure righe impilate sotto `sm`.
+- `src/components/ticket.tsx`: con testo grande a 320 px l'etichetta di stato esce di 11 px. Proposta minima: `flex flex-wrap` sulla riga data e testo, `min-w-[6.5rem]` al posto di `min-w-0` sul testo, `max-w-full` sull'etichetta. La modifica è stata bloccata dai permessi: serve chi possiede il file.
+- Lo stesso schema "il pulsante sparisce e il focus va perso" va controllato negli altri pannelli che sostituiscono un pulsante (segnalazione, annullamento, cambio orario). Non verificato.
+
+**Lettura vocale "Ascolta" (verifica delle 13:00, non ripetuta alle 14:14).** PASS funzionale nel browser integrato: il pulsante diventa "Ferma la lettura" con `aria-pressed="true"`. Usa `speechSynthesis` con `it-IT` e preferisce voci locali. Se il browser non supporta la sintesi, il pulsante non compare. Alcune voci possono essere elaborate da servizi remoti: va verificato prima di un pilota (vedi `IDENTITY_AND_PRIVACY.md`). Nessun input vocale. Con uno screen reader attivo le due voci possono sovrapporsi. Safari, Firefox e dispositivi mobili: NOT RUN.
+
+**Ancora NOT RUN**: VoiceOver e altri lettori di schermo, smartphone reale, test con persone anziane, Safari e Firefox, zoom reale del browser, build di produzione (`npm run build`), spaziatura del testo (1.4.12).
+Le evidenze delle 13:13 (vista unica, 11 pagine, axe solo a 390 e 1440) sono superate da questa esecuzione.
 
 # Versione precedente (incontro tra due persone), 11:30–11:55
 

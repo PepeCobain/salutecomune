@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-02T12:44:00.636Z",
+  "generatedAt": "2026-12-02T13:24:41.839Z",
   "tests": {
     "status": "PASS",
-    "passed": 191,
-    "total": 191,
-    "files": 5,
-    "ranAt": "2026-12-02T12:20:07.218Z"
+    "passed": 220,
+    "total": 220,
+    "files": 6,
+    "ranAt": "2026-12-02T13:24:41.452Z"
   },
   "benchmark": {
     "status": "PASS",
     "passed": 100,
     "cases": 100,
     "label": "latest",
-    "ranAt": "2026-12-02T12:41:35.350Z"
+    "ranAt": "2026-12-02T13:24:41.724Z"
   },
   "accessibility": {
     "status": "PASS",
-    "axeAnalyses": 28,
+    "axeAnalyses": 66,
     "axeViolations": 0,
     "widths": [
       320,
@@ -25,14 +25,16 @@
       1440
     ],
     "axeWidths": [
+      320,
       390,
+      768,
       1440
     ],
-    "overflowAt320": false,
+    "overflowAt320": true,
     "zoom200Overflow": false,
-    "keyboardSteps": 15,
+    "keyboardSteps": 16,
     "consoleErrors": 0,
-    "ranAt": "2026-12-02T12:14:21.966Z"
+    "ranAt": "2026-12-02T13:15:23.046Z"
   },
   "notRun": [
     "VoiceOver o altri lettori di schermo",

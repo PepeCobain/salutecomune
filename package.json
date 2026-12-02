@@ -17,6 +17,9 @@
     "evidence": "vitest run --reporter=json --outputFile=docs/evidence/vitest-results.json; node scripts/update-evidence.mjs"
   },
   "dependencies": {
+    "@clerk/localizations": "4.28.0",
+    "@clerk/react": "6.19.7",
+    "@supabase/supabase-js": "2.120.0",
     "dexie": "^4.4.7",
     "lucide-react": "^1.86.0",
     "react": "^19.3.1",

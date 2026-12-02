@@ -16,8 +16,8 @@ Data: 2 dicembre 2026. Documento collegato: [SERVICE_BLUEPRINT.md](SERVICE_BLUEP
 | Aspetto | Situazione nella demo |
 |---|---|
 | Persone | Personaggi sintetici e immaginari, tutti adulti |
-| Archiviazione | Locale nel browser (IndexedDB); nessun database in cloud, nessuna sincronizzazione tra dispositivi |
-| Autenticazione | Nessuna: non ci sono account reali, né SPID, né CIE |
+| Archiviazione | Locale nel browser (IndexedDB). Solo dopo l'accesso facoltativo, una copia per account in Supabase con Row Level Security (`supabase/migrations/001_demo_states.sql`) |
+| Autenticazione | Facoltativa con Clerk (email), solo per salvare la demo nel cloud. Email e nome restano a Clerk: nel database va solo l'ID pseudonimo dell'account. Né SPID né CIE |
 | Interpretazione degli interessi | A regole, con un dizionario di sinonimi. AI cloud facoltativa: se attiva, riceve solo titolo e descrizione della proposta e suggerisce interessi da confermare (`docs/AI_DATA_FLOW.md`) |
 | Lettura ad alta voce | Sintesi vocale del browser, solo su richiesta; nessuna registrazione della voce |
 | Posizione | Solo zone sintetiche; nessuna geolocalizzazione reale |

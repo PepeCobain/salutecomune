@@ -72,3 +72,17 @@ Segnalazione (media): limite di frequenza aggirabile e possibile abuso dei costi
 - quando gli IP tracciati sono troppi, si tolgono i meno recenti invece di azzerare tutto.
 
 Test: 2 casi nuovi in `tests/semantic.test.ts`. Restano limiti dichiarati: le intestazioni si possono falsificare e i limiti sono per istanza. Il tetto di spesa vero va impostato dal team nell'account del fornitore AI (budget mensile basso e chiave dedicata al progetto). Un limite globale con archivio esterno (per esempio Vercel KV) richiederebbe una nuova dipendenza: rimandato.
+
+## Aggiornamento 14:25 — accesso con Clerk e copia della demo in Supabase
+
+| Controllo | Esito | Evidenza |
+|---|---|---|
+| Accesso ai dati in Supabase | solo la propria riga | RLS abilitata e forzata su `demo_states`; 4 policy (select, insert, update, delete) con `auth.jwt() ->> 'sub' = user_id`; `revoke all ... from anon`. Test: `tests/transparency.test.ts` |
+| Chiavi nel browser | solo publishable key | `VITE_CLERK_PUBLISHABLE_KEY`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`; nessuna service role key. Un test fallisce se compare un'altra variabile `VITE_*` con KEY, TOKEN o SECRET |
+| Dati dal cloud | validati | `SnapshotSchema` (Zod) prima di sostituire i dati locali; limiti di lunghezza; vincolo di dimensione nella tabella |
+| Dati personali dell'account | non nel database | Email e nome restano a Clerk; `cloud.ts` non legge campi del profilo Clerk (verificato da un test) |
+| Telemetria di Clerk | disattivata | `telemetry={false}` su `ClerkProvider` |
+| CSP | aggiornata | `script-src` e `connect-src` aggiungono solo `*.clerk.accounts.dev`, `challenges.cloudflare.com` (verifica anti-bot di Clerk) e `*.supabase.co`; `img-src` aggiunge `img.clerk.com` |
+| Zod e CSP | compatibili | `z.config({ jitless: true })` in `src/main.tsx`: niente `new Function`, niente segnalazioni CSP |
+
+Limiti: istanza Clerk di sviluppo; i testi nella copia cloud non passano un controllo lato server (restano visibili solo all'account che li ha scritti); nessuna bacheca condivisa tra account. **NOT RUN:** prova end-to-end con progetto Supabase e applicazione Clerk reali, che dipende dalla configurazione del team.

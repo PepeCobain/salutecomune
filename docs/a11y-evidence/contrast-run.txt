@@ -50,7 +50,7 @@ DOM: 21 coppie testo/fondo distinte, 7 coppie bordo/fondo
   testo #176B58 su #FAF6EF: 5.94:1 x22 es. p "Prevenzione · Comunità · Inclusione"
   testo #49635E su #FAF6EF: 6.04:1 x28 es. p "Senza registrazione. Tutti i profili del"
   testo #7A4B00 su #FFEBC2: 6.32:1 x1 es. h2#oggi "Oggi per te"
-  testo #1D5C9E su #FAF6EF: 6.34:1 x3 es. a "Case della Comunità (CdC)(si apre in una"
+  testo #1D5C9E su #FAF6EF: 6.34:1 x4 es. a "github.com/PepeCobain/salutecomune (si a"
   testo #FFFFFF su #176B58: 6.4:1 x26 es. a "Entra nella demo"
   testo #176B58 su #FFFFFF: 6.4:1 x67 es. a "Come funziona"
   testo #49635E su #FFFFFF: 6.5:1 x85 es. p "Prototipo indipendente realizzato per il"

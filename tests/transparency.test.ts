@@ -35,8 +35,35 @@ describe('Trasparenza: dichiarazioni coerenti con il codice', () => {
     const client = readFileSync(CLIENT, 'utf8');
     expect(client).toContain('/api/semantic');
     expect(client).not.toMatch(/https?:\/\//);
-    expect(STORAGE.externalServices).toHaveLength(1);
+    expect(STORAGE.externalServices).toHaveLength(3);
     expect(STORAGE.externalServices[0]).toMatch(/AI/);
+    expect(STORAGE.externalServices[1]).toMatch(/Clerk/);
+    expect(STORAGE.externalServices[2]).toMatch(/Supabase/);
+  });
+
+  it('Clerk e Supabase solo nei punti dichiarati, mai nel motore; nel database nessuna email o nome', () => {
+    const importers = (pkg: RegExp) => SOURCES.filter((f) => pkg.test(f.text)).map((f) => f.path).sort();
+    expect(importers(/from '@supabase\/supabase-js'/)).toEqual([join('src', 'services', 'cloud.ts')]);
+    expect(importers(/from '@clerk\//)).toEqual([join('src', 'components', 'CloudAccount.tsx'), join('src', 'main.tsx')].sort());
+    const engine = SOURCES.filter((f) => /src[\\/]agents[\\/]/.test(f.path));
+    expect(engine.filter((f) => /services\/cloud|@clerk|@supabase/.test(f.text)).map((f) => f.path)).toEqual([]);
+    const cloud = readFileSync(join('src', 'services', 'cloud.ts'), 'utf8');
+    expect(cloud).not.toMatch(/emailAddress|primaryEmail|fullName|firstName|lastName/);
+    // Lo stato salvato è validato con gli schemi della demo: nessun campo di Clerk può entrarci.
+    expect(cloud).toMatch(/SnapshotSchema\.safeParse/);
+  });
+
+  it('tabella Supabase protetta da Row Level Security: ogni account solo la propria riga', () => {
+    const sql = readFileSync(join('supabase', 'migrations', '001_demo_states.sql'), 'utf8');
+    expect(sql).toMatch(/enable row level security/);
+    expect(sql).toMatch(/force row level security/);
+    expect(sql).toMatch(/revoke all on public\.demo_states from anon/);
+    for (const cmd of ['select', 'insert', 'update', 'delete']) {
+      expect(sql).toMatch(new RegExp(`for ${cmd} to authenticated`));
+    }
+    expect(sql.match(/auth\.jwt\(\) ->> 'sub'\) = user_id/g)?.length).toBe(5);
+    const code = sql.replace(/--.*$/gm, '');
+    expect(code).not.toMatch(/email|name\s+text/i);
   });
 
   it('il motore delle attività non usa l’AI: nessun import del client AI e registro a regole', () => {
@@ -51,8 +78,11 @@ describe('Trasparenza: dichiarazioni coerenti con il codice', () => {
     const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { dependencies: Record<string, string> };
     const ai = /anthropic|openai|generative-ai|genai|mistral|cohere|ollama|langchain|transformers|onnx/i;
     expect(Object.keys(pkg.dependencies).filter((d) => ai.test(d))).toEqual([]);
-    const secrets = /OPENAI_API_KEY|SERVICE_ROLE|SECRET_KEY|VITE_[A-Z_]*(KEY|TOKEN|SECRET)/;
+    // Le uniche chiavi nel browser sono le publishable key di Clerk e Supabase, pubbliche per design.
+    const secrets = /OPENAI_API_KEY|SERVICE_ROLE|SECRET_KEY|sk_live|sk_test|VITE_(?![A-Z_]*PUBLISHABLE_KEY\b)[A-Z_]*(KEY|TOKEN|SECRET)/;
     expect(SOURCES.filter((f) => secrets.test(f.text)).map((f) => f.path)).toEqual([]);
+    const viteVars = new Set(SOURCES.flatMap((f) => f.text.match(/VITE_[A-Z_]+/g) ?? []));
+    expect([...viteVars].sort()).toEqual(['VITE_CLERK_PUBLISHABLE_KEY', 'VITE_SUPABASE_PUBLISHABLE_KEY', 'VITE_SUPABASE_URL']);
     expect(API.filter((f) => /import\.meta\.env|process\.env\.VITE_/.test(f.text)).map((f) => f.path)).toEqual([]);
   });
 

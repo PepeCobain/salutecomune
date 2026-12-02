@@ -23,7 +23,7 @@ export const TICKET_STATE: Record<WeekEntry['role'], { label: string; icon: Luci
 export function TicketState({ role }: { role: WeekEntry['role'] }) {
   const { label, icon: Icon, className } = TICKET_STATE[role];
   return (
-    <p className={`inline-flex items-center gap-2 rounded-full border-2 px-3 py-1 text-sm font-bold ${className}`}>
+    <p className={`inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border-2 px-3 py-1 text-sm font-bold ${className}`}>
       <Icon aria-hidden size={18} className="shrink-0" />
       <span>
         <span className="sr-only">Stato: </span>

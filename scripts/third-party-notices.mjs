@@ -41,9 +41,15 @@ for (const [key, meta] of Object.entries(lock.packages)) {
   if (meta.license && meta.license !== license) {
     problems.push(`${name}: licenza diversa tra lockfile (${meta.license}) e package.json (${license}).`);
   }
-  if (licenseFiles.length === 0) problems.push(`${name}: nessun file di licenza trovato.`);
-
   const licenseTexts = licenseFiles.map((f) => ({ file: f, text: readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n').trimEnd() }));
+  // Alcuni pacchetti tengono il testo della licenza solo nel README (sezione "License").
+  if (licenseFiles.length === 0) {
+    const readme = files.find((f) => /^readme(\.(md|markdown|txt))?$/i.test(f));
+    const text = readme ? readFileSync(join(dir, readme), 'utf8').replace(/\r\n/g, '\n') : '';
+    const section = text.match(/^#{1,3}\s*licen[cs]e\s*\n([\s\S]*?)(?=^#{1,3}\s|(?![\s\S]))/im)?.[1]?.trim();
+    if (readme && section) licenseTexts.push({ file: `${readme} (sezione License)`, text: section });
+    else problems.push(`${name}: nessun file di licenza trovato.`);
+  }
   const noticeTexts = noticeFiles.map((f) => ({ file: f, text: readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n').trimEnd() }));
   const copyright = [...new Set(
     [...noticeTexts, ...licenseTexts]

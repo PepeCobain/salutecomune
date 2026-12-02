@@ -17,7 +17,8 @@ SaluteComune non ottimizza il tempo passato nell'app: cerca occasioni di parteci
 4. Come funziona → riquadro "AI cloud per riconoscere gli interessi": leggete lo **stato in questa versione**.
    - Se dice "attiva", al passo 3 compaiono i suggerimenti dell'AI.
    - Se dice "non attiva", restano le regole e lo si dice.
-5. Tenete pronte le schermate di backup in `docs/demo-video/`.
+5. Facoltativo, per mostrare il cloud: in alto "Accedi per salvare (facoltativo)" con l'account del team. Deve comparire "Salvato nel cloud alle …". Se non compare, non accedete: la demo funziona uguale nel browser.
+6. Tenete pronte le schermate di backup in `docs/demo-video/`.
 
 ## Percorso (3:00)
 
@@ -28,7 +29,7 @@ SaluteComune non ottimizza il tempo passato nell'app: cerca occasioni di parteci
 | 0:45–1:15 | Proponi → "Compila con l'esempio" → "Prepara la proposta" → "Pubblica la proposta" (4 clic) | "Giovanni scrive con parole sue; il testo qui è precompilato per la demo. Le regole riconoscono Riparazione, Ciclismo e Manualità e mostrano da quale parola nasce ognuno. L'AI cloud, se attiva, suggerisce altri interessi: li aggiunge lui, se vuole. Il motore sceglie la ciclofficina senza barriere e il sabato alle 9: 4 persone compatibili, 3 libere. Numeri, non nomi." | Innovazione, partecipazione dal basso |
 | 1:15–1:45 | "Esci" → "Scopri SaluteComune" → Sara, 22 anni → Inizio: "Oggi per te" → "Partecipo" → "Sì, partecipo" (5–6 clic) | "Sara trova una sola proposta, non un feed infinito: il laboratorio di Giovanni. 'Perché questa proposta?': le interessa il ciclismo, può imparare a riparare biciclette, è nel suo quartiere. L'età non conta. Può dire 'Non ora' senza penalità. Partecipa solo confermando." | Innovazione algoritmica |
 | 1:45–2:05 | "La mia settimana" (1 clic) | "Il tagliando con data, luogo e stato: Partecipi. Niente chat private, solo messaggi già pronti. L'obiettivo è trovarsi sabato in ciclofficina, non restare nell'app." | Partecipazione reale |
-| 2:05–2:30 | "Come funziona" → "I tuoi dati, le tue scelte" (1 clic, scorrere) | "Cosa usiamo: interessi, competenze, quartiere. Cosa no: salute, età per ordinare, GPS, foto. Profilo e attività restano nel browser, non in un database cloud. All'AI va solo il testo della proposta, mai il profilo. Il registro distingue 'regole' da 'ai-cloud'." | Trasparenza, sicurezza |
+| 2:05–2:30 | "Come funziona" → "I tuoi dati, le tue scelte" (1 clic, scorrere) | "Cosa usiamo: interessi, competenze, quartiere. Cosa no: salute, età per ordinare, GPS, foto. Senza accesso tutto resta nel browser. Con l'accesso facoltativo, Clerk tiene l'email; in Supabase va solo una copia della demo legata a un codice anonimo, e ogni account vede solo la sua (Row Level Security). All'AI va solo il testo della proposta, mai il profilo. Il registro distingue 'regole' da 'ai-cloud'." | Trasparenza, sicurezza |
 | 2:30–3:00 | "Luoghi di fiducia" (1 clic), poi chiusura | "Spazi di comunità per le attività. Casa della Comunità, medico e farmacia per orientarsi: non siamo collegati, rimandiamo alle fonti ufficiali e al 112. Per chi non usa lo smartphone abbiamo progettato locandine con QR, un calendario cartaceo e l'iscrizione assistita; in un pilota, SPID o CIE in un'area separata. Oggi niente di questo è attivo. Meno tempo online, più tempo insieme." | Impatto, visione |
 
 **Se manca tempo:** togliete "La mia settimana" (lo dice già il messaggio di conferma), poi "Luoghi di fiducia" (si dice a voce).
@@ -40,7 +41,7 @@ SaluteComune non ottimizza il tempo passato nell'app: cerca occasioni di parteci
 - Non mostrare una "Modalità Semplice": non esiste più, l'abbiamo sostituita con una sola interfaccia accessibile.
 - Non dire che riduce l'isolamento o migliora la salute: non abbiamo misure di impatto.
 - Non presentare partner, SSN, ASL, Comuni, SPID/CIE o l'accesso assistito come attivi o concordati.
-- Non dire che i dati sono condivisi tra utenti: è una demo individuale, ogni browser ha i suoi dati.
+- Non dire che i dati sono condivisi tra utenti: ogni account (o browser) ha la sua copia della demo.
 - Non dichiarare conformità WCAG, residenza europea dei dati o assenza di conservazione da parte del fornitore AI.
 
 ## Se qualcosa va storto
@@ -66,7 +67,7 @@ Come funziona:
 4. Le altre persone trovano in "Oggi per te" una sola proposta motivata, e partecipano solo confermando.
 
 Fiducia e dati:
-- Nessun dato sanitario. Profili e attività restano nel browser: non c'è un database cloud.
+- Nessun dato sanitario. Senza accesso, profili e attività restano nel browser. Con l'accesso facoltativo (Clerk), una copia della demo va in Supabase legata a un codice anonimo dell'account, protetta da Row Level Security; email e nome restano a Clerk.
 - All'AI va solo il testo della proposta, dopo i controlli del Guardian (soldi, luoghi privati, dati personali, minori, temi di salute).
 - Una sola interfaccia per tutte le età: tastiera, lettura vocale con voci del dispositivo, testo più grande.
 - Complementare al SSN: non fa diagnosi e rimanda a medico, farmacista e 112.
