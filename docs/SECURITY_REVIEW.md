@@ -115,7 +115,7 @@ Scelta consapevole: la demo usata senza accesso viene salvata al primo accesso, 
 | Collegamento Clerk → Supabase | attivo | Integrazione Supabase attivata in Clerk (ruolo `authenticated` nei token); in Supabase, Third-Party Auth Clerk con dominio `workable-bluejay-6206.clerk.accounts.dev`: ENABLED |
 | Impostazioni del progetto | prudenti | Accesso automatico dell'API alle tabelle nuove disattivato; RLS automatica sulle tabelle nuove attivata |
 
-**NOT RUN:** salvataggio con un account reale.
+**NOT RUN:** salvataggio con un account reale; VoiceOver e dispositivi reali.
 
 ## Aggiornamento 15:05 — OpenRouter come secondo fornitore AI
 
@@ -139,3 +139,5 @@ Scelta consapevole: la demo usata senza accesso viene salvata al primo accesso, 
 | CSP con Clerk | corretta dopo il primo deploy | Il primo deploy bloccava lo script antifrode di Clerk (`cdn.protect.clerk.com`); Clerk risultava comunque `ready`. Aggiunto `*.protect.clerk.com` |
 | Segreti nel bundle | nessuno | Bundle scaricato dal sito: nessun `sk-or-v1`, `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, `sk_test_`, `service_role`; presenti solo le chiavi pubbliche di Clerk e Supabase. `sb_secret_` compare solo come testo dentro supabase-js |
 | AI senza chiave | spenta | `GET /api/semantic` → `{"available":false}`: nessuna simulazione |
+| AI con chiave (15:15) | attiva | `OPENROUTER_API_KEY` come Secret solo Production, poi Redeploy. `GET` → `available: true, provider: openrouter, model: openai/gpt-4o-mini`. Chiamata reale dalla pagina (testo sintetico sulla bici): HTTP 200 in 2,1 s, interessi `ciclismo` e `riparazione` con citazione dal testo. In Proponi l'interfaccia mostra "AI cloud · modello openai/gpt-4o-mini · da confermare" |
+| CSP dopo la correzione | nessuna violazione | Nuovo caricamento di `/accesso` e `/portale`: nessun errore CSP; pulsante "Accedi per salvare (facoltativo)" presente |
