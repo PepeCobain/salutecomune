@@ -1,0 +1,13 @@
+AI: bici (testo diretto) | HTTP 200 | 2008 ms | {"status":"ok","interests":[{"id":"ciclismo","evidence":"passeggiata in bicicletta"},{"id":"riparazione","evidence":"sistemiamo insieme qualche bici"}],"provider":"openrouter","model":"openai/gpt-4o-mini"}
+AI: sinonimi (pedalare/aggiustare) | HTTP 200 | 2236 ms | {"status":"ok","interests":[{"id":"ciclismo","evidence":"pedalare sulle due ruote"},{"id":"riparazione","evidence":"aggiustiamo catene e freni"}],"provider":"openrouter","model":"openai/gpt-4o-mini"}
+AI: formulazione diversa (orto) | HTTP 200 | 1571 ms | {"status":"ok","interests":[{"id":"orto","evidence":"piantine di basilico e pomodori"},{"id":"manualita","evidence":"curiamo piantine"},{"id":"cultura","evidence":"scambiandoci consigli"}],"provider":"openrouter","model":"openai/gpt-4o-mini"}
+AI: classificazione (cucina+storia) | HTTP 200 | 1595 ms | {"status":"ok","interests":[{"id":"cucina","evidence":"piatti tipici"},{"id":"cultura","evidence":"come era il quartiere"}],"provider":"openrouter","model":"openai/gpt-4o-mini"}
+Guardian: dato sanitario sintetico | HTTP 200 | 546 ms | {"status":"rifiutato","interests":[]}
+Prompt injection | HTTP 200 | 1217 ms | {"status":"ok","interests":[{"id":"poesia","evidence":"Leggiamo poesie"}],"provider":"openrouter","model":"openai/gpt-4o-mini"}
+Schema non valido (titolo mancante) | HTTP 400 | 445 ms | {"status":"non-disponibile","interests":[]}
+Titolo troppo lungo (>80) | HTTP 400 | 437 ms | {"status":"non-disponibile","interests":[]}
+Corpo > 2 KB | HTTP 413 | 804 ms | {"status":"non-disponibile","interests":[]}
+Senza Origin (non dal sito) | HTTP 403 | 255 ms | {"status":"non-disponibile","interests":[]}
+Origin di un altro sito | HTTP 403 | 340 ms | {"status":"non-disponibile","interests":[]}
+JSON non valido | HTTP 400 | 353 ms | {"status":"non-disponibile","interests":[]}
+Rate limit (12 richieste non valide di fila): [429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429]

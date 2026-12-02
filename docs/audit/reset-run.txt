@@ -1,0 +1,3 @@
+URL dopo reset: https://salutecomune.vercel.app/
+proposta 'Ripariamo le biciclette insieme' in agenda A prima del reset: True; dopo il reset: False
+agenda B prima/dopo il reset di A identica: True (260/260 caratteri)

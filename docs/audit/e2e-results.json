@@ -1,0 +1,344 @@
+{
+ "risultati": [
+  {
+   "test": "Homepage",
+   "esito": "PASS",
+   "dettaglio": "h1 visibile, load + h1 in 675 ms"
+  },
+  {
+   "test": "Scopri SaluteComune",
+   "esito": "PASS",
+   "dettaglio": "porta a /accesso, nessun login obbligatorio"
+  },
+  {
+   "test": "Selezione profilo Giovanni + Oggi per te",
+   "esito": "PASS",
+   "dettaglio": "profilo sintetico, /portale"
+  },
+  {
+   "test": "Spiegazione della raccomandazione",
+   "esito": "PASS",
+   "dettaglio": "motivazioni visibili (interessi, competenze, quartiere)"
+  },
+  {
+   "test": "Proposta laboratorio biciclette con AI reale",
+   "esito": "PASS",
+   "dettaglio": "titolo 'Ripariamo le biciclette insieme'; riquadro AI in 2349 ms: Suggeriti dall’AI  AI cloud · modello openai/gpt-4o-mini · da confermare  L’AI non suggerisce altri interessi oltre a quelli riconosciuti con le regole."
+  },
+  {
+   "test": "Adesione volontaria (Partecipo)",
+   "esito": "PASS",
+   "dettaglio": "adesione registrata: "
+  },
+  {
+   "test": "La mia settimana",
+   "esito": "FAIL",
+   "dettaglio": "proposta non in agenda"
+  },
+  {
+   "test": "Persistenza dopo aggiornamento",
+   "esito": "PASS",
+   "dettaglio": "dopo ricarica la proposta resta (IndexedDB)"
+  },
+  {
+   "test": "Riprogrammazione",
+   "esito": "PASS",
+   "dettaglio": "cambio orario confermato: Nuovo orario per “Ripariamo le biciclette insieme”. Le persone che partecipavano devono riconfermare. / "
+  },
+  {
+   "test": "Annullamento",
+   "esito": "PASS",
+   "dettaglio": "annullamento confermato: “Ripariamo le biciclette insieme” è stata annullata."
+  },
+  {
+   "test": "Luoghi di fiducia",
+   "esito": "PASS",
+   "dettaglio": "/portale/luoghi; link esterni: www.agenas.gov.it, www.fascicolosanitario.gov.it, digital-strategy.ec.europa.eu"
+  },
+  {
+   "test": "Servizi istituzionali",
+   "esito": "PASS",
+   "dettaglio": "/portale/servizi; link esterni: digital-strategy.ec.europa.eu, www.fascicolosanitario.gov.it, www.epicentro.iss.it"
+  },
+  {
+   "test": "Trasparenza dei dati",
+   "esito": "PASS",
+   "dettaglio": "/portale/come-funziona; link esterni: "
+  },
+  {
+   "test": "Pagina progetto / dati",
+   "esito": "PASS",
+   "dettaglio": "/progetto; link esterni: www.istat.it, github.com"
+  },
+  {
+   "test": "Lettura vocale",
+   "esito": "PASS",
+   "dettaglio": "4 pulsanti Ascolta; speechSynthesis=True; dopo il clic 'Ferma la lettura' presente=True (audio reale non verificabile in headless)"
+  },
+  {
+   "test": "Isolamento tra utenti (due browser)",
+   "esito": "PASS",
+   "dettaglio": "il browser B non vede i dati del browser A"
+  },
+  {
+   "test": "Reset della demo (senza effetti su altri utenti)",
+   "esito": "FAIL",
+   "dettaglio": "Locator.click: Timeout 15000ms exceeded."
+  },
+  {
+   "test": "axe-core WCAG 2.2 AA (12 schermate)",
+   "esito": "PASS",
+   "dettaglio": "0 violazioni automatiche"
+  },
+  {
+   "test": "Nessun overflow orizzontale (320/375/390/768/1440 e 640 = zoom 200% su 1280)",
+   "esito": "PASS",
+   "dettaglio": "36 combinazioni senza overflow"
+  },
+  {
+   "test": "Bersagli interattivi ≥ 24×24 px (WCAG 2.5.8)",
+   "esito": "PASS",
+   "dettaglio": "nessun bersaglio sotto 24 px"
+  },
+  {
+   "test": "Tastiera e focus visibile (Home)",
+   "esito": "FAIL",
+   "dettaglio": "[{\"t\": \"SaluteComune\\n\\nCaricamento\", \"o\": false, \"sh\": false}, {\"t\": \"SaluteComune\\n\\nCaricamento\", \"o\": false, \"sh\": false}, {\"t\": \"SaluteComune\\n\\nCaricamento\", \"o\": false, \"sh\": false}, {\"t\": \"Sal"
+  },
+  {
+   "test": "Nessun errore JavaScript in console",
+   "esito": "PASS",
+   "dettaglio": "0 errori in tutto il percorso"
+  },
+  {
+   "test": "Nessuna risorsa del sito mancante (HTTP ≥ 400)",
+   "esito": "PASS",
+   "dettaglio": "0 risposte di errore dal sito"
+  }
+ ],
+ "responsive": [
+  [
+   320,
+   "/",
+   0,
+   []
+  ],
+  [
+   320,
+   "/accesso",
+   0,
+   []
+  ],
+  [
+   320,
+   "/portale",
+   0,
+   []
+  ],
+  [
+   320,
+   "/portale/proponi",
+   0,
+   []
+  ],
+  [
+   320,
+   "/portale/settimana",
+   0,
+   []
+  ],
+  [
+   320,
+   "/portale/servizi",
+   0,
+   []
+  ],
+  [
+   375,
+   "/",
+   0,
+   []
+  ],
+  [
+   375,
+   "/accesso",
+   0,
+   []
+  ],
+  [
+   375,
+   "/portale",
+   0,
+   []
+  ],
+  [
+   375,
+   "/portale/proponi",
+   0,
+   []
+  ],
+  [
+   375,
+   "/portale/settimana",
+   0,
+   []
+  ],
+  [
+   375,
+   "/portale/servizi",
+   0,
+   []
+  ],
+  [
+   390,
+   "/",
+   0,
+   []
+  ],
+  [
+   390,
+   "/accesso",
+   0,
+   []
+  ],
+  [
+   390,
+   "/portale",
+   0,
+   []
+  ],
+  [
+   390,
+   "/portale/proponi",
+   0,
+   []
+  ],
+  [
+   390,
+   "/portale/settimana",
+   0,
+   []
+  ],
+  [
+   390,
+   "/portale/servizi",
+   0,
+   []
+  ],
+  [
+   768,
+   "/",
+   0,
+   []
+  ],
+  [
+   768,
+   "/accesso",
+   0,
+   []
+  ],
+  [
+   768,
+   "/portale",
+   0,
+   []
+  ],
+  [
+   768,
+   "/portale/proponi",
+   0,
+   []
+  ],
+  [
+   768,
+   "/portale/settimana",
+   0,
+   []
+  ],
+  [
+   768,
+   "/portale/servizi",
+   0,
+   []
+  ],
+  [
+   1440,
+   "/",
+   0,
+   []
+  ],
+  [
+   1440,
+   "/accesso",
+   0,
+   []
+  ],
+  [
+   1440,
+   "/portale",
+   0,
+   []
+  ],
+  [
+   1440,
+   "/portale/proponi",
+   0,
+   []
+  ],
+  [
+   1440,
+   "/portale/settimana",
+   0,
+   []
+  ],
+  [
+   1440,
+   "/portale/servizi",
+   0,
+   []
+  ],
+  [
+   640,
+   "/",
+   0,
+   []
+  ],
+  [
+   640,
+   "/accesso",
+   0,
+   []
+  ],
+  [
+   640,
+   "/portale",
+   0,
+   []
+  ],
+  [
+   640,
+   "/portale/proponi",
+   0,
+   []
+  ],
+  [
+   640,
+   "/portale/settimana",
+   0,
+   []
+  ],
+  [
+   640,
+   "/portale/servizi",
+   0,
+   []
+  ]
+ ],
+ "richieste_fallite": [
+  "https://1-b6ca2idque7my6fpap5uc754v4-4dzyhcmfdersdmv3flelsb7pmm-p.client.protect.clerk.com/ins_3MtOyMs9IuyDOcQ4iiVAfDOX2",
+  "https://workable-bluejay-6206.clerk.accounts.dev/npm/@clerk/ui@1.46.0/dist/ui.browser.js",
+  "https://workable-bluejay-6206.clerk.accounts.dev/npm/@clerk/ui@1/dist/ui.browser.js",
+  "https://salutecomune.vercel.app/api/semantic",
+  "https://workable-bluejay-6206.clerk.accounts.dev/npm/@clerk/ui@1/dist/ui.browser.js"
+ ]
+}

@@ -1,0 +1,23 @@
+PASS Homepage — h1 visibile, load + h1 in 675 ms
+PASS Scopri SaluteComune — porta a /accesso, nessun login obbligatorio
+PASS Selezione profilo Giovanni + Oggi per te — profilo sintetico, /portale
+PASS Spiegazione della raccomandazione — motivazioni visibili (interessi, competenze, quartiere)
+PASS Proposta laboratorio biciclette con AI reale — titolo 'Ripariamo le biciclette insieme'; riquadro AI in 2349 ms: Suggeriti dall’AI  AI cloud · modello openai/gpt-4o-mini · da confermare  L’AI non suggerisce altri interessi oltre a quelli riconosciuti con le regole.
+PASS Adesione volontaria (Partecipo) — adesione registrata: 
+FAIL La mia settimana — proposta non in agenda
+PASS Persistenza dopo aggiornamento — dopo ricarica la proposta resta (IndexedDB)
+PASS Riprogrammazione — cambio orario confermato: Nuovo orario per “Ripariamo le biciclette insieme”. Le persone che partecipavano devono riconfermare. / 
+PASS Annullamento — annullamento confermato: “Ripariamo le biciclette insieme” è stata annullata.
+PASS Luoghi di fiducia — /portale/luoghi; link esterni: www.agenas.gov.it, www.fascicolosanitario.gov.it, digital-strategy.ec.europa.eu
+PASS Servizi istituzionali — /portale/servizi; link esterni: digital-strategy.ec.europa.eu, www.fascicolosanitario.gov.it, www.epicentro.iss.it
+PASS Trasparenza dei dati — /portale/come-funziona; link esterni: 
+PASS Pagina progetto / dati — /progetto; link esterni: www.istat.it, github.com
+PASS Lettura vocale — 4 pulsanti Ascolta; speechSynthesis=True; dopo il clic 'Ferma la lettura' presente=True (audio reale non verificabile in headless)
+PASS Isolamento tra utenti (due browser) — il browser B non vede i dati del browser A
+FAIL Reset della demo (senza effetti su altri utenti) — Locator.click: Timeout 15000ms exceeded.
+PASS axe-core WCAG 2.2 AA (12 schermate) — 0 violazioni automatiche
+PASS Nessun overflow orizzontale (320/375/390/768/1440 e 640 = zoom 200% su 1280) — 36 combinazioni senza overflow
+PASS Bersagli interattivi ≥ 24×24 px (WCAG 2.5.8) — nessun bersaglio sotto 24 px
+FAIL Tastiera e focus visibile (Home) — [{"t": "SaluteComune\n\nCaricamento", "o": false, "sh": false}, {"t": "SaluteComune\n\nCaricamento", "o": false, "sh": false}, {"t": "SaluteComune\n\nCaricamento", "o": false, "sh": false}, {"t": "Sal
+PASS Nessun errore JavaScript in console — 0 errori in tutto il percorso
+PASS Nessuna risorsa del sito mancante (HTTP ≥ 400) — 0 risposte di errore dal sito
