@@ -18,8 +18,9 @@ create table if not exists public.demo_states (
 alter table public.demo_states enable row level security;
 alter table public.demo_states force row level security;
 
--- Nessun accesso per chi non ha effettuato l'accesso.
-revoke all on public.demo_states from anon;
+-- Nessun accesso per chi non ha effettuato l'accesso. Agli account solo le 4 operazioni coperte dalle policy:
+-- si tolgono i privilegi predefiniti (TRUNCATE scavalcherebbe la RLS, REFERENCES e TRIGGER non servono).
+revoke all on public.demo_states from anon, authenticated;
 grant select, insert, update, delete on public.demo_states to authenticated;
 
 -- Ogni account vede, crea, modifica e cancella solo la propria riga.
@@ -47,3 +48,5 @@ create policy "demo_states_delete_own" on public.demo_states
 -- Verifica rapida (da eseguire dopo): deve restituire rowsecurity = true e 4 policy.
 -- select relrowsecurity from pg_class where relname = 'demo_states';
 -- select policyname, cmd from pg_policies where tablename = 'demo_states';
+-- select grantee, privilege_type from information_schema.role_table_grants where table_name = 'demo_states';
+--   (atteso: solo authenticated con SELECT, INSERT, UPDATE, DELETE)

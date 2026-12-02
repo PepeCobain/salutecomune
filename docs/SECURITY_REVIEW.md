@@ -102,3 +102,17 @@ Segnalazione della revisione automatica (gravità media): su un browser condivis
 Test: `tests/cloud.test.ts` (4 casi). Restano protetti dal database: anche con un errore nel browser, la RLS rifiuta qualsiasi scrittura con `user_id` diverso dal `sub` del token.
 
 Scelta consapevole: la demo usata senza accesso viene salvata al primo accesso, perché il pulsante dice "Accedi per salvare". Su un computer condiviso, chi non vuole salvare la demo trovata può usare prima Accessibilità → "Ricomincia da capo". **NOT RUN:** prova end-to-end con account Clerk reali.
+
+## Aggiornamento 15:00 — progetto Supabase reale e collegamento con Clerk
+
+| Controllo | Esito | Evidenza |
+|---|---|---|
+| Regione | UE | Progetto Supabase in Central EU (Frankfurt, `eu-central-1`), piano Free |
+| Migrazione | eseguita | `supabase/migrations/001_demo_states.sql` nel SQL Editor: "Success" |
+| RLS | attiva e forzata | `relrowsecurity` e `relforcerowsecurity` = true; 4 policy (SELECT, INSERT, UPDATE, DELETE) solo `authenticated` |
+| Privilegi | minimi | Supabase aveva dato ad `authenticated` anche TRUNCATE, REFERENCES e TRIGGER (TRUNCATE scavalca la RLS). Revocati: ora solo SELECT, INSERT, UPDATE, DELETE; `anon` nessuno. Corretto anche il file di migrazione |
+| Accesso anonimo dall'esterno | negato | `GET` e `POST` su `/rest/v1/demo_states` con la sola chiave pubblica: HTTP 401, `permission denied for table demo_states` |
+| Collegamento Clerk → Supabase | attivo | Integrazione Supabase attivata in Clerk (ruolo `authenticated` nei token); in Supabase, Third-Party Auth Clerk con dominio `workable-bluejay-6206.clerk.accounts.dev`: ENABLED |
+| Impostazioni del progetto | prudenti | Accesso automatico dell'API alle tabelle nuove disattivato; RLS automatica sulle tabelle nuove attivata |
+
+**NOT RUN:** salvataggio con un account reale e verifica su Vercel (in corso).

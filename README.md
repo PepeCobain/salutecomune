@@ -116,6 +116,7 @@ Browser ── IndexedDB (sempre): profili sintetici, attività, adesioni, regis
 Principi:
 - **Minimizzazione:** nessun dato sanitario, nessuna posizione GPS, nessuna foto. L'età serve solo a verificare la maggiore età e non ordina mai i suggerimenti.
 - **Separazione dell'identità:** il motore delle attività lavora solo con i profili dimostrativi. Email e nome dell'account restano a Clerk; in un pilota l'identità passerebbe da SPID/CIE con lo stesso schema.
+- **Dove:** database Supabase nella regione UE Central EU (Frankfurt, `eu-central-1`).
 - **Accesso ai dati:** Row Level Security su `demo_states` (`supabase/migrations/001_demo_states.sql`): ogni account legge, crea, modifica e cancella solo la propria riga; nessun accesso anonimo. Nel browser ci sono solo chiavi pubbliche per design (publishable key di Clerk e Supabase); nessuna service role key.
 - **Validazione:** ciò che torna dal cloud viene validato con gli schemi Zod della demo prima di essere usato.
 - **Un browser, un account alla volta:** la demo nel browser resta legata all'account che ha fatto l'accesso. Uscendo, riparte da capo; la demo di un altro account non viene mai letta né salvata nella tua copia (`tests/cloud.test.ts`).

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { BrandLogo, SiteFooter } from '../components/Brand';
 import { ContextNote, DemoBadge } from '../components/ui';
 import { IDENTITY } from '../data/transparency';
+import { authEnabled } from '../services/cloud';
 import { usePageTitle } from '../components/usePageTitle';
 import { interestLabel, skillLabel } from '../data/demo';
 import { useDemo } from '../stores/demo';
@@ -43,7 +44,9 @@ export function AccessPage() {
             <li>• Nessun dato personale o sanitario richiesto.</li>
           </ul>
           <p className="mt-8 rounded-xl bg-white/10 p-4">
-            L’accesso con account personale non è attivo in questa versione dimostrativa.
+            {authEnabled
+              ? 'Account facoltativo: serve solo a salvare la demo nel cloud. Profili e attività restano sintetici.'
+              : 'L’accesso con account personale non è attivo in questa versione dimostrativa.'}
           </p>
         </section>
 
