@@ -10,7 +10,7 @@ Il codice è distribuito con licenza PolyForm Noncommercial 1.0.0, che esclude l
 
 ## Team
 
-Team SaluteComune: membri da completare (nome e ruolo).
+Team **Kryntex Digital** (squadra registrata su hackathon.codemotion.com), progetto SaluteComune: Francesco Pepe, Francesco Bossio, Andrea Zepponi.
 
 ## Tecnologia
 
@@ -207,16 +207,18 @@ Passi (solo il team, con il proprio account):
 
 ## Licenze
 
+Come richiesto dal regolamento dell'hackathon (slide "Licenza": codice con PolyForm Noncommercial 1.0.0 o MIT; documentazione, testi, grafiche, video e altri materiali con CC BY-NC 4.0):
+
 | Cosa | Licenza | File |
 |---|---|---|
-| Codice sorgente | PolyForm Noncommercial 1.0.0 | `LICENSE` |
-| Documentazione in `docs/` e grafica originale in `public/brand/` | Creative Commons BY-NC 4.0 | `LICENSE-CC-BY-NC-4.0.txt` |
+| Codice sorgente (`src/`, `api/`, `tests/`, `scripts/`, `supabase/` e gli script `.py` in `docs/`) | PolyForm Noncommercial 1.0.0 | `LICENSE` |
+| Documentazione in `docs/`, testi, schermate, video e grafica originale in `public/brand/` | Creative Commons BY-NC 4.0 | `LICENSE-CC-BY-NC-4.0.txt` |
 | Dipendenze di terze parti | licenze proprie (MIT, ISC, Apache-2.0) | `THIRD_PARTY_NOTICES.md`, copia in `/THIRD_PARTY_NOTICES.txt` nel sito |
 
 - Entrambe le licenze escludono l'uso commerciale: **nessuna delle due è "open source"** nel senso OSI.
 - Titolare indicato nel `LICENSE`: "Required Notice: Copyright 2026 Team SaluteComune" (confermato dal team).
 - Il logo SaluteComune è un'opera originale del team ed è coperto da CC BY-NC 4.0 (confermato dal team).
-- La scelta delle licenze va confermata con gli organizzatori.
+- I materiali forniti dagli organizzatori (slide, PDF, dati) non sono pubblicati in questo repository.
 
 ## Limiti e verifiche non eseguite
 

@@ -1,7 +1,7 @@
 SaluteComune - scope of this license (not part of the license text below):
 CC BY-NC 4.0 applies only to the documentation in docs/ and to the original
 graphics in public/brand/, including the SaluteComune logo (original work of Team SaluteComune).
-Source code is licensed separately under PolyForm Noncommercial 1.0.0 (see LICENSE).
+Source code, including the .py scripts stored in docs/, is licensed separately under PolyForm Noncommercial 1.0.0 (see LICENSE).
 Third-party components keep their own licenses (see THIRD_PARTY_NOTICES.md).
 Official legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt
 
