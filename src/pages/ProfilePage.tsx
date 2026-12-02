@@ -72,7 +72,7 @@ export function ProfilePage() {
   return (
     <>
       <PageTitle
-        title="I miei interessi"
+        title="Il mio profilo di scambio"
         intro="Sei tu a scegliere cosa condividere. Tocca le voci per sceglierle: restano solo su questo dispositivo. Partecipare non obbliga a insegnare nulla."
       />
       <div className="-mt-3 mb-6">
@@ -83,8 +83,8 @@ export function ProfilePage() {
       </div>
       <div className="space-y-6">
         <InterestChips />
-        <SkillChips kind="offers" legend="Cosa so fare e posso condividere" />
-        <SkillChips kind="seeks" legend="Vorrei imparare" />
+        <SkillChips kind="offers" legend="Cosa offro" />
+        <SkillChips kind="seeks" legend="Cosa vorrei scoprire" />
         <section className="rounded-2xl border border-bordo bg-superficie p-5" aria-labelledby="disp">
           <h2 id="disp" className="text-xl font-bold text-petrolio">
             Quando sono disponibile

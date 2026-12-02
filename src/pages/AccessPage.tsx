@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BrandLogo, SiteFooter } from '../components/Brand';
-import { ContextNote, DemoBadge } from '../components/ui';
+import { ContextNote, DemoBadge, LinkButton } from '../components/ui';
 import { IDENTITY } from '../data/transparency';
 import { authEnabled } from '../services/cloud';
 import { usePageTitle } from '../components/usePageTitle';
@@ -58,6 +58,9 @@ export function AccessPage() {
           <ContextNote to="/progetto#dati" linkLabel="I tuoi dati, le tue scelte">
             {IDENTITY.today} {IDENTITY.pilot}
           </ContextNote>
+          <LinkButton to="/benvenuto" className="mt-5 w-full sm:w-auto">
+            Crea il tuo profilo in 2 minuti <ArrowRight aria-hidden size={20} />
+          </LinkButton>
           <ul className="mt-6 space-y-4">
             {personas.map((p) => (
               <li key={p.id}>

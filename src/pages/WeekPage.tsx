@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { myActivities, type WeekEntry } from '../agents/activities';
 import { formatSlot } from '../agents/time';
+import { AcceptedTicket } from '../components/proposal';
 import { MESSAGE_LABELS, ReadAloud, StatusMessage, activitySpeech } from '../components/activity';
 import { TICKET_STATE, Ticket } from '../components/ticket';
 import { Button, Card, PageTitle } from '../components/ui';
@@ -194,6 +195,7 @@ export function WeekPage() {
         intro="Le occasioni per stare insieme nelle prossime settimane: quelle che organizzi e quelle a cui partecipi. Ogni cambiamento richiede la tua conferma."
       />
       <StatusMessage message={message} />
+      <AcceptedTicket />
 
       {entries.length === 0 ? (
         <Card className="mt-4">

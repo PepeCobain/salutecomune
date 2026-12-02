@@ -6,6 +6,7 @@ import { AccessPage } from './pages/AccessPage';
 import { AccessibilityPage } from './pages/AccessibilityPage';
 import { ExplorePage } from './pages/ExplorePage';
 import { LandingPage } from './pages/LandingPage';
+import { OnboardingPage } from './pages/OnboardingPage';
 import { PlacesPage } from './pages/PlacesPage';
 import { PortalHome } from './pages/PortalHome';
 import { ProjectPage } from './pages/ProjectPage';
@@ -58,6 +59,7 @@ export default function App() {
       <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/accesso" element={<AccessPage />} />
+      <Route path="/benvenuto" element={<OnboardingPage />} />
       <Route
         path="/accessibilita"
         element={

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { exploreActivities, myActivities, type Suggestion } from '../agents/activities';
 import { ActivityFacts, StatusMessage } from '../components/activity';
+import { ExchangeProposal } from '../components/proposal';
 import { JoinConfirm, WhySuggested, suggestionReasons, type Message } from '../components/suggestion';
 import { Button, Card } from '../components/ui';
 import { usePageTitle } from '../components/usePageTitle';
@@ -153,6 +154,8 @@ export function PortalHome() {
         </h1>
         <p className="mt-2 text-xl text-muted">Cosa ti piacerebbe fare?</p>
       </header>
+
+      <ExchangeProposal key={`p-${current}`} me={me} personas={personas} />
 
       {current && <TodayForYou key={current} personaId={current} suggested={suggested} others={others} />}
 
