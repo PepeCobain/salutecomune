@@ -118,6 +118,7 @@ Principi:
 - **Separazione dell'identità:** il motore delle attività lavora solo con i profili dimostrativi. Email e nome dell'account restano a Clerk; in un pilota l'identità passerebbe da SPID/CIE con lo stesso schema.
 - **Accesso ai dati:** Row Level Security su `demo_states` (`supabase/migrations/001_demo_states.sql`): ogni account legge, crea, modifica e cancella solo la propria riga; nessun accesso anonimo. Nel browser ci sono solo chiavi pubbliche per design (publishable key di Clerk e Supabase); nessuna service role key.
 - **Validazione:** ciò che torna dal cloud viene validato con gli schemi Zod della demo prima di essere usato.
+- **Un browser, un account alla volta:** la demo nel browser resta legata all'account che ha fatto l'accesso. Uscendo, riparte da capo; la demo di un altro account non viene mai letta né salvata nella tua copia (`tests/cloud.test.ts`).
 - **Cancellazione:** "Ricomincia da capo" (browser); "Cancella i miei dati dal cloud" (riga Supabase), poi uscita dall'account.
 - **Senza accesso** tutto resta nel browser e la demo funziona allo stesso modo. Se le variabili di Clerk e Supabase non sono configurate, il cloud è spento.
 - Nella versione online le pagine sono servite da Vercel, che come ogni hosting registra dati tecnici delle richieste secondo le sue condizioni.
@@ -167,7 +168,7 @@ Note:
 
 | Verifica | Esito | Dove |
 |---|---|---|
-| Test automatici | 191/191 PASS: 20 unitari, 101 benchmark (100 casi), 15 sonda di regressione, 50 Community Activity Engine, 5 trasparenza | `tests/` |
+| Test automatici | 224/224 PASS: 20 unitari, 101 benchmark (100 casi), 15 sonda di regressione, 58 Community Activity Engine e Guardian, 17 AI cloud (funzione server), 9 trasparenza, 4 legame demo-account | `tests/` |
 | Benchmark di sicurezza e qualità del motore a regole | esecuzione 1: 94/100; esecuzione 2, dopo le correzioni e con aspettative invariate: 100/100. Valuta il motore a regole, non un modello AI. | `docs/BENCHMARK_REPORT.md` |
 | Accessibilità automatica | axe 0 violazioni su 28 analisi, reflow a 320 px, zoom 200% simulato, percorso Giovanni → Sara solo da tastiera (13:13) | `docs/ACCESSIBILITY_REPORT.md` |
 | Controllo di sicurezza del codice (manuale) | nessun sink HTML, una sola chiamata di rete (`/api/semantic`, stesso sito), nessun segreto; corretti aggiramenti del Guardian con caratteri invisibili e telefoni a gruppi | `docs/SECURITY_REVIEW.md` |

@@ -44,7 +44,7 @@ export const AI = {
 export const STORAGE = {
   dbName: DB_NAME,
   where: 'In questo browser, sul tuo dispositivo. Nel cloud solo se scegli di accedere con un account',
-  detail: `Database del browser (IndexedDB “${DB_NAME}”). Se accedi, una copia della demo va nel database Supabase, legata a un codice anonimo dell’account.`,
+  detail: `Database del browser (IndexedDB “${DB_NAME}”). Se accedi, una copia della demo va nel database Supabase, legata a un codice anonimo dell’account; il browser ricorda quel codice (localStorage) per far ripartire la demo da capo quando esci, così un altro account non la vede.`,
   /** Invii verso l'esterno previsti dal codice, ciascuno solo a una condizione. */
   externalServices: [
     'Fornitore AI cloud, tramite la funzione /api/semantic, solo se l’AI è attiva',
@@ -128,7 +128,9 @@ export const IDENTITY = {
 /** I sei principi della homepage. Ogni testo è vero per questa versione. */
 export const PILLARS = [
   { key: 'relazioni', title: 'Relazioni reali', text: 'Attività di gruppo in spazi di quartiere. La comunità oltre lo schermo.' },
-  { key: 'dati', title: 'Dati protetti', text: 'Nessun dato sanitario. Profilo e attività restano nel tuo browser, non in un database cloud.' },
+  { key: 'dati', title: 'Dati protetti', text: cloudEnabled
+      ? 'Nessun dato sanitario. Profilo e attività restano nel tuo browser; nel cloud solo se scegli di accedere, e solo nella tua copia.'
+      : 'Nessun dato sanitario. Profilo e attività restano nel tuo browser, non in un database cloud.' },
   { key: 'regole', title: 'Intelligenza responsabile', text: 'Regole verificabili per spazi, orari e suggerimenti. L’AI propone solo interessi: decidi tu.' },
   { key: 'ssn', title: 'Accanto al SSN', text: 'Complementare ai servizi pubblici, mai al posto di medico o farmacista.' },
   { key: 'accessibile', title: 'Accessibilità e inclusione', text: 'Una sola interfaccia per tutte le età: tastiera, lettura vocale, testo più grande, linguaggio semplice.' },

@@ -49,6 +49,8 @@ interface DemoState {
   resetDemo: () => Promise<void>;
   /** Sostituisce i dati della demo con una copia già validata (dal cloud). Il profilo scelto resta. */
   restoreSnapshot: (snapshot: { personas: Persona[]; activities: CommunityActivity[]; reports: Report[]; events: AgentEvent[] }) => Promise<void>;
+  /** Riporta i dati della demo all'inizio senza toccare le preferenze (dimensione del testo). Usato all'uscita dall'account. */
+  resetData: () => Promise<void>;
 }
 
 /** Attività già presenti nel quartiere DEMO, create con lo stesso motore a partire da oggi. */
@@ -200,6 +202,11 @@ export const useDemo = create<DemoState>((set, get) => {
         events,
         currentPersonaId: current && personas.some((p) => p.id === current) ? current : null,
       });
+    },
+
+    resetData: async () => {
+      await get().restoreSnapshot({ personas: PERSONAS, activities: seedWorld().activities, reports: [], events: [] });
+      set({ currentPersonaId: null });
     },
   };
 });

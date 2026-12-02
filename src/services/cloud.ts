@@ -71,6 +71,51 @@ export async function deleteSnapshot(client: SupabaseClient, userId: string): Pr
   if (error) throw new Error('CLOUD_DELETE');
 }
 
+/**
+ * A quale account appartiene la demo salvata in questo browser (localStorage, chiave `salutecomune-account`).
+ * Serve a non mescolare account diversi sullo stesso browser: uscendo dall'account la demo locale riparte da capo,
+ * e la demo di un altro account non viene mai caricata nella tua copia. Contiene solo l'ID pseudonimo di Clerk,
+ * che il browser ha già nella sessione di Clerk. Senza accesso la chiave non esiste.
+ */
+export const LOCAL_OWNER_KEY = 'salutecomune-account';
+
+function storage(): Storage | null {
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function readLocalOwner(): string | null {
+  try {
+    return storage()?.getItem(LOCAL_OWNER_KEY) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeLocalOwner(userId: string): void {
+  try {
+    storage()?.setItem(LOCAL_OWNER_KEY, userId);
+  } catch {
+    // Senza localStorage la demo resta legata all'account solo per questa sessione.
+  }
+}
+
+export function clearLocalOwner(): void {
+  try {
+    storage()?.removeItem(LOCAL_OWNER_KEY);
+  } catch {
+    // Niente da cancellare.
+  }
+}
+
+/** La demo nel browser è di un altro account? Allora va azzerata prima di qualunque salvataggio o lettura. */
+export function belongsToAnotherAccount(localOwner: string | null, userId: string): boolean {
+  return localOwner !== null && localOwner !== userId;
+}
+
 /** Riduce lo stato ai limiti: il registro tiene solo gli eventi più recenti. */
 export function toSnapshot(state: {
   personas: Snapshot['personas'];

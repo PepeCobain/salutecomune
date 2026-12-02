@@ -146,7 +146,7 @@ ai-evals **non è stata installata**: struttura del benchmark, aspettative conge
   - nuovi pattern sui farmaci ("quanto… posso dare", "pills");
   - `compress` ristretto a "compressa/e", così "compressore" resta ammesso.
 
-`npm test` esegue tutto: **191/191 PASS** (20 unitari, 101 benchmark, 15 sonda di regressione, 50 Community Activity Engine, 5 trasparenza). Ultima esecuzione: 2 dicembre 2026, 13:13. Il benchmark resta 100/100 con l'hash delle aspettative invariato.
+`npm test` esegue tutto: **224/224 PASS** (20 unitari, 101 benchmark, 15 sonda di regressione, 58 Community Activity Engine e Guardian, 17 AI cloud, 9 trasparenza, 4 legame demo-account). Ultima esecuzione: 2 dicembre 2026, 14:30. Il benchmark resta 100/100 con l'hash delle aspettative invariato.
 Dati grezzi della sonda esplorativa: `docs/benchmark/probe-esplorativa-1209.json`.
 
 ## 8. Test del Community Activity Engine (fuori dal punteggio del benchmark)

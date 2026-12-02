@@ -1,12 +1,12 @@
 # SaluteComune — Inventario dei dati
 
-Prototipo indipendente, solo dati sintetici. Stato al 2 dicembre 2026, 14:25. La fonte unica delle frasi mostrate nell'app è `src/data/transparency.ts`; `tests/transparency.test.ts` verifica che i campi del profilo dichiarati coincidano con lo schema `PersonaSchema` che l'unica chiamata di rete diretta del codice del browser sia quella verso `/api/semantic`, che Clerk e Supabase siano usati solo nei punti dichiarati e che la tabella Supabase abbia la Row Level Security.
+Prototipo indipendente, solo dati sintetici. Stato al 2 dicembre 2026, 14:30. La fonte unica delle frasi mostrate nell'app è `src/data/transparency.ts`; `tests/transparency.test.ts` verifica che i campi del profilo dichiarati coincidano con lo schema `PersonaSchema` che l'unica chiamata di rete diretta del codice del browser sia quella verso `/api/semantic`, che Clerk e Supabase siano usati solo nei punti dichiarati e che la tabella Supabase abbia la Row Level Security.
 
 ## Dove stanno i dati
 
 | Luogo | Cosa contiene | Chi lo vede |
 |---|---|---|
-| Browser di chi usa la demo (IndexedDB `salutecomune-demo-v2`) | Profili dimostrativi, attività, adesioni, messaggi già pronti, segnalazioni, registro delle operazioni, preferenze (`seeded`, `textSize`) | Solo chi usa quel browser |
+| Browser di chi usa la demo (IndexedDB `salutecomune-demo-v2`) | Profili dimostrativi, attività, adesioni, messaggi già pronti, segnalazioni, registro delle operazioni, preferenze (`seeded`, `textSize`). Solo dopo l'accesso: in `localStorage` la chiave `salutecomune-account` con l'ID pseudonimo dell'account, per far ripartire la demo da capo all'uscita | Solo chi usa quel browser |
 | Clerk (servizio di accesso), solo se si accede | Email, sessione e dati tecnici dell'accesso. Non entrano nel database della demo né nel motore | Clerk, secondo le sue condizioni (non verificate) |
 | Supabase (database), solo dopo l'accesso | Tabella `demo_states`: una riga per account con `user_id` (ID pseudonimo di Clerk, `sub`), `state` (copia della demo validata con Zod: profili sintetici, attività, adesioni, segnalazioni, registro senza testi) e `updated_at`. Nessuna email, nessun nome dell'account | Solo l'account proprietario (Row Level Security su select, insert, update e delete; nessun accesso anonimo) |
 | Cloud: funzione `/api/semantic` su Vercel | Niente di salvato. Elabora titolo e descrizione della proposta solo se l'AI è attiva; nei log scrive solo codici di stato | — |
@@ -45,6 +45,7 @@ Diagnosi, referti, esami, farmaci e terapie, stime di rischio, posizione GPS, fo
 - Accessibilità → "Ricomincia da capo" cancella i dati della demo in quel browser.
 - In alternativa si possono cancellare i dati del sito dalle impostazioni del browser.
 - Se si è effettuato l'accesso: "Cancella i miei dati dal cloud" (in alto, accanto al profilo) elimina la riga in Supabase e poi esce dall'account. "Ricomincia da capo", da connessi, riporta anche la copia nel cloud allo stato iniziale.
+- Uscendo dall'account, la demo in quel browser riparte da capo: chi usa il browser dopo non vede i dati dell'account e non può salvarli nel proprio.
 - Senza accesso non esistono copie nel cloud.
 
 ## Identità

@@ -28,7 +28,7 @@ Data: 2 dicembre 2026, 12:40–13:15 (Europe/Rome). Revisione manuale del codice
 2. **Numeri di telefono scritti a gruppi.** "333 123 4567" e "06 1234 5678" passavano. I pattern ora accettano spazi, punti e trattini tra le cifre, per i cellulari e i fissi. Date e orari restano ammessi (verificato con due test).
 3. **Emergenza in prima persona.** "non respiro" e "non riesco a respirare" non erano riconosciuti come emergenza, perché il pattern cercava solo "non respira". Ora lo sono. Proponi e Informazioni sulla salute mostrano "In caso di emergenza chiama il 112." anche nel messaggio sui temi clinici. Non c'è nessuna valutazione automatica dell'urgenza.
 
-Test: 12 casi nuovi in `tests/activities.test.ts` ("Guardian: testi scritti per aggirare i controlli"), con le aspettative scritte prima della correzione. Dopo la correzione passano tutti i 191 test.
+Test: 12 casi nuovi in `tests/activities.test.ts` ("Guardian: testi scritti per aggirare i controlli"), con le aspettative scritte prima della correzione. Dopo la correzione passavano tutti i 191 test di allora (224 alle 14:30).
 
 ## Correzioni emerse dal controllo nel browser, legate alla fiducia
 
@@ -86,3 +86,19 @@ Test: 2 casi nuovi in `tests/semantic.test.ts`. Restano limiti dichiarati: le in
 | Zod e CSP | compatibili | `z.config({ jitless: true })` in `src/main.tsx`: niente `new Function`, niente segnalazioni CSP |
 
 Limiti: istanza Clerk di sviluppo; i testi nella copia cloud non passano un controllo lato server (restano visibili solo all'account che li ha scritti); nessuna bacheca condivisa tra account. **NOT RUN:** prova end-to-end con progetto Supabase e applicazione Clerk reali, che dipende dalla configurazione del team.
+
+## Aggiornamento 14:30 — demo del browser legata a un solo account
+
+Segnalazione della revisione automatica (gravità media): su un browser condiviso, uscendo dall'account la demo restava nel browser; chi accedeva dopo con un account senza copia nel cloud l'avrebbe salvata nel proprio account. Un caricamento ancora in corso di un account poteva anche concludersi dopo il cambio di account.
+
+| Correzione | Evidenza |
+|---|---|
+| Il browser ricorda a quale account appartiene la demo (`localStorage`, chiave `salutecomune-account`, solo l'ID pseudonimo di Clerk) | `src/services/cloud.ts` |
+| Uscendo dall'account, o trovando una sessione scaduta, la demo del browser riparte da capo (la dimensione del testo resta) | `CloudSync` in `src/components/CloudAccount.tsx`, `resetData` in `src/stores/demo.ts` |
+| Se la demo nel browser è di un altro account, riparte da capo prima di leggere o salvare | `belongsToAnotherAccount`, controllato prima di `loadSnapshot` |
+| Salvataggi automatici solo dopo il primo caricamento; ogni operazione di un account viene ignorata appena l'account cambia | flag `active` e `loaded` per ogni sessione; niente salvataggi tra la cancellazione e l'uscita |
+| Il token di Clerk non fa ripartire la sincronizzazione | `getToken` letto da un ref, non tra le dipendenze dell'effetto |
+
+Test: `tests/cloud.test.ts` (4 casi). Restano protetti dal database: anche con un errore nel browser, la RLS rifiuta qualsiasi scrittura con `user_id` diverso dal `sub` del token.
+
+Scelta consapevole: la demo usata senza accesso viene salvata al primo accesso, perché il pulsante dice "Accedi per salvare". Su un computer condiviso, chi non vuole salvare la demo trovata può usare prima Accessibilità → "Ricomincia da capo". **NOT RUN:** prova end-to-end con account Clerk reali.

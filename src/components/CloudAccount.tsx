@@ -4,13 +4,16 @@ import { useEffect, useRef, useState } from 'react';
 import { create } from 'zustand';
 import {
   authEnabled,
+  belongsToAnotherAccount,
+  clearLocalOwner,
   cloudEnabled,
   createCloudClient,
-  type CloudClient,
   deleteSnapshot,
   loadSnapshot,
+  readLocalOwner,
   saveSnapshot,
   toSnapshot,
+  writeLocalOwner,
 } from '../services/cloud';
 import { useDemo } from '../stores/demo';
 
@@ -36,54 +39,85 @@ const time = () => new Date().toLocaleTimeString('it-IT', { hour: '2-digit', min
 
 /**
  * Sincronizzazione senza interfaccia, montata dentro ClerkProvider.
- * All'accesso: se l'account ha una copia valida nel cloud la carica, altrimenti salva quella del browser.
- * Poi salva dopo ogni modifica (con un breve ritardo). Uscendo dall'account si ferma.
+ *
+ * Regole che legano la demo del browser a un solo account:
+ * - se la demo nel browser è di un altro account, riparte da capo prima di qualunque lettura o salvataggio;
+ * - all'accesso: se l'account ha una copia valida nel cloud la carica, altrimenti salva quella del browser
+ *   (chi preme "Accedi per salvare" chiede proprio questo);
+ * - i salvataggi automatici partono solo dopo il primo caricamento, con un breve ritardo;
+ * - uscendo dall'account (o se la sessione è scaduta) la demo del browser riparte da capo, così chi usa
+ *   il browser dopo non vede né salva i dati dell'account precedente;
+ * - ogni operazione in corso di un account viene ignorata appena l'account cambia.
  */
 export function CloudSync() {
   const { isLoaded, isSignedIn, userId, getToken } = useAuth();
   const ready = useDemo((s) => s.ready);
   const status = useCloudStatus((s) => s.set);
-  const client = useRef<CloudClient | null>(null);
-  const user = useRef<string | null>(null);
-  const timer = useRef<number | undefined>(undefined);
+  const token = useRef(getToken);
+  const deleted = useRef(false);
 
   useEffect(() => {
+    token.current = getToken;
+  }, [getToken]);
+
+  useEffect(() => {
+    if (!isLoaded || !ready) return;
+
+    if (!isSignedIn || !userId) {
+      status({ state: cloudEnabled ? 'disconnesso' : 'spento', savedAt: null, remove: null });
+      if (readLocalOwner() === null) return;
+      let active = true;
+      void useDemo
+        .getState()
+        .resetData()
+        .then(() => {
+          clearLocalOwner();
+          if (!active) return;
+          status({
+            notice: deleted.current
+              ? 'I tuoi dati sono stati cancellati dal cloud. In questo browser la demo riparte da capo.'
+              : 'Sei uscito dall’account. In questo browser la demo riparte da capo.',
+          });
+          deleted.current = false;
+        })
+        .catch(() => undefined);
+      return () => {
+        active = false;
+      };
+    }
+
+    if (!cloudEnabled) return;
+    const c = createCloudClient(() => token.current());
+    if (!c) return;
+
+    const account = userId;
+    let active = true;
+    let loaded = false;
+    let timer: number | undefined;
+
     const save = async (): Promise<void> => {
-      const c = client.current;
-      const u = user.current;
-      if (!c || !u) return;
+      if (!active) return;
       status({ state: 'salvataggio' });
       try {
-        await saveSnapshot(c, u, toSnapshot(useDemo.getState()));
-        status({ state: 'salvato', savedAt: time() });
+        await saveSnapshot(c, account, toSnapshot(useDemo.getState()));
+        if (active) status({ state: 'salvato', savedAt: time() });
       } catch {
-        status({ state: 'errore', notice: 'Salvataggio nel cloud non riuscito. I dati restano in questo browser.' });
+        if (active) status({ state: 'errore', notice: 'Salvataggio nel cloud non riuscito. I dati restano in questo browser.' });
       }
     };
 
-    if (!isLoaded) return;
-    if (!isSignedIn || !userId) {
-      client.current = null;
-      user.current = null;
-      status({ state: cloudEnabled ? 'disconnesso' : 'spento', savedAt: null, remove: null });
-      return;
-    }
-    if (!cloudEnabled || !ready || user.current === userId) return;
-
-    const c = createCloudClient(() => getToken());
-    if (!c) return;
-    client.current = c;
-    user.current = userId;
     status({
       remove: async () => {
-        window.clearTimeout(timer.current);
+        window.clearTimeout(timer);
+        const wasLoaded = loaded;
+        loaded = false; // nessun salvataggio automatico deve ricreare la riga appena cancellata
         try {
-          await deleteSnapshot(c, userId);
-          client.current = null;
-          user.current = null;
+          await deleteSnapshot(c, account);
+          deleted.current = true;
           status({ state: 'disconnesso', savedAt: null, notice: 'I tuoi dati sono stati cancellati dal cloud.' });
           return true;
         } catch {
+          loaded = wasLoaded;
           status({ state: 'errore', notice: 'Cancellazione non riuscita. Riprova tra poco.' });
           return false;
         }
@@ -93,26 +127,38 @@ export function CloudSync() {
     void (async () => {
       status({ state: 'caricamento', notice: null });
       try {
+        if (belongsToAnotherAccount(readLocalOwner(), account)) await useDemo.getState().resetData();
+        if (!active) return;
+        writeLocalOwner(account);
         const found = await loadSnapshot(c);
+        if (!active) return;
         if (found.kind === 'ok') {
           await useDemo.getState().restoreSnapshot(found.snapshot);
+          if (!active) return;
           status({ state: 'salvato', savedAt: time(), notice: 'Demo caricata dal tuo account.' });
         } else {
           await save();
-          if (found.kind === 'non-valido') status({ notice: 'La copia nel cloud non era valida ed è stata sostituita.' });
+          if (active && found.kind === 'non-valido') status({ notice: 'La copia nel cloud non era valida ed è stata sostituita.' });
         }
+        loaded = true;
       } catch {
-        status({ state: 'errore', notice: 'Cloud non raggiungibile. La demo continua in questo browser.' });
+        if (active) status({ state: 'errore', notice: 'Cloud non raggiungibile. La demo continua in questo browser.' });
       }
     })();
 
-    return useDemo.subscribe((s, prev) => {
-      if (!user.current) return;
+    const unsubscribe = useDemo.subscribe((s, prev) => {
+      if (!active || !loaded) return;
       if (s.personas === prev.personas && s.activities === prev.activities && s.reports === prev.reports && s.events === prev.events) return;
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => void save(), 1500);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => void save(), 1500);
     });
-  }, [isLoaded, isSignedIn, userId, ready, getToken, status]);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      unsubscribe();
+    };
+  }, [isLoaded, isSignedIn, userId, ready, status]);
 
   return null;
 }
